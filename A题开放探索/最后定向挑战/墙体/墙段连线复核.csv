@@ -1,0 +1,3 @@
+model,eligible_heights,new_cells,new_seen_heldout,new_center,new_center_seen_heldout,observed_in_both,heldout_only,max_confirmed_distance_to_training_cm
+air,20,747,24,420,0,514,28,7.5
+layer,19,723,15,399,0,445,18,10.0

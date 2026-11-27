@@ -1,0 +1,8 @@
+group,base,candidate,overlap,added,retained
+row2_front,87,88,87,1,1.0
+row2_rear_left,46,41,41,0,0.8913043478260869
+row2_rear_right,28,29,28,1,1.0
+row6_front,88,89,88,1,1.0
+row6_rear_left,39,39,33,6,0.8461538461538461
+row6_rear_right,29,23,23,0,0.7931034482758621
+both_rows_all_bands_center,0,0,0,0,

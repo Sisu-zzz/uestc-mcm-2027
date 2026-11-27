@@ -1,0 +1,28 @@
+[
+  {
+    "target": "pillar",
+    "row1_stationary_z_cm_range": [
+      64.57911621222613,
+      65.3844084467833
+    ],
+    "row8_stationary_z_cm_range": [
+      39.92050781294559,
+      40.97934568808642
+    ],
+    "max_formula_vs_numerical_cm": 1.1368683772161603e-13,
+    "ray_count": 144
+  },
+  {
+    "target": "shovel",
+    "row1_stationary_z_cm_range": [
+      64.22587738984029,
+      65.76852229870536
+    ],
+    "row8_stationary_z_cm_range": [
+      39.617929538385305,
+      41.6774744508794
+    ],
+    "max_formula_vs_numerical_cm": 5.684341886080802e-14,
+    "ray_count": 144
+  }
+]

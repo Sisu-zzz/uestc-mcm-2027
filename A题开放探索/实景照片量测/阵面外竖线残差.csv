@@ -1,0 +1,11 @@
+﻿model,object,used_in_extra_fit,v_bottom,v_top,predicted_minus_measured_top_u_px
+grid_pinhole,post_groove_1,1,720,150,29.54796002404518
+grid_pinhole,post_groove_2,0,720,150,30.575777841583715
+grid_pinhole,post_groove_3,0,720,150,29.84548212900694
+grid_pinhole,post_groove_4,1,720,150,31.864027340699238
+grid_pinhole,brick_edge,0,637,434,-1.7387060374563816
+grid_and_outer_grooves,post_groove_1,1,720,150,0.0971632232300692
+grid_and_outer_grooves,post_groove_2,0,720,150,0.5847658204343418
+grid_and_outer_grooves,post_groove_3,0,720,150,-0.4387904610766782
+grid_and_outer_grooves,post_groove_4,1,720,150,1.366630644230952
+grid_and_outer_grooves,brick_edge,0,637,434,-9.750740176973636

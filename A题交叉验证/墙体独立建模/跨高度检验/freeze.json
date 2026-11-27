@@ -1,0 +1,7 @@
+{
+  "sealed_utc": "2026-11-26T02:40:54.942394+00:00",
+  "train_n": 22,
+  "train_clear_n": 15,
+  "baseline_ns": 2.34375,
+  "holdout_n": 11
+}

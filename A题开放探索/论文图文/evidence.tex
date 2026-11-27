@@ -1,0 +1,79 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=21mm,bottom=22mm]{geometry}
+\usepackage{fontspec,graphicx,booktabs,tabularx,amsmath,xcolor,caption,microtype}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\definecolor{ink}{HTML}{18313B}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\newcommand{\heading}[1]{{\sffamily\bfseries\color{ink}\LARGE #1\par}\vspace{3pt}}
+\newcommand{\subhead}[1]{\vspace{2pt}{\sffamily\bfseries\color{ink}#1\par}}
+\begin{document}
+\heading{Why the rear wall fades in the middle}
+We reconstructed a single cross-section from eleven held-out stations of receiver row 2. Its rear-wall peak at an air-equivalent depth of 204 cm exceeds the strongest competing deep peak by 9.97 dB. Within the same image, no column from \(x=26\) through \(112\) cm passes the rear-wall visibility criterion. We tested whether the finite width of the front wall could account for this gap.
+
+Figure 5(b) of the problem statement gives the ends of the front edge as \((25,37)\) and \((106,56)\) cm. We extended this segment by the stated wall thickness of 10.5 cm along its normal. For a horizontal rear reflector at the diagram depth of 200 cm, the specular reflection lies halfway between the transmitter and receiver in \(x\). We traced both legs and classified a column as obstructed when at least half of its available paths crossed the front wall. The ray model marked \(18\)--\(111\) cm. Projecting the front edge directly onto the scan axis marked \(25\)--\(106\) cm.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{wall.pdf}
+\captionof{figure}{Upper left, the held-out half-strength dual-aperture image. Cyan marks show detected rear-wall support. Upper right, clear minus obstructed receivers at four held-out stations. Contrast is measured against the strongest competing deep echo. Below, the measured gap and three predictions of its extent.}
+\end{center}
+
+\subhead{What the geometry explains}
+The overlap between predicted and observed gap, measured as intersection over union, was 0.905 for the ray model and 0.920 for the simple edge projection. Estimating both endpoints from near-wall echoes at the 22 training stations instead gave \(x=2.5\) and \(125.0\) cm. These limits predicted a rear-wall gap of \(-5\) to \(129\) cm (overlap 0.644). The right endpoint estimate was supported by only one training station more than 5 cm beyond it.
+
+At the four boundary stations in Figure 1, clear receivers on row 2 had higher contrast in every case. On row 6 the order reversed at \(x=110\) cm. The front wall therefore offers a geometric explanation for much of the gap, while the observed channel differences also depend on the receiver row and competing echoes. We mark the two detected portions separately because the central return is too weak to trace the rear surface.
+
+\newpage
+\heading{How the viewing aperture changes the reported height}
+The full 27-station reconstruction places the spade and column scattering centers at \((96.1,79.3,45.3)\) and \((29.5,145.6,47.4)\) cm. An interleaved split samples both objects from much the same set of directions. To check how well each center survives a change of view, we compared groups with equal numbers of stations and different spatial coverage. Each group estimated its own stationary background and searched the full volume. We assigned identities by depth only after ranking the peaks.
+
+\begin{center}
+\begin{tabularx}{.96\linewidth}{@{}Xrr@{}}
+\toprule
+Sampling pattern & Spade (cm) & Column (cm)\\
+\midrule
+13 stations per group, interleaved over 120 cm & 0.34 & 0.15\\
+13 stations per group, separate 60 cm spans & 4.50 & 3.14\\
+9 stations per group, interleaved over 120 cm & 0.56 & 0.39\\
+9 stations per group, separate 40 cm spans & 19.17 & 6.18\\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Three-dimensional distance between group estimates in the common scene coordinates. Each 13-station design has two groups. The nine-station rows give the largest pairwise distance among three groups.}
+\end{center}
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{height.pdf}
+\captionof{figure}{Left, both metal objects ranked among the three strongest peaks in all six nine-station images with soft coherence weighting and a separate background for each group. Right, at each height we took the largest coherent amplitude within 7.5 cm in each horizontal coordinate of the full-aperture spade estimate. Each curve is scaled to its own maximum.}
+\end{center}
+
+Across the contiguous nine-station groups, the height spread was 19.03 cm for the spade and 0.95 cm for the column. The left group placed the spade at 26.9 cm, with a horizontal offset of just 3.26 cm from the full-aperture estimate. Two height bands lay within 3 dB of the peak, \(20.0\)--\(36.5\) and \(46.5\)--\(58.0\) cm. The lower band reached the search boundary. The middle and right groups peaked near 46 cm. Changing the left group's background estimate left its local maximum near 27 cm but could push the spade out of the global top three.
+
+Three simulated point reflectors at the full-aperture coordinates were reconstructed with the same geometry and added spectral noise. The simulated spade point peaked at 45.4 cm. For the measured waveforms on the two outer receiver rows, a two-height model predicted the left and middle views better than a single point or a horizontally split pair. In the right view, all three had higher error than a zero prediction. Assigning the two observed height bands to distinct parts of the spade would require another measurement.
+
+\newpage
+\heading{A photographic check on horizontal separation}
+The side photograph in Figure 7(a) of the problem statement includes both metal objects and part of the array. Although the camera position was unreported, the array provides a scale for single-view measurement.\footnote{A. Criminisi, I. Reid and A. Zisserman, ``Single View Metrology,'' \textit{International Journal of Computer Vision} 40 (2000), 123--148.} We marked twelve corresponding antenna-board corners and fitted a pinhole camera with square pixels and its principal point at the image center. The array geometry sets their spacing at 3.5 cm per physical column and 7 cm per row. We intersected the camera rays through the column base plate and the supporting brick beneath the spade with the ground plane.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{../实景照片量测/照片参照与阵面外误差.png}
+\captionof{figure}{Side view reproduced from the competition statement, with the image points used for measurement. The bars give horizontal endpoint errors on off-array edges excluded from each fit. Adding two outer post grooves improves transfer to nearby grooves but worsens transfer to the brick.}
+\end{center}
+
+The array-only fit had a 0.58-pixel root mean square reprojection error, and the largest leave-one-corner-out error was 1.33 pixels. Extrapolation beyond the array was less reliable. Over a 570-pixel length of a vertical groove on the post, the predicted upper endpoint missed horizontally by about 30 pixels. Adding two outer grooves and allowing the principal point and radial distortion to vary reduced the errors on two withheld grooves below one pixel. On the separate brick edge the error rose from 1.74 to 9.75 pixels.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Reference, spade minus column & \(\Delta x\) (cm) & \(\Delta y\) (cm) & Separation (cm)\\
+\midrule
+Floor landmarks, array-only camera & 60.6 & \(-70.2\) & 92.8\\
+Floor landmarks, camera with distortion & 57.1 & \(-72.3\) & 92.1\\
+Radar scattering centers, full aperture & 66.6 & \(-66.3\) & 94.0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both camera fits place the spade to the right of and closer to the array than the column, with the floor landmarks roughly 0.9 m apart. In 250 repeats of the first fit, we added independent Gaussian pixel noise with standard deviations of 1.5 pixels at the array points and 3 pixels at the floor landmarks. The middle 95\% of the resulting distances lay between 88.2 and 97.3 cm. This supports the assignment of the two returns and their separation at that scale. The feet and the scattering centers are different physical points. The camera was uncalibrated, and neither floor landmark measures the height of the dominant radar return.
+\end{document}

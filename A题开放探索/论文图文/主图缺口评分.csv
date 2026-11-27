@@ -1,0 +1,15 @@
+image,model,gap_cm,predicted_cm,intersection,union,iou
+released,diagram front edge,26..111,25..106,81,87,0.9310344827586207
+released,diagram rays,26..111,18..111,86,94,0.9148936170212766
+released,training gap,26..111,26..99,74,86,0.8604651162790697
+released,front_ray,26..111,-5..129,86,135,0.6370370370370371
+released,front_projection,26..111,3..125,86,123,0.6991869918699187
+released,center_equal_width,26..111,-1..121,86,123,0.6991869918699187
+released,center_third,26..111,34..86,53,86,0.6162790697674418
+half_DAX,diagram front edge,26..112,25..106,81,88,0.9204545454545454
+half_DAX,diagram rays,26..112,18..111,86,95,0.9052631578947369
+half_DAX,training gap,26..112,26..99,74,87,0.8505747126436781
+half_DAX,front_ray,26..112,-5..129,87,135,0.6444444444444445
+half_DAX,front_projection,26..112,3..125,87,123,0.7073170731707317
+half_DAX,center_equal_width,26..112,-1..121,87,123,0.7073170731707317
+half_DAX,center_third,26..112,34..86,53,87,0.6091954022988506

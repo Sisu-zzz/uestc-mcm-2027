@@ -1,0 +1,4 @@
+﻿method,holdout_total,valid_observations,ambiguous,missing,predictions_available,n_common_scored,mae_ns,max_abs_ns,mae_equiv_oneway_cm,max_equiv_oneway_cm,worst_j,worst_x_cm,worst_residual_ns
+plane,11,8,2,1,11,8,0.061829651247770956,0.1452586511125986,0.9268031562426011,2.177372403140519,9,20,0.1452586511125986
+local,11,8,2,1,9,8,0.0625,0.15625,0.93685143125,2.342128578125,9,20,0.15625
+constant,11,8,2,1,11,8,0.4609375,1.046875,6.9092793054687505,15.692261473437501,9,20,1.046875

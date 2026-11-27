@@ -1,0 +1,16 @@
+method,domain,window,spade_column_horizontal_cm
+published_soft,task,train18,94.08020487187474
+published_soft,task,holdout9,94.14034189595274
+published_soft,task,all27,94.00926121564666
+published_soft,task,left9,96.24029764310183
+published_soft,task,middle9,93.79200287620984
+published_soft,task,right9,94.41551568882822
+published_soft,wide,left9,96.24029764310183
+published_soft,wide,middle9,93.79200287620984
+published_soft,wide,right9,94.41551568882822
+magnitude_compound,task,train18,92.51659093212814
+magnitude_compound,task,holdout9,92.26529982839983
+magnitude_compound,task,all27,92.39391942459484
+magnitude_compound,task,middle9,91.97132016991905
+magnitude_compound,task,right9,94.18868126599412
+magnitude_compound,wide,middle9,91.97132016991905

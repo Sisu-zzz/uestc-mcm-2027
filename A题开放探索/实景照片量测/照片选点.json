@@ -1,0 +1,17 @@
+{
+  "side_image_wh": [1704,1274],
+  "front_image_wh": [1704,1277],
+  "units": "pixel (u to right, v down, origin at upper left); cm for world",
+  "side_corners_row_col_uv": [
+    [1,1,1443,422], [3,1,1420,529], [5,1,1399,627], [7,1,1379,718],
+    [8,2,1376,775], [8,4,1388,806], [8,6,1402,840], [8,8,1416,875],
+    [8,10,1430,914], [8,12,1447,955], [8,14,1463,1001], [8,16,1483,1050]
+  ],
+  "side_extra_top_corner_first_row_first_col": [1456,361],
+  "side_upright_ground_vertices": [[325,836],[438,847],[488,776],[378,758]],
+  "side_shovel_ground_vertices": [[850,637],[899,640]],
+  "side_tall_brick_vertical_edge_floor_top": [[850,637],[848,434]],
+  "side_shovel_foot_tip": [[896,529],[881,382]],
+  "front_shovel_foot_tip": [[1196,674],[1191,344]],
+  "side_upright_base_centroid_and_shovel_footprint_reference": [[407,804],[875,639]]
+}

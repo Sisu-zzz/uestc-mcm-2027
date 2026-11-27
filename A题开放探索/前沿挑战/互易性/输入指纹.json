@@ -1,0 +1,11 @@
+{
+  "data/test/IF/FDE/E_s_real.npy": "cbc8c60c0e296d5abd420363a8db40e67d81c8cea41c247fcdfcb7b8bfe64738",
+  "data/test/IF/FDE/E_s_imag.npy": "e50e6684198ac64c8352e8e5dd2817351312f70f8956a7fd2265a128b6ee604e",
+  "data/test/IF/FDI/E_s_real.npy": "98fe2ec46f5cf6b9d2cfa07da76fd7b5ee3b893d6a16ed9c8ce338d0b9dd0ab8",
+  "data/test/IF/FDI/E_s_imag.npy": "7ec562e252eec20bb970ac2adc713f7ce24fa78a4c3a46f1f5b7e1d11281bd75",
+  "data/test/IF/FTD/E_s_real.npy": "68ff0e66db8988d0315917dfb89987f322bb02ea87935f610a756b06f47521f7",
+  "data/test/IF/FTD/E_s_imag.npy": "747a4aa1e54f83159ef6ad342d825dcfa6f0bcb4ba9094d0c59bdcd2f0fd81ae",
+  "calibration/train8_first16.npz": "6924038dd71083b6cbe1ddec79a64515df8906586e2f2bbe83b5b2349b20af9b",
+  "calibration/train18_first16.npz": "27b22d116424d3239fad23bbd1ddaa8c1ca9224c7b489658788a63842a916db1",
+  "protocol": "f96633c3a469eecfb60759b06071c637b8ee067e2c1234e2c0cff6b50606adaa"
+}

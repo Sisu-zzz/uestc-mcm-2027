@@ -1,0 +1,38 @@
+{
+  "raw_stations": 33,
+  "raw_receivers": 63,
+  "raw_spectra_records": 264,
+  "grid": [
+    65,
+    101,
+    25
+  ],
+  "planes": {
+    "A": [
+      47.01007823728837,
+      0.21801544773319284,
+      0.0
+    ],
+    "B": [
+      205.72575359490497,
+      -0.00950758620454414,
+      0.0
+    ]
+  },
+  "n": 2.4,
+  "soft_air_relative_l2": {
+    "train": 0.0,
+    "holdout": 0.0,
+    "all": 0.0
+  },
+  "released_mask_disagreements": {
+    "A_train": 0,
+    "A_holdout": 0,
+    "A_all": 0,
+    "A_agreement": 0,
+    "B_train": 0,
+    "B_holdout": 0,
+    "B_all": 0,
+    "B_agreement": 0
+  }
+}

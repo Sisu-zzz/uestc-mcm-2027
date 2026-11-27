@@ -1,0 +1,29 @@
+{
+  "frozen_before_scoring": "2026-11-26 Asia/Shanghai",
+  "release_sha256": "9ce46c8969eecb7878eaf6b5d8cc13d053d02a8e137e3593a6d1516262809495",
+  "receiver_row": 2,
+  "held_out_stations": [3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33],
+  "contrast": {
+    "center": "Published training-only rear candidate depth at x=60 cm. Keep this center fixed across stages and all sensitivity variants.",
+    "baseline_wall_halfwidth_cm": 10,
+    "baseline_rival_exclusion_cm": 22,
+    "rival_depth_range_cm": [115, 242],
+    "wall_halfwidths_cm": [8, 10, 12],
+    "rival_exclusions_cm": [18, 22, 26],
+    "scoring": "Average amplitudes over all horizontal pixels, then take each window maximum. Use 20*log10(rear/rival) and compare final minus baseline for all 9 pairs. Positive for every pair is the directional robustness criterion."
+  },
+  "support": {
+    "center": "Published rear candidate line. Use the final beam matrix before depth gain, recovered as final divided by the saved positive gain vector if necessary.",
+    "baseline_wall_halfwidth_cm": 6,
+    "wall_halfwidths_cm": [5, 6, 7],
+    "flank_offsets_cm": [14, 38],
+    "flank_percentile": 90,
+    "baseline_relative_threshold_db": -14,
+    "relative_thresholds_db": [-16, -14, -12],
+    "baseline_flank_threshold_db": 3,
+    "flank_thresholds_db": [2, 3, 4],
+    "middle_x_range_cm": [34, 86],
+    "scoring": "A pixel column is supported when its corridor maximum passes both cutoffs. Report left x<34, middle 34<=x<=86, right x>86. Both ends must have nonzero support and a strictly higher supported fraction than the middle for each of 27 combinations."
+  },
+  "missing_stage": "Recompute any stage with a released matrix or a mathematically exact reconstruction from saved matrices. For an unavailable narrow DAS matrix, keep the published nominal score explicitly marked as table-only, and leave that stage out of the window sensitivity check. No DAT processing or refit."
+}

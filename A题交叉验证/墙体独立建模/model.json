@@ -1,0 +1,55 @@
+{
+  "reference": "compressed direct-path peak; echo envelope peak after empty subtraction",
+  "offset_ns": -0.31422520814048793,
+  "baseline_constant_ns": 2.640625,
+  "plane": {
+    "d0_cm": 32.610027179845126,
+    "distance_slope": 0.2256485111865475,
+    "intercept_y_cm": 33.47334555856246,
+    "slope_y_per_x": 0.2316223334640693,
+    "angle_from_positive_x_deg": 13.041015873546693
+  },
+  "calibration_offset_range_ns": [
+    -0.3746452012057446,
+    -0.09733046209160001
+  ],
+  "calibration_distance_range_cm": [
+    42,
+    106
+  ],
+  "calibration_delay_rmse_ns": 0.10821799669360349,
+  "train_counts": {
+    "ambiguous": 3,
+    "missing": 3,
+    "ok": 16
+  },
+  "valid_train_j": [
+    8,
+    10,
+    11,
+    13,
+    14,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    25,
+    26,
+    28,
+    29,
+    31
+  ],
+  "train_sensor_span_cm": [
+    15,
+    130
+  ],
+  "specular_x_span_cm": [
+    6.8778371581045175,
+    116.0223533390234
+  ],
+  "train_mae_ns": 0.07680048108482404,
+  "train_rmse_ns": 0.08939794970691407,
+  "baseline_train_mae_ns": 0.45703125
+}

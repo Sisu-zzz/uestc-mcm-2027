@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "range_dat_files": 400,
+    "empty_files": 80,
+    "empty_row_packet_payloads": 296,
+    "unique_empty_file_hashes": 80,
+    "unique_empty_row_packet_hashes": 296,
+    "file_hashes_shared_between_empty_groups": 0,
+    "packet_hashes_shared_between_empty_groups": 0
+  },
+  "ordered_relative_name_tab_sha256_lf": "7a8fec842fc333c8d3d41c1f85b81db02fb69c4903ac888edc744318bec1db58",
+  "shared_packet_groups": []
+}

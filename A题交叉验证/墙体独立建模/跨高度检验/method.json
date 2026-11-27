@@ -1,0 +1,36 @@
+{
+  "rx_row": 8,
+  "rx_k": 4,
+  "physical_col": 8,
+  "tx_row": 4,
+  "tx_z_cm": 54.5,
+  "rx_z_cm": 26.5,
+  "direct_cm": 28.0,
+  "specular_z_cm": 40.5,
+  "plane": {
+    "d0_cm": 32.610027179845126,
+    "distance_slope": 0.2256485111865475,
+    "intercept_y_cm": 33.47334555856246,
+    "slope_y_per_x": 0.2316223334640693,
+    "angle_from_positive_x_deg": 13.041015873546693
+  },
+  "offset_ns": -0.44577050083394254,
+  "calibration_rmse_ns": 0.09517120413977144,
+  "calibration_max_abs_ns": 0.18427991535435218,
+  "baseline_rule": "median delay of ok row-8 training observations with j % 3 != 0",
+  "calibration_complete_utc": "2026-11-26T02:40:54.886658+00:00",
+  "code_sha256": "772b8c1385663e275b954babb27f91530784daaf665472aff5a9720eeb6d9445",
+  "first_manifest_sha256": "41b75f2dd7992001f6b895c80389ab8b0d951ae7ec49a37b05502b9792a9cc8a",
+  "empty_dat_sha256": {
+    "附件2-测距数据/空场数据/data1/2026-11-12-15-40-36_16000_7.dat": "65b0b86585c7f306e7802a730804c454d704b1439f25bab747e27c2dea2791a7",
+    "附件2-测距数据/空场数据/data2/2026-11-12-15-41-01_16000_7.dat": "6f7355213b9282c546be1a6895f318dd98b9fd7ae2e8c5395c0d1fa37544f6e7",
+    "附件2-测距数据/空场数据/data3/2026-11-12-15-44-00_16000_7.dat": "15fde5c7b245f153a34e930455612481aafd214d0cb96950bd5c857f5bd0a0a0",
+    "附件2-测距数据/空场数据/data4/2026-11-12-15-44-07_16000_7.dat": "166e1ffdce0ba0e269994cff32412cf26d3c5ad3227261718ca47e8938fa8b3c",
+    "附件2-测距数据/空场数据/data5/2026-11-12-15-46-55_16000_7.dat": "d37b60922a8c07142239e59131cfcca09e50b9316fcf06ea30fac7a4560fb657",
+    "附件2-测距数据/空场数据/data6/2026-11-12-15-47-03_16000_7.dat": "d6d538b59f965e310a9c29f4e591bc3e549f931314d877d7661fc64daa40d19f",
+    "附件2-测距数据/空场数据/data7/2026-11-12-15-49-03_16000_7.dat": "464bbdc5ef8fe42886c52b319fa70077c6a8ab53830836bef8723ea226fc795d",
+    "附件2-测距数据/空场数据/data8/2026-11-12-15-49-11_16000_7.dat": "e470a2ca4dbae5703ca068a3dd19aca7e9edddd7523ed95651a3ba9f08f39d68",
+    "附件2-测距数据/空场数据/data9/2026-11-12-15-51-20_16000_7.dat": "597e8496d77fdbc8c8c2ba3c730c76d456e99a1ae6993f87dffbd819af421cd3",
+    "附件2-测距数据/空场数据/data10/2026-11-12-15-51-30_16000_7.dat": "a808b806818577d9c3abef01ad64c10ffc545e324762231f3eb591d1ff975d1f"
+  }
+}
