@@ -1,0 +1,101 @@
+\phantomsection
+\addcontentsline{toc}{section}{参考文献}
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{2.5pt}
+
+\bibitem{problem}
+电子科技大学．2027 年电子科技大学数模竞赛（英文）A 题：单发多收下的雷达信号处理及成像问题．赛题及随题数据附件．
+
+\bibitem{piotrowsky}
+Piotrowsky L, Kueppers S, Jaeschke T, Pohl N.
+Distance measurement using mmWave radar: Micron accuracy at medium range.
+\textit{IEEE Transactions on Microwave Theory and Techniques}, 2022, 70(11), 5259--5270.
+\href{https://doi.org/10.1109/TMTT.2022.3195235}{doi:10.1109/TMTT.2022.3195235}.
+
+\bibitem{li}
+Li P-C, Li M-L. Adaptive imaging using the generalized coherence factor.
+\textit{IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control},
+2003, 50(2), 128--141.
+\href{https://doi.org/10.1109/TUFFC.2003.1182117}{doi:10.1109/TUFFC.2003.1182117}.
+
+\bibitem{seo}
+Seo C H, Yen J T. Sidelobe suppression in ultrasound imaging using dual apodization with cross-correlation.
+\textit{IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control},
+2008, 55(10), 2198--2210.
+\href{https://doi.org/10.1109/TUFFC.919}{doi:10.1109/TUFFC.919}.
+
+\bibitem{plattner}
+Plattner A M. GPRPy: Open-source ground-penetrating radar processing and visualization software.
+\textit{The Leading Edge}, 2020, 39(5), 332--337.
+\href{https://doi.org/10.1190/tle39050332.1}{doi:10.1190/tle39050332.1}.
+
+\bibitem{geffrin}
+Geffrin J-M, Sabouroux P, Eyraud C.
+Free space experimental scattering database continuation: Experimental set-up and measurement precision.
+\textit{Inverse Problems}, 2005, 21(6), S117--S130.
+\href{https://doi.org/10.1088/0266-5611/21/6/S09}{doi:10.1088/0266-5611/21/6/S09}.
+
+\bibitem{cheng}
+Cheng Y, Tian C, Wang H, Zhu W, Ma X, Wang Y.
+Electromagnetic inverse scattering from a single transmitter.
+\textit{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+2026, 34040--34049.
+\href{https://openaccess.thecvf.com/content/CVPR2026/html/Cheng_Electromagnetic_Inverse_Scattering_from_a_Single_Transmitter_CVPR_2026_paper.html}{CVF Open Access}.
+
+\end{thebibliography}
+\label{lastcounted}
+
+\clearpage
+\appendix
+\section{留出组测距与复现资料}
+同号的墙体和金属板是分别采集的两组数据。表中误差取估计值减标称值，保留三位小数；正文的平均绝对误差按舍入前的数值计算。
+\begin{table}[H]
+\centering
+\caption{两种材料各十个留出组的阵面法向距离，单位为 cm。}
+\begin{tabular}{crrr@{\hspace{2em}}rrr}
+\toprule
+& \multicolumn{3}{c}{墙体} & \multicolumn{3}{c}{金属板}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+组号 & 标称值 & 估计值 & 误差 & 标称值 & 估计值 & 误差\\
+\midrule
+2 & 71 & 70.346 & $-0.654$ & 48 & 48.713 & $+0.713$\\
+4 & 62 & 61.819 & $-0.181$ & 87 & 87.116 & $+0.116$\\
+6 & 121 & 121.556 & $+0.556$ & 99 & 99.086 & $+0.086$\\
+8 & 78 & 78.582 & $+0.582$ & 83 & 82.764 & $-0.236$\\
+10 & 82 & 82.312 & $+0.312$ & 70 & 69.822 & $-0.178$\\
+12 & 65 & 64.966 & $-0.034$ & 55 & 55.009 & $+0.009$\\
+14 & 48 & 47.437 & $-0.563$ & 48 & 47.663 & $-0.337$\\
+16 & 46 & 45.505 & $-0.495$ & 59 & 58.608 & $-0.392$\\
+18 & 105 & 104.831 & $-0.169$ & 70 & 69.910 & $-0.090$\\
+20 & 73 & 72.423 & $-0.577$ & 68 & 67.783 & $-0.217$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{电子附表}
+\textbf{S1　通道时延。} 每行对应一副接收天线，以阵列行和行内阵元号定位，另列物理列号。时延以第 4 行第 5 阵元为零点，单位为 ns。“应施时延校正”与测得的相对时延符号相反。
+
+\textbf{S2　工作带幅相校正。} 每路有 67 个频点，分别列出数字频率及其对应的射频频率。对已配准的截窗频谱作均衡时，取末两列组成复系数相乘；该系数已包含相应的幅相校正。逐项检查时可直接读增益（dB）、剩余相位（度）及各自的校正列。
+
+\textbf{S3　留出组垂距。} 每行对应一次目标摆放，距离均以 cm 计。表内保留完整精度，另列上一版预测和同组重复包估计的极差，可分别复算方法改进量和采集内重复性。
+
+\subsection*{复现实验}
+三题计算从“\mbox{A题冻结版v1-20261126.zip}”的“先读我.md”进入，按题号解开相应程序和数值表，原始 DAT 取自赛题附件。复核后墙增强和柱后晚到回波时采用其中的“问题二三追加实测与复现.zip”。各子包的 SHA-256 摘要见“复现包SHA256.txt”。Fresnel 三件实物的公开数据对照另见“\mbox{A题公开实物对标-20261126.zip}”。
+
+\clearpage
+\phantomsection
+\section*{AI 工具使用报告}
+\addcontentsline{toc}{section}{AI 工具使用报告}
+本研究使用 OpenAI Codex 辅助建模、编程和撰写。其参与环节及处理方式如下。
+
+\begin{description}[leftmargin=0pt,style=nextline]
+\item[方法与计算]
+依据题面和附件，由 Codex 辅助整理阵列坐标与传播公式，编写数据读取、通道校准、测距、聚焦及对照实验程序，并在实测数据上运行。对有多种解释的结果，另行比较了坐标约定、墙体增强方式和晚到回波路径。
+
+\item[论文与插图]
+Codex 参与起草中文正文、整理参考文献和排版，使用绘图脚本从实验数组与结果表绘制误差图和成像剖面，并核对图像来源、坐标标注、量纲及图注。文中的几何示意按模型关系绘制，现场照片取自赛题材料。
+
+\item[辅助复核]
+Codex 比对了逐组预测与汇总指标、图中读数与保存的实验结果，并用独立计算检查了部分结论。留出测距的误差依据附件标称距离计算；墙后弱反射与金属物体散射中心按正文给出的证据和适用范围解释。
+\end{description}

@@ -1,0 +1,143 @@
+\section{问题二：远距离回波增强与二维剖面成像}
+\label{sec:q2}
+
+\subsection{难点陈述}
+\label{sec:q2problem}
+
+剖面中两条展宽的反射占主导，分别位于空气等效深度约 165\,cm 与 205\,cm。后者是后墙，偏弱的原因有二：
+波传播更远、且两次穿过前墙。整体提亮远距离并不能解决问题：加给后墙的增益会同样加给它的竞争反射，
+两者之比不变。因此问题二有两个彼此独立的交付物——让远距离可见的增益，以及让后墙\emph{可区分}的成像
+操作——本文分开度量、分开报告。
+
+\subsection{由标定数据确定距离增益}
+\label{sec:gain}
+
+十个已知墙面距离覆盖 42--106\,cm。对每组取通道反射幅度的中位数作为 $A(d)$ 的估计。假定
+$A(d)\propto d^{-p}$，则指数为 $\log A$ 对 $\log d$ 的斜率；普通拟合会被两三个受多径抬升的组主导，
+故用 Theil--Sen 成对斜率中位数 \cite{sen1968}，得 $p=0.595$，于是
+\begin{equation}
+G(y)=\min\Bigl\{3.981,\ \max\Bigl[1,\Bigl(\frac{y}{42}\Bigr)^{0.595}\Bigr]\Bigr\},
+\qquad y\ \text{以 cm 计}.
+\label{eq:gain}
+\end{equation}
+上限 $3.981=10^{12/20}$ 的存在，是因为标定止于 106\,cm 而后墙在 205\,cm：超出标定范围后指数属于外推，
+无界外推会把噪声提得比信号更亮。42\,cm 以内增益为 1。在两个观测深度处补偿分别为 7.07\,dB
+（165\,cm）与 8.19\,dB（205\,cm），后墙相对竞争反射只多 1.12\,dB。这个数字就是"仅靠增益无法解决
+问题二"的定量原因，也是本节其余部分谈相干性而非亮度的原因。
+
+\subsection{两个可辨识度指标}
+\label{sec:metrics}
+
+记沿 $x$ 平均后的像幅度为 $M(y)$。读取后墙中心 $\pm10$\,cm 内的最大值 $M_B$，以及
+$115\le y\le242$\,cm 内、去掉 $M_B$ 附近 $\pm22$\,cm 后的最强峰 $M_R$，定义
+\begin{equation}
+D_{B/R}=20\log_{10}\frac{M_B}{M_R}\ \ \text{(dB)} .
+\label{eq:dbr}
+\end{equation}
+后墙与前墙之比度量亮度，$D_{B/R}$ 度量可分性。在同一幅留出图上，增益把前者从 $-7.92$\,dB 提到
+$-0.31$\,dB，而后者只从 2.47\,dB 提到 3.59\,dB。读图真正面对的是可分性，因此我们优化的是后者。
+
+\subsection{相干反投影}
+\label{sec:bp}
+
+\paragraph{聚焦。}对候选像素 $P=(x,y,68.5)$\,cm、阵位 $j$ 与接收 $i$，预测双程路径
+\begin{equation}
+\tau_{ji}(P)=\frac{\lVert T_j-P\rVert+\lVert P-R_{ji}\rVert}{c};\qquad
+S(P)=\sum_{j,i}w_{ji}(P)v_{ji}(P),\quad W(P)=\sum_{j,i}w_{ji}(P),
+\label{eq:sum}
+\end{equation}
+其中 $v_{ji}$ 为在 $\tau_{ji}$ 处插值并补偿射频相位后的复回波。位于真实位置的反射体使各贡献同相
+叠加，其余位置则相互旋转抵消。这就是写成双基地近场形式的 Kirchhoff 偏移
+\cite{schneider1978,ozdemir2014,savelyev2008}。
+
+\paragraph{孔径权重。}52.5\,cm 孔径、约 47\,cm 作用距离下，同一像素被横向偏移差异很大的天线对观测。
+对收发中点的横向坐标 $x^{\mathrm{mid}}_{ji}$ 施加高斯权重以压制掠射对：
+\begin{equation}
+w_{ji}(P)=\exp\Bigl[-\frac{1}{2}\Bigl(\frac{x-x^{\mathrm{mid}}_{ji}}{\alpha\max(y,18)}\Bigr)^{2}\Bigr],
+\label{eq:gauss}
+\end{equation}
+宽度随深度缩放，使有效张角逐深度大致恒定。系数 $\alpha$ 在分辨率与稳健性之间取舍：过宽则离焦能量
+主导，过窄则斜墙坍缩成一小段。它在 22 个建模阵位上由 $8\times4$ 组（8 种宽度、4 种相干权重）比较
+选出，约束是前墙可见列不少于宽孔径基线的 80\,\%，最终取 $\alpha=0.25$。
+
+\paragraph{相干权重。}归一化相干因子 \cite{hollman1999,li2002}
+\begin{equation}
+C(P)=\frac{|S(P)|^{2}}{W(P)\sum_{j,i}w_{ji}(P)|v_{ji}(P)|^{2}}\in[0,1]
+\label{eq:cf}
+\end{equation}
+在贡献同相等幅时为 1，在相位随机时趋近 0。成像采用刻意温和的权重
+\begin{equation}
+I(P)=\frac{|S(P)|}{W(P)}\bigl(0.25+0.75\sqrt{C(P)}\bigr),
+\label{eq:image}
+\end{equation}
+使相干性差但确实存在的弱墙段仍保留四分之一幅度。
+
+\paragraph{双孔径互相关。}把该行 8 副接收天线分成奇数 4 副与偶数 4 副，分别聚焦后沿深度比较：
+\begin{equation}
+\rho(x,y)=\frac{\bigl|\sum_{k}\hat I_1(x,y_k)\overline{\hat I_2(x,y_k)}\bigr|}
+{\bigl(\sum_k|\hat I_1|^{2}\sum_k|\hat I_2|^{2}\bigr)^{1/2}},
+\qquad
+w_{\mathrm{DA}}=\tfrac12\bigl(1+\max(\rho,0.001)\bigr),
+\label{eq:dax}
+\end{equation}
+$k$ 取窗内 11 个深度样点。两天线组都看到的反射保留，只被一组看到的栅瓣减半。该构造沿用超声的
+双孔径互相关（DAX）\cite{seo2008}。这里取\emph{半}强度是有意的折中：全强度版本在留出图上达到
+11.02\,dB，但前墙只保住 90 列中的 84 列，低于事先约定的 95\,\%；半强度版本保住 87/90 与 74/75。
+
+\subsection{结果}
+\label{sec:q2result}
+
+表~\ref{tab:q2} 在同一批 11 个留出阵位上逐级累加效果，图~\ref{fig:q2-section} 用统一色标给出图像。
+完整链条把 $D_{B/R}$ 从 2.47\,dB 提到 9.97\,dB，其中距离增益贡献 1.12\,dB、收窄孔径 2.95\,dB、
+相干权重 2.57\,dB、双孔径互相关 0.86\,dB。分解并不严格可加（各级相互作用），但说明没有哪一级单独
+决定结果。对全部 33 个阵位，同一流程给出 9.71\,dB。
+
+\begin{table}[!htbp]
+\centering
+\caption{同一批 11 个留出阵位上的后墙对比度随处理级累加的变化，基线与宽孔径相干反投影相同。}
+\label{tab:q2}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+处理 & $D_{B/R}$（dB） & 增量（dB） \\
+\midrule
+宽孔径相干反投影 & 2.470 & -- \\
++ 拟合距离增益 & 3.595 & 1.12 \\
++ 收窄孔径（$\alpha=0.25$） & 6.542 & 2.95 \\
++ 温和相干权重 & 9.116 & 2.57 \\
++ 半强度双孔径互相关 & \textbf{9.973} & 0.86 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{figures/fig_q2_section}
+
+\subsection{墙线与支持区}
+\label{sec:wallline}
+
+墙线用 $y=b+a(x-60)$ 表示，$b$ 为扫描中部深度，$a=\tan\theta$ 为走向。对每个候选，用
+\eqref{eq:mirror} 计算每对收发天线的镜像路径，对齐后求和并记录相干幅度。前墙按整条线计分；后墙中段
+被遮挡，改取左、右各三分之一阵位幅度的几何平均，使只有一端支持的候选被惩罚。这正是把后墙与约
+165\,cm 处强局部反射分开的依据：在第 6 行复核时，只取最亮的远距候选会选中约 165\,cm，要求两端共同
+支持则选中约 204.5\,cm，删去最左 7 站又回到 162.5\,cm。后墙是靠相干支持而非亮度被认定的。
+
+22 个建模阵位给出前墙前表面
+\begin{equation}
+y_A\approx47.0+0.230(x-60)\ \text{cm},\quad \theta_A=+12.95^{\circ},
+\qquad
+y_B\approx205.0-0.005(x-60)\ \text{cm},\quad \theta_B=-0.29^{\circ},
+\label{eq:walls}
+\end{equation}
+而由题图斜率换算为 $+13.20^{\circ}$。11 个留出阵位独立给出后墙中心 204.5\,cm、走向约 $0^{\circ}$。
+在扫描中部 40\,cm 内，前墙加深 9.2\,cm 而后墙只变 0.2\,cm——这就是"前墙倾斜、后墙近乎水平"的
+定量内容。
+
+拟合出的直线不是证据。逐列要求——在线两侧 $\pm6$\,cm 内存在峰值、达到该墙最强列的 $-14$\,dB、
+且高于近旁杂波 3\,dB——同时满足才标记为有支持。后墙于是只在 $x\in[-20,25]$ 与 $[113,140]$\,cm
+有支持，中段低于门限，与"被前墙遮挡"一致（图~\ref{fig:q2-wall}）。支持区间与题图前缘投影的交并比
+为 0.920，而"由波形估计墙端点"的另一方案为 0.644；我们画两段实测区间，而不把直线补全。
+
+有两个量是刻意不提取的：像中的条带宽度由带宽、波束与墙内传播决定，而非墙厚，故题给 10.5 与
+35\,cm 只用于描述场景、不作反演；实测 205\,cm 与题图 200\,cm 的差异也无法归因于单一参数。
+
+\input{figures/fig_q2_wall}

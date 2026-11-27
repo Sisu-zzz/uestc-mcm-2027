@@ -1,0 +1,22 @@
+\documentclass[UTF8,fontset=fandol,border=1.5pt]{standalone}
+\usepackage{ctex}
+\usepackage{graphicx,tabularx,booktabs}
+\graphicspath{{../图版/}{图版/}}
+\begin{document}
+\begin{minipage}{164mm}
+\noindent\makebox[.48\linewidth][l]{\small\sffamily\textbf{a}\quad 局部散射}
+\hfill\makebox[.48\linewidth][l]{\small\sffamily\textbf{b}\quad 墙--柱折返}
+\par\vspace{.4mm}
+\noindent\includegraphics[width=\linewidth]{late_echo_mechanism.png}
+\par\vspace{1.0mm}
+\small
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabularx}{\linewidth}{@{}l *{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+模型 & 仅平面 & 平面加折返 & 平面加局部点 & 平面加两种路径\\
+\midrule
+留出波形误差 & 0.613 & 0.498 & 0.472 & 0.465\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{document}

@@ -1,0 +1,42 @@
+Ground-penetrating radar sees a wall only through echoes, and in a single-transmitter array
+every echo is distorted twice: once by the geometry that separates the transmitter from each
+of 63 receivers, and once by the receive chain that follows it. We treat the two separately.
+A common front end registers every packet against the empty-field direct wave -- integer lag,
+then 0.1-sample fractional lag with the phase ramp of the reversed radio-frequency axis --
+de-embeds the mirror-image propagation distance, identifies the per-channel complex response
+over ten known distances, and inverts it with an equaliser bounded to $[0.25,4]$. Channel
+spread falls from $74.1^{\circ}$ to $14.4^{\circ}$ in phase, from 1.80 to 1.33\,dB in
+amplitude and from 0.176 to 0.063\,ns in group delay.
+
+Direct-wave suppression uses a ten-template library, a complex scale fitted by least squares
+on a $\pm3$-sample window, and a raised-cosine blend back to the fixed average within seven
+samples. It removes 32.62\,dB from the direct window while the target window changes by only
+$-0.174$\,dB, and a quarter-amplitude echo injected into held-out empty fields is recovered at
+a median signal-to-noise ratio of 25.46\,dB. Ranging then combines material templates,
+quadratic peak interpolation, phase refinement, a median over 63 channels and a tapered
+array-plane correction: 0.325\,cm mean absolute error (maximum 0.713\,cm) on twenty held-out
+groups.
+
+For the wall scene the calibration groups give an attenuation of $d^{-0.595}$. The resulting
+12\,dB-capped gain brightens the back wall by 8.19\,dB but its competitor by 7.07\,dB, so
+brightness alone raises the back-wall contrast by only 1.12\,dB. The remaining 6.4\,dB comes
+from coherence -- a narrowed Gaussian aperture, a mild coherence factor and a half-strength
+dual-aperture correlation -- which raises the contrast from 2.47 to 9.97\,dB on held-out
+positions while keeping 87 of 90 front-wall columns. The front wall is found at
+$y=47.0+0.230(x-60)$\,cm with a strike of $+12.95^{\circ}$, the back wall at
+$y=205.0-0.005(x-60)$\,cm with $-0.29^{\circ}$, and the back wall is supported only at the two
+ends of the scan.
+
+Extending the imager to a volume on a 2.5\,cm grid, a free wall tilt is rejected because it
+adds less than 1\,dB and reverses sign between the two halves of the aperture; the vertical
+model gives $47.0+0.218(x-60)$ and $205.7-0.0095(x-60)$\,cm, reproduced independently by the
+held-out positions as 47.0 and 205.2\,cm. In the metal scene the shovel is located at
+$(96.1,79.3,45.3)$\,cm and the column at $(29.5,145.6,47.4)$\,cm, stable to 0.56 and 0.21\,cm
+and standing 21.3 and 23.8\,dB above the background. Every result is scored on array positions
+that took no part in fitting, and the limitations -- integer labels, air-equivalent depth, and
+a height that measures a scattering centre rather than an extent -- are stated rather than
+smoothed away.
+
+\par\medskip
+\noindent\textbf{Keywords:} ground-penetrating radar; channel calibration; direct-wave
+suppression; back-projection; coherence factor; three-dimensional imaging

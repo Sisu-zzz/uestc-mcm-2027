@@ -1,0 +1,68 @@
+\appendix
+\section*{Appendix A: Report on the Use of AI Tools}
+\addcontentsline{toc}{section}{Appendix A: Report on the Use of AI Tools}
+\markboth{Appendix A}{Appendix A}
+
+This appendix is submitted as required by the contest rules and is excluded from the
+25-page limit. It records which parts of the submission were produced or assisted by
+artificial-intelligence tools, and which parts were produced by the team.
+
+\paragraph{What the tools were used for.}
+\begin{itemize}
+\item \textbf{Literature retrieval and metadata verification.} Candidate references were
+retrieved from the Crossref API and each DOI, author list, journal, volume and page range was
+read back from the registered metadata before the entry was written. No reference in the
+bibliography was typed from memory without this check.
+\item \textbf{Language and typesetting.} The LaTeX source, the English wording and the Chinese
+rendering were prepared with an AI assistant from the team's own modelling notes. The
+assistant did not invent any numerical result: every number in the paper is copied from the
+frozen result files listed in the reproduction manifest.
+\item \textbf{Figure re-rendering.} The data figures were produced by the team's Python
+scripts. Re-labelling them in English is an outstanding task, listed in Table~\ref{tab:figstatus}.
+\end{itemize}
+
+\paragraph{What the tools were not used for.}
+The acquisition, the signal model, the calibration design, the choice of estimators and the
+validation protocol are the team's work and were fixed before the text was written. No data
+were generated, extrapolated or edited by a tool. No citation was accepted without opening
+the registered metadata, and no result was reported that is not reproducible by the commands
+in the manifest.
+
+\paragraph{Human review.}
+Every section was read against the corresponding result file; every table was regenerated
+from the file it cites; and the final PDF was inspected page by page.
+
+\section*{Appendix B: Status of the Figures}
+\addcontentsline{toc}{section}{Appendix B: Status of the Figures}
+\markboth{Appendix B}{Appendix B}
+
+Two figures are drawn directly in Ti\emph{k}Z and carry English annotations. The seven
+data figures are the team's original outputs; their axis labels and legends are in Chinese in
+this version, and the English re-rendering is scheduled as listed below. The underlying data
+and the plotted quantities do not change in that re-rendering.
+
+\begin{table}[H]
+\centering
+\caption{Annotation status of the figures.}
+\label{tab:figstatus}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Figure & Content & Annotations & English re-rendering \\
+\midrule
+Figure~\ref{fig:workflow} & overall workflow & English (Ti\emph{k}Z) & complete \\
+Figure~\ref{fig:array} & array geometry & English (Ti\emph{k}Z) & complete \\
+Figure~\ref{fig:q1-cal} & channel equalisation & Chinese & pending \\
+Figure~\ref{fig:q1-supp} & direct-wave suppression & Chinese & pending \\
+Figure~\ref{fig:q1-range} & ranging error & Chinese & pending \\
+Figure~\ref{fig:q2-section} & section images & Chinese & pending \\
+Figure~\ref{fig:q2-wall} & wall support & Chinese & pending \\
+Figure~\ref{fig:q3-wall3d} & 3-D walls & Chinese & pending \\
+Figure~\ref{fig:q3-metal} & 3-D metal scene & Chinese & pending \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The complete source code, the frozen result tables and the reproduction manifest are delivered
+in the companion archive; the code appendix is a separate file and is likewise excluded from
+the 25-page limit.

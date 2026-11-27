@@ -1,0 +1,247 @@
+\section{问题一：通道校准、直射波抑制与测距}
+\label{sec:q1}
+
+\subsection{总体思路}
+\label{sec:q1overview}
+
+三个小问是串联的：通道一致才能一致地估计背景，背景去除之后才能测量目标时延。因此我们把随包变化的
+\emph{动态}错位交给配准，把接收链路的\emph{静态}不一致交给均衡。二者混在一起是常见失败模式：若同时
+估计，一个采样点的配准误差与通道时延无法区分。整条流程在奇数组上完成选择，偶数组只用于评分。
+
+\subsection{配准}
+\label{sec:registration}
+
+记第 $r$ 行折叠后的记录为 $x_r[n]$，首个空场包对应记录为 $x^{(0)}_r[n]$。整数位移取
+\begin{equation}
+m^{\star}=\arg\max_{m}\Bigl|\sum_{i\in r}\sum_{n}x_r[n]\,\overline{x^{(0)}_r[n-m]}\Bigr|,
+\label{eq:intreg}
+\end{equation}
+整行共用一个位移是合理的，因为同一行 8 副天线共用一块采集板，相对时序由硬件固定。残余是采样点的
+小数倍，在直达峰前 7 点至峰后 2 点的窗内估计
+\begin{equation}
+J(\delta)=\Bigl|\sum_{i\in r}\frac{\sum_{n\in\Omega}x_r[n]\overline{x^{(0)}_r[n-\delta]}}
+{\bigl(\sum_{n\in\Omega}|x_r[n]|^{2}\bigr)^{1/2}\bigl(\sum_{n\in\Omega}|x^{(0)}_r[n-\delta]|^{2}\bigr)^{1/2}}\Bigr|,
+\qquad \delta\in\{-0.9,\dots,0.9\},
+\label{eq:fracreg}
+\end{equation}
+并以相位斜坡 $\exp(-\mathrm{j}2\pi F\delta)$ 施加。逐通道归一化后再求和，避免强通道单独决定整行
+位移；把窗限定在直达波附近，使估计锚定在稳定的早到分量而非目标。配准逐包逐行重估；若省略这一步，
+阵列会在阵位之间随机跳动零点几个采样点，使所有成像结果变模糊。
+
+\subsection{通道均衡}
+\label{sec:equalisation}
+
+\paragraph{去嵌入。}当 $s_i\ne s_{i'}$ 时，两路观测同一平面所累积的路径不同，孔径边缘处差值可达数
+纳秒，因此先扣除几何项。设 $Y_{gi}(F)$ 为标定组 $g$ 中第 $i$ 路的频谱，$L_{gi}$ 由
+\eqref{eq:mirror} 给出，则
+\begin{equation}
+Z_{gi}(F)=Y_{gi}(F)\exp\!\Bigl(-\mathrm{j}2\pi f_R\frac{L_{gi}}{c}\Bigr)\frac{L_{gi}}{L_{g,r}},
+\label{eq:deembed}
+\end{equation}
+其中 $r$ 为参考通道（第 4 行行内第 5 副），末项为 $1/L$ 扩散补偿。
+
+\paragraph{参数估计。}在 $G=10$ 个标定组上，
+\begin{equation}
+\bar A_i(F)=\exp\Bigl(\operatorname*{median}_{g}\ln\bigl|Z_{gi}/Z_{gr}\bigr|\Bigr),
+\qquad
+\bar\phi_i(F)=\arg\Bigl(\sum_{g}\frac{Z_{gi}\overline{Z_{gr}}}{|Z_{gi}Z_{gr}|}\Bigr),
+\label{eq:est}
+\end{equation}
+并沿频率轻微平滑。中位数抑制受多径主导的组，圆均值是 $\pm\pi$ 折返相位的正确平均。实际施加的
+均衡器为
+\begin{equation}
+C_i(F)=\frac{\exp\bigl(-\mathrm{j}\arg H_i(F)\bigr)}{\operatorname{clip}\bigl(|H_i(F)|,0.25,4\bigr)},
+\qquad H_i=\bar A_i e^{\mathrm{j}\bar\phi_i}.
+\label{eq:eq}
+\end{equation}
+限幅是必要的：在深衰减频点，无约束的逆滤波会以同样倍数放大噪声，得到"很锐利但由伪影主导"的像。
+带外不做均衡，后续匹配滤波也只在工作带内积分。
+
+\paragraph{三项报告量。}把窗恢复到共同采样原点后，在数字 0.55--1.45\,GHz 上对解缠相位作直线拟合。
+$f$ 以 GHz 计时，斜率 $m$ 给出 $\Delta\tau_i=-m/(2\pi)$\,ns，剩余相位为拟合相位减去该线性项，增益为
+$20\log_{10}|H_i|$；例如第 3 行行内第 2 副测得 $-0.197$\,ns，应施加 $+0.197$\,ns。需要注意：这些量
+是 $H_i$ 在同一原点下的\emph{分解}，预测时是乘完整复数 $C_i(F)$，不再重复施加，否则同一误差被校正
+两次。
+
+\paragraph{结果。}表~\ref{tab:calib} 给出 20 个留出组上的一致性指标。三项都改善，但并不均匀：最外侧
+天线（第 8 行第 1 列）仍保留明显的频率相关残差（图~\ref{fig:q1-cal}），我们如实报告而不做平滑掩盖。
+
+\begin{table}[!htbp]
+\centering
+\caption{20 个留出组上的通道一致性：相对参考通道的偏差绝对值中位数，相位与幅度按 20 组
+$\times$ 62 路 $\times$ 67 个工作带频点汇总，群时延按 20 $\times$ 62 对汇总。三行彼此相关，不是独立
+实验。}
+\label{tab:calib}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+指标 & 校准前 & 校准后 \\
+\midrule
+全工作带相对相位 & 74.14$^{\circ}$ & 14.40$^{\circ}$ \\
+全工作带相对幅度 & 1.803\,dB & 1.326\,dB \\
+核心带相对群时延 & 0.176\,ns & 0.063\,ns \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{figures/fig_q1_cal}
+
+\subsection{直射波抑制}
+\label{sec:suppression}
+
+固定减去空场均值会留下正比于发射泄漏包间变化的残差；而让模型拟合整段波形又可能把目标一起减掉。
+本设计只在目标不可能出现的位置允许自适应，即直达波附近几个采样点。设 $B_i^{(k)}[n]$ 为第 $i$ 路
+第 $k$ 个空场模板，在 $\Omega=\{|n|\le3\}$ 上求
+\begin{equation}
+\alpha_{ki}=\frac{\sum_{n\in\Omega}B_i^{(k)*}[n]x_i[n]}{\sum_{n\in\Omega}|B_i^{(k)}[n]|^{2}},
+\qquad
+k^{\star}=\arg\min_{k}\operatorname*{median}_{i}
+\frac{\sum_{\Omega}|x_i-\alpha_{ki}B_i^{(k)}|^{2}}{\sum_{\Omega}|x_i|^{2}},
+\label{eq:alpha}
+\end{equation}
+把 $|\alpha_{ki}|$ 限在 $[0.65,1.50]$ 而保留其相位；整包只选一个模板，因为直射波是全体阵列的事件。
+估计背景为
+\begin{equation}
+\hat b_i[n]=\bar B_i[n]+w_b[n]\bigl(\alpha_{k^{\star}i}B_i^{(k^{\star})}[n]-\bar B_i[n]\bigr),
+\qquad
+w_b[n]=\tfrac12\Bigl[1+\cos\Bigl(\pi\,\operatorname{clip}\bigl(\tfrac{|n|-3}{4},0,1\bigr)\Bigr)\Bigr],
+\label{eq:blend}
+\end{equation}
+输出为 $y_i=x_i-\hat b_i$：三点内权重为 1，3--7 点余弦渐退，更远处退回固定均值。这是对物理的建模
+而非定理，因此必须直接验证。
+
+留出验证有三项：直达窗能量下降量；目标窗能量变化与复波形相似度；以及注入试验——把某实测反射的
+27 个四分之一幅度副本注入 9 个留出空场（整数配准之后注入），再走完整条链（表~\ref{tab:supp}、
+图~\ref{fig:q1-supp}）。
+
+\begin{table}[!htbp]
+\centering
+\caption{留出数据上的直射波抑制。能量均为窗能量；注入试验为 9 个空场中的 27 个弱回波。}
+\label{tab:supp}
+\footnotesize
+\begin{tabular}{@{}lc@{}}
+\toprule
+检验项 & 数值 \\
+\midrule
+直达窗抑制量（中位数） & $32.62$\,dB \\
+目标窗能量变化（中位数） & $-0.174$\,dB \\
+目标窗复波形相似度（中位数） & $0.993$ \\
+注入后恢复信噪比，中位数（最小值） & $25.46$\,dB（$17.48$\,dB） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{figures/fig_q1_supp}
+
+目标窗本身含残余背景，因此 0.993 的相似度只是恢复保真度的上界；注入试验才是把"已知回波的恢复"与
+"未知场景内容"分开的手段。
+
+\subsection{测距}
+\label{sec:ranging}
+
+\paragraph{动机。}名义分辨率 10.71\,cm、一个采样点 3.75\,cm，而实测精度为 0.325\,cm。精度来自连续
+时延估计而非离散取峰：包络给出粗位置，载波相位给出一周期内的位置，几何再把 63 路估计在稳健损失下
+融合。
+
+\paragraph{模板匹配与亚采样插值。}每种材料有自己的模板 $T_{mi}(F)$，由标定组经去嵌入、均衡与单位
+能量对齐得到。对已知材料的待测组，
+\begin{equation}
+r_i[n]=\mathrm{IFFT}\bigl\{\mathbb{1}_{\mathcal{B}}(F)\,C_i(F)\,Y_i(F)\,T^{*}_{mi}(F)\bigr\}.
+\label{eq:match}
+\end{equation}
+模板已包含标定几何，因此相关峰位置度量的是传播路径，而不是相对直达波的偏移。令
+$a=|r_i[k-1]|^{p}$、$b=|r_i[k]|^{p}$、$c_+=|r_i[k+1]|^{p}$，$p=0.19$（与汉明包络匹配的幂次），
+抛物线顶点
+\begin{equation}
+\ell_0=k+\frac{a-c_+}{2(a-2b+c_+)}
+\label{eq:qips}
+\end{equation}
+仅在 $k$ 为有效局部极大时保留 \cite{mmwranging}。随后用相位在周期内细化：在数字中心 $F_c=0.25$
+解调后，
+\begin{equation}
+\hat\ell=\ell_0+\frac{\operatorname{wrap}\bigl(\phi-2\pi(1-F_c)\ell_0\bigr)}{2\pi(1-F_c)},
+\label{eq:refine}
+\end{equation}
+其中因子 $(1-F_c)$ 来自反向的射频频轴。细化只能和它的起始峰一样可靠，因此融合必须稳健。
+
+\paragraph{反演、融合与修正。}由时延得路径，逐路反演
+\begin{equation}
+\hat d_i=\tfrac12\sqrt{\max\bigl(0,(c\hat\tau_i)^{2}-s_i^{2}\bigr)},
+\qquad d_0=\operatorname*{median}_i\hat d_i .
+\label{eq:invert}
+\end{equation}
+中位数能抵抗少数被多径俘获的通道，但对结构不敏感：若左侧天线系统性偏大，中位数平均正确而逐路皆错。
+因此把残差 $e_i=\hat d_i-d_0$ 建模为
+\begin{equation}
+e_i\approx a+b_xx_i+b_zz_i+b_r\bigl(x_i^{2}+z_i^{2}-\overline{x^{2}+z^{2}}\bigr),
+\qquad
+\Delta d=\beta_0+\beta_xb_x+\beta_zb_z,
+\label{eq:trend}
+\end{equation}
+用迭代重加权最小二乘拟合（五次迭代，残差超过 0.22\,cm 降权），$\beta$ 由标定组岭回归给出（惩罚
+2、0.5、0.5）并限幅 $\pm1.1$\,cm，最终只用常数与两个斜率。修正量在标定范围外渐退：
+\begin{equation}
+h=\max(d_{\min}-d_0,\,d_0-d_{\max},\,0),\qquad
+w_d=\operatorname{clip}\Bigl(1-\frac{h}{10.71},0,1\Bigr),\qquad
+\hat d=d_0+w_d\Delta d,
+\label{eq:taper}
+\end{equation}
+使数据驱动的部分在超出学习范围约一个分辨单元后消失。斜率是可观测特征，其来源可能包括多径、残余
+通道响应与摆放差异，不能读作平面倾角。
+
+\paragraph{结果。}在 20 个留出组上，冻结模型给出平均绝对误差 0.325\,cm（RMSE 0.392\,cm，最大
+0.713\,cm），墙体 0.412\,cm、金属板 0.237\,cm（表~\ref{tab:range}）。残差随距离无明显趋势——最大
+出现在 48\,cm、最小在 55\,cm——说明修正并未掩盖某种距离相关偏差。标签为整厘米，故这些数字度量的是与
+标称距离的一致性，而非与独立测量的偏差。
+
+\begin{table}[!htbp]
+\centering
+\caption{20 个留出组的测距结果（cm）。组号为各材料的偶数次采集；标称距离来自文件夹名，只用于评分。}
+\label{tab:range}
+\footnotesize
+\begin{tabular}{@{}cccc|cccc@{}}
+\toprule
+\multicolumn{4}{c|}{\textbf{墙体}} & \multicolumn{4}{c}{\textbf{金属板}} \\
+组号 & 标称 & 估计 & 误差 & 组号 & 标称 & 估计 & 误差 \\
+\midrule
+2  & 71  & 70.35  & $-0.65$ & 2  & 48 & 48.71 & $+0.71$ \\
+4  & 62  & 61.82  & $-0.18$ & 4  & 87 & 87.12 & $+0.12$ \\
+6  & 121 & 121.56 & $+0.56$ & 6  & 99 & 99.09 & $+0.09$ \\
+8  & 78  & 78.58  & $+0.58$ & 8  & 83 & 82.76 & $-0.24$ \\
+10 & 82  & 82.31  & $+0.31$ & 10 & 70 & 69.82 & $-0.18$ \\
+12 & 65  & 64.97  & $-0.03$ & 12 & 55 & 55.01 & $+0.01$ \\
+14 & 48  & 47.44  & $-0.56$ & 14 & 48 & 47.66 & $-0.34$ \\
+16 & 46  & 45.50  & $-0.50$ & 16 & 59 & 58.61 & $-0.39$ \\
+18 & 105 & 104.83 & $-0.17$ & 18 & 70 & 69.91 & $-0.09$ \\
+20 & 73  & 72.42  & $-0.58$ & 20 & 68 & 67.78 & $-0.22$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{消融。}逐级去掉一个环节（表~\ref{tab:ablation}）可见顺序比单个数字更重要：仅用材料模板
+加包络插值为 0.458\,cm，加入相位细化与重新标定为 0.375\,cm，残差趋势修正把它推到 0.35\,cm 以下。
+渐退在主划分上代价 0.012\,cm，换来的是标定范围不覆盖测试范围时的稳健性。
+
+\begin{table}[!htbp]
+\centering
+\caption{同一批 20 个留出组上的消融。每行在其上一行基础上增加一级；"v1"与前一行只差渐退
+\eqref{eq:taper}。}
+\label{tab:ablation}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+配置 & MAE（cm） & 最大误差（cm） \\
+\midrule
+材料模板 + 包络峰值 & 0.458 & 1.382 \\
++ 相位细化 & 0.366 & 0.756 \\
++ 亚采样配准与重新标定 & 0.375 & 0.750 \\
++ 残差趋势修正（无渐退） & 0.313 & 0.706 \\
+\textbf{v1：加外推渐退} & \textbf{0.325} & \textbf{0.713} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+冻结模型误差最大的是 48\,cm 金属板：基础估计 48.72875\,cm，渐退权重 0.69447，实际修正
+$-0.01608$\,cm，预测 48.71267\,cm。同一块板两次采集给出 48.713 与 47.663\,cm，相差 1.05\,cm，
+大于模型的平均误差。模型把标称距离复现到约三分之一厘米，而组间散布约一厘米，这反映的是安装与标签
+的不确定性。

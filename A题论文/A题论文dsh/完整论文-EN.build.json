@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-26T12:47:30.894274+00:00",
+  "passed": true,
+  "main_tex": "main.tex",
+  "project_root": "D:\\数学建模\\A题论文\\完整论文-EN",
+  "source_sha256": "b0ba6a1e95cf55b50113630b6e9e002890fe1f3b581d52da3976b4a1a3eed8f2",
+  "compiled_source_sha256": "b0ba6a1e95cf55b50113630b6e9e002890fe1f3b581d52da3976b4a1a3eed8f2",
+  "post_build_source_sha256": "b0ba6a1e95cf55b50113630b6e9e002890fe1f3b581d52da3976b4a1a3eed8f2",
+  "pdf_sha256": "66e0d18e7d505c98b910edc985a3fa011e86d3bd565aa74292bb2e0f13a783d6",
+  "project_manifest_sha256": "61494bead7e033bd6c4606292716cd559a3520e63ff3c495224d2f3e2cba1485",
+  "engine": "xelatex",
+  "tools": {
+    "latexmk": {
+      "path": "D:\\texlive\\2026\\bin\\windows\\latexmk.EXE",
+      "version": "Initial Win CP for (console input, console output, system): (CP936, CP65001, CP936)"
+    },
+    "xelatex": {
+      "path": "D:\\texlive\\2026\\bin\\windows\\xelatex.EXE",
+      "version": "XeTeX 3.141592653-2.6-0.999998 (TeX Live 2026)"
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "D:\\texlive\\2026\\bin\\windows\\latexmk.EXE",
+        "-norc",
+        "-gg",
+        "-xelatex",
+        "-e",
+        "$xelatex = 'xelatex -no-shell-escape %O %S'",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-outdir=build",
+        "main.tex"
+      ],
+      "cwd": "D:\\数学建模\\A题论文\\完整论文-EN",
+      "returncode": 0,
+      "duration_seconds": 31.588
+    }
+  ],
+  "warnings": [],
+  "allowed_warnings": [],
+  "warning_override": {
+    "patterns": [],
+    "reason": null
+  },
+  "issues": [],
+  "reproduce": "D:\\anaconda\\python.exe C:\\Users\\lenovo\\.dsh\\skills\\math-modeling\\tools\\latex\\scripts\\latex_paper.py build D:\\数学建模\\A题论文\\完整论文-EN\\main.tex --engine xelatex --timeout 300 --publish D:\\数学建模\\A题论文\\完整论文-EN.pdf --overwrite"
+}

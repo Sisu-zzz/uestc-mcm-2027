@@ -1,0 +1,288 @@
+﻿\section{Task 1: Calibration, Direct-Wave Removal and Ranging}
+\label{sec:q1}
+
+\subsection{Overview}
+\label{sec:q1overview}
+
+The three sub-problems are chained: channels must agree before the background can be
+estimated consistently, and the background must be removed before a delay can be measured. We
+therefore separate a \emph{dynamic} misalignment, which changes from packet to packet and is
+handled by registration, from a \emph{static} mismatch of the receive chains, which is handled
+by equalisation. Conflating them is the common failure mode: a one-sample registration error
+is indistinguishable from a channel delay if both are estimated at once. The pipeline was
+selected on the odd-numbered groups and opened on the even-numbered groups only for scoring.
+
+\subsection{Registration}
+\label{sec:registration}
+
+Let $x_r[n]$ be the folded record of row $r$ and $x^{(0)}_r[n]$ its counterpart in the first
+empty-field packet. The integer lag is
+\begin{equation}
+m^{\star}=\arg\max_{m}\Bigl|\sum_{i\in r}\sum_{n}x_r[n]\,\overline{x^{(0)}_r[n-m]}\Bigr|,
+\label{eq:intreg}
+\end{equation}
+shared by the whole row, which is legitimate because the eight antennas of a row sit on one
+digitising board. The residual is a fraction of a sample, estimated on the window spanning
+seven samples before to two after the direct peak,
+\begin{equation}
+J(\delta)=\Bigl|\sum_{i\in r}\frac{\sum_{n\in\Omega}x_r[n]\overline{x^{(0)}_r[n-\delta]}}
+{\bigl(\sum_{n\in\Omega}|x_r[n]|^{2}\bigr)^{1/2}\bigl(\sum_{n\in\Omega}|x^{(0)}_r[n-\delta]|^{2}\bigr)^{1/2}}\Bigr|,
+\qquad \delta\in\{-0.9,\dots,0.9\},
+\label{eq:fracreg}
+\end{equation}
+and applied as the ramp $\exp(-\mathrm{j}2\pi F\delta)$. Normalising each channel before
+summing stops one strong channel from deciding the shift, and restricting the window to the
+direct arrival keeps the estimate anchored to an early, stable component rather than to the
+target. Registration is re-estimated per packet and row; without it the array would appear to
+jump by a random fraction of a sample between positions, broadening every focused image.
+
+\subsection{Channel Equalisation}
+\label{sec:equalisation}
+
+\paragraph{De-embedding.} Because two channels observing the same plane accumulate different
+paths whenever $s_i\ne s_{i'}$, and the difference reaches several nanoseconds at the aperture
+edges, the geometric term is removed first. With $Y_{gi}(F)$ the spectrum of channel $i$ in
+calibration group $g$ and $L_{gi}$ its path from \eqref{eq:mirror},
+\begin{equation}
+Z_{gi}(F)=Y_{gi}(F)\exp\!\Bigl(-\mathrm{j}2\pi f_R\frac{L_{gi}}{c}\Bigr)\frac{L_{gi}}{L_{g,r}},
+\label{eq:deembed}
+\end{equation}
+where $r$ is the reference channel (row 4, in-row antenna 5) and the last factor is the $1/L$
+spreading.
+
+\paragraph{Estimation.} Over the $G=10$ calibration groups the relative response is
+\begin{equation}
+\bar A_i(F)=\exp\Bigl(\operatorname*{median}_{g}\ln\bigl|Z_{gi}/Z_{gr}\bigr|\Bigr),
+\qquad
+\bar\phi_i(F)=\arg\Bigl(\sum_{g}\frac{Z_{gi}\overline{Z_{gr}}}{|Z_{gi}Z_{gr}|}\Bigr),
+\label{eq:est}
+\end{equation}
+each smoothed along frequency. The median rejects groups dominated by multipath; the circular
+mean is the correct average for angles that wrap at $\pm\pi$. The applied equaliser is
+\begin{equation}
+C_i(F)=\frac{\exp\bigl(-\mathrm{j}\arg H_i(F)\bigr)}{\operatorname{clip}\bigl(|H_i(F)|,0.25,4\bigr)},
+\qquad H_i=\bar A_i e^{\mathrm{j}\bar\phi_i}.
+\label{eq:eq}
+\end{equation}
+The clamp matters: where a channel is deeply attenuated an unconstrained inverse amplifies
+noise by the same factor, producing a sharp but artefactual image. Nothing is applied outside
+the working band, and the matched filter integrates over that band only.
+
+\paragraph{The three reported quantities.} Returning the window to a common sampling origin,
+the unwrapped phase is fitted by a straight line over the digital band 0.55--1.45\,GHz. With
+$f$ in gigahertz the slope $m$ gives $\Delta\tau_i=-m/(2\pi)$\,ns, the residual phase is the
+fitted phase minus that line, and the gain is $20\log_{10}|H_i|$; for example row 3, in-row
+antenna 2 measures $-0.197$\,ns and is corrected by $+0.197$\,ns. These quantities are a
+\emph{decomposition} of $H_i$ at a common origin -- the predictor multiplies by the full
+complex $C_i(F)$ and does not apply them again, which would correct the same error twice.
+
+\paragraph{Result.} Table~\ref{tab:calib} reports the three consistency metrics on the twenty
+held-out groups. All improve, but not uniformly: the outermost antenna (row 8, column 1)
+retains a visible frequency-dependent residual (Figure~\ref{fig:q1-cal}), which is reported
+rather than smoothed away.
+
+\begin{table}[H]
+\centering
+\caption{Channel consistency on the 20 held-out groups: median absolute deviation from the
+reference channel, pooled over 20 groups $\times$ 62 channels $\times$ 67 in-band frequencies
+(phase, amplitude) and 20 $\times$ 62 pairs (group delay). The rows are correlated, not
+independent experiments.}
+\label{tab:calib}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Metric & Before & After \\
+\midrule
+Relative phase over the full band & 74.14$^{\circ}$ & 14.40$^{\circ}$ \\
+Relative amplitude over the full band & 1.803\,dB & 1.326\,dB \\
+Relative group delay in the core band & 0.176\,ns & 0.063\,ns \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{figures/fig_q1_cal}
+
+\subsection{Direct-Wave Suppression}
+\label{sec:suppression}
+
+A fixed subtraction of the empty-field average leaves a residual proportional to the packet-to-packet
+change of the transmit leakage; the opposite extreme, fitting the whole trace, can absorb the
+target. The design allows adaptation only where the target cannot be, i.e.\ within a few
+samples of the direct arrival. With $B_i^{(k)}[n]$ the ten group-averaged empty-field templates
+of channel $i$, we solve on $\Omega=\{|n|\le3\}$
+\begin{equation}
+\alpha_{ki}=\frac{\sum_{n\in\Omega}B_i^{(k)*}[n]x_i[n]}{\sum_{n\in\Omega}|B_i^{(k)}[n]|^{2}},
+\qquad
+k^{\star}=\arg\min_{k}\operatorname*{median}_{i}
+\frac{\sum_{\Omega}|x_i-\alpha_{ki}B_i^{(k)}|^{2}}{\sum_{\Omega}|x_i|^{2}},
+\label{eq:alpha}
+\end{equation}
+clamping $|\alpha_{ki}|$ to $[0.65,1.50]$ while keeping its phase, and choosing one template
+per packet because the direct wave is a whole-array event. The estimated background is
+\begin{equation}
+\hat b_i[n]=\bar B_i[n]+w_b[n]\bigl(\alpha_{k^{\star}i}B_i^{(k^{\star})}[n]-\bar B_i[n]\bigr),
+\qquad
+w_b[n]=\tfrac12\Bigl[1+\cos\Bigl(\pi\,\operatorname{clip}\bigl(\tfrac{|n|-3}{4},0,1\bigr)\Bigr)\Bigr],
+\label{eq:blend}
+\end{equation}
+and the cleaned trace is $y_i=x_i-\hat b_i$: unity weight within three samples, a cosine
+taper to seven, and the fixed average beyond. This is a model of the physics, not a theorem,
+so it is validated directly.
+
+Three held-out checks are used: the energy drop in the direct window; the energy change and
+complex similarity in the target window; and an injection test in which 27 copies of a measured
+reflection at a quarter amplitude are added to nine held-out empty-field groups after integer
+registration and recovered through the whole chain (Table~\ref{tab:supp},
+Figure~\ref{fig:q1-supp}).
+
+\begin{table}[H]
+\centering
+\caption{Direct-wave suppression on held-out data. Energies are window energies; the injection
+test uses 27 weak echoes in 9 empty-field groups.}
+\label{tab:supp}
+\footnotesize
+\begin{tabular}{@{}lc@{}}
+\toprule
+Check & Value \\
+\midrule
+Direct-window suppression (median) & $32.62$\,dB \\
+Change of target-window energy (median) & $-0.174$\,dB \\
+Complex waveform similarity in the target window (median) & $0.993$ \\
+Recovered SNR after injection, median (minimum) & $25.46$\,dB ($17.48$\,dB) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{figures/fig_q1_supp}
+
+The target window contains residual background, so the similarity of 0.993 is an upper bound
+on the fidelity of the recovered reflection; the injection test is what isolates the recovery
+of a known echo from the unknown content of the scene.
+
+\subsection{Ranging}
+\label{sec:ranging}
+
+\paragraph{Motivation.} The nominal resolution is 10.71\,cm and one sample is 3.75\,cm, yet the
+measured accuracy is 0.325\,cm. The gain comes from estimating a continuous delay rather than
+picking a discrete peak: the envelope locates the peak coarsely, the carrier phase within a
+period, and the geometry combines 63 such estimates under a robust loss.
+
+\paragraph{Template matching and sub-sample interpolation.} Each material has its own template
+set $T_{mi}(F)$, built from the calibration groups by de-embedding, equalising and unit-energy
+alignment. For a test group of known material,
+\begin{equation}
+r_i[n]=\mathrm{IFFT}\bigl\{\mathbb{1}_{\mathcal{B}}(F)\,C_i(F)\,Y_i(F)\,T^{*}_{mi}(F)\bigr\}.
+\label{eq:match}
+\end{equation}
+Because the template encodes the calibration geometry, the peak position measures the
+propagation path, not the offset from the direct wave. With $a=|r_i[k-1]|^{p}$,
+$b=|r_i[k]|^{p}$, $c_+=|r_i[k+1]|^{p}$ and $p=0.19$ (the exponent matching a Hamming envelope),
+the parabola vertex
+\begin{equation}
+\ell_0=k+\frac{a-c_+}{2(a-2b+c_+)}
+\label{eq:qips}
+\end{equation}
+is retained when $k$ is a genuine local maximum \cite{mmwranging}. The phase then refines the
+position within a period: after demodulation at the digital centre $F_c=0.25$,
+\begin{equation}
+\hat\ell=\ell_0+\frac{\operatorname{wrap}\bigl(\phi-2\pi(1-F_c)\ell_0\bigr)}{2\pi(1-F_c)},
+\label{eq:refine}
+\end{equation}
+where the factor $(1-F_c)$ accounts for the reversed radio-frequency axis. The refinement is
+only as good as the peak it starts from, which is why fusion must be robust.
+
+\paragraph{Inversion, fusion and correction.} The delay gives the path, and
+\eqref{eq:mirror} is inverted per channel,
+\begin{equation}
+\hat d_i=\tfrac12\sqrt{\max\bigl(0,(c\hat\tau_i)^{2}-s_i^{2}\bigr)},
+\qquad d_0=\operatorname*{median}_i\hat d_i .
+\label{eq:invert}
+\end{equation}
+The median resists the few channels captured by multipath but is blind to structure: if the
+left antennas systematically report a larger distance, the median is right on average and
+wrong per channel. The residual $e_i=\hat d_i-d_0$ is therefore modelled as
+\begin{equation}
+e_i\approx a+b_xx_i+b_zz_i+b_r\bigl(x_i^{2}+z_i^{2}-\overline{x^{2}+z^{2}}\bigr),
+\qquad
+\Delta d=\beta_0+\beta_xb_x+\beta_zb_z,
+\label{eq:trend}
+\end{equation}
+fitted by iteratively reweighted least squares (five iterations, residuals beyond 0.22\,cm
+down-weighted), with $\beta$ from ridge regression on the calibration groups (penalties
+2, 0.5, 0.5) clipped to $\pm1.1$\,cm. Only the constant and the two slopes are used. The
+correction is tapered outside the calibrated range,
+\begin{equation}
+h=\max(d_{\min}-d_0,\,d_0-d_{\max},\,0),\qquad
+w_d=\operatorname{clip}\Bigl(1-\frac{h}{10.71},0,1\Bigr),\qquad
+\hat d=d_0+w_d\Delta d,
+\label{eq:taper}
+\end{equation}
+so the data-driven part vanishes about one resolution cell beyond where it was learnt. The
+slopes are observable features whose origin may include multipath, residual channel response
+and mounting; they are not read as an inclination of the plane.
+
+\paragraph{Result.} On the twenty held-out groups the frozen model gives a mean absolute error
+of 0.325\,cm (RMSE 0.392\,cm, maximum 0.713\,cm), 0.412\,cm for the wall and 0.237\,cm for the
+plate (Table~\ref{tab:range}). The residuals show no trend with distance -- the largest is at
+48\,cm and the smallest at 55\,cm -- so the correction is not hiding a range-dependent bias.
+Labels are integer centimetres, so these numbers measure agreement with the nominal distance,
+not with an independent survey.
+
+\begin{table}[H]
+\centering
+\caption{Ranging on the 20 held-out groups (cm). Groups are the even-numbered acquisitions of
+each material; nominal distances come from the folder names and are used only for scoring.}
+\label{tab:range}
+\footnotesize
+\begin{tabular}{@{}cccc|cccc@{}}
+\toprule
+\multicolumn{4}{c|}{\textbf{Wall}} & \multicolumn{4}{c}{\textbf{Metal plate}} \\
+Group & Nominal & Estimate & Error & Group & Nominal & Estimate & Error \\
+\midrule
+2  & 71  & 70.35  & $-0.65$ & 2  & 48 & 48.71 & $+0.71$ \\
+4  & 62  & 61.82  & $-0.18$ & 4  & 87 & 87.12 & $+0.12$ \\
+6  & 121 & 121.56 & $+0.56$ & 6  & 99 & 99.09 & $+0.09$ \\
+8  & 78  & 78.58  & $+0.58$ & 8  & 83 & 82.76 & $-0.24$ \\
+10 & 82  & 82.31  & $+0.31$ & 10 & 70 & 69.82 & $-0.18$ \\
+12 & 65  & 64.97  & $-0.03$ & 12 & 55 & 55.01 & $+0.01$ \\
+14 & 48  & 47.44  & $-0.56$ & 14 & 48 & 47.66 & $-0.34$ \\
+16 & 46  & 45.50  & $-0.50$ & 16 & 59 & 58.61 & $-0.39$ \\
+18 & 105 & 104.83 & $-0.17$ & 18 & 70 & 69.91 & $-0.09$ \\
+20 & 73  & 72.42  & $-0.58$ & 20 & 68 & 67.78 & $-0.22$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\paragraph{Ablation.} Removing one stage at a time (Table~\ref{tab:ablation}) shows that the
+ordering matters more than any single number: template matching with envelope interpolation
+alone reaches 0.458\,cm, phase refinement and re-calibration bring it to 0.375\,cm, and the
+residual-trend correction carries it below 0.35\,cm. The taper costs 0.012\,cm on the main
+split and buys robustness when the calibration range does not bracket the test range.
+
+\begin{table}[H]
+\centering
+\caption{Ablation on the same 20 held-out groups. Each row adds one stage to the row above;
+``v1'' differs from the previous row only by the taper \eqref{eq:taper}.}
+\label{tab:ablation}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Configuration & MAE (cm) & Max error (cm) \\
+\midrule
+Material template with envelope peak only & 0.458 & 1.382 \\
++ phase refinement & 0.366 & 0.756 \\
++ sub-sample registration and re-calibration & 0.375 & 0.750 \\
++ residual-trend correction without taper & 0.313 & 0.706 \\
+\textbf{v1: with extrapolation taper} & \textbf{0.325} & \textbf{0.713} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The largest error of the frozen model is the 48\,cm plate: base estimate 48.72875\,cm, taper
+weight 0.69447, applied correction $-0.01608$\,cm, prediction 48.71267\,cm. Two acquisitions of
+the same plate give 48.713 and 47.663\,cm -- a 1.05\,cm spread, larger than the mean error of
+the model. The model reproduces nominal distances to about a third of a centimetre, with a
+group-to-group scatter of about one centimetre that reflects mounting and label uncertainty.
+
+

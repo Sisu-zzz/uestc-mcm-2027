@@ -1,0 +1,55 @@
+﻿% Figure: staggered 8 x 16 Vivaldi array with a single transmitter
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=0.88,transform shape,x=0.088cm, y=0.088cm, font=\scriptsize,
+  rx/.style={circle, fill=black!75, inner sep=0pt, minimum size=2.6pt},
+  tx/.style={star, star points=5, star point ratio=2.1, fill=red!80!black,
+             inner sep=0pt, minimum size=7pt}]
+  % ---- receivers -------------------------------------------------
+  \foreach \r/\z in {1/75.5,3/61.5,5/47.5,7/33.5}{%
+    \foreach \k in {1,3,...,15}{%
+      \node[rx] at ({3.5*(\k-1)},\z) {};}}
+  \foreach \r/\z in {2/68.5,4/54.5,6/40.5,8/26.5}{%
+    \foreach \k in {2,4,...,16}{%
+      \node[rx] at ({3.5*(\k-1)},\z) {};}}
+  % ---- transmitter: row 4, column 8 ------------------------------
+  \node[tx] (tx) at ({3.5*7},54.5) {};
+  \node[anchor=west, text=red!70!black] at ({3.5*7+3},57.5) {TX (row 4, column 8)};
+
+  % ---- axes ------------------------------------------------------
+  \draw[->, line width=0.5pt] (-6,18) -- (56,18) node[right] {$x$ (scan)};
+  \draw[->, line width=0.5pt] (-6,18) -- (-6,84) node[above] {$z$ (height)};
+  \draw[dashed, line width=0.4pt] (-6,0) -- (56,0);
+  \node[anchor=north west] at (-6,-1) {ground ($z=0$)};
+  \node[anchor=west] at (56,40) {$y$: depth, out of page};
+
+  % ---- row heights ----------------------------------------------
+  \foreach \r/\z in {1/75.5,2/68.5,3/61.5,4/54.5,5/47.5,6/40.5,7/33.5,8/26.5}{%
+    \node[anchor=east] at (-8,\z) {\r};
+    \draw[gray, line width=0.25pt] (-8.5,\z) -- (-1.5,\z);}
+  \node[anchor=east, align=right] at (-16,51) {row\\[-1pt](height,\ cm)};
+
+  % ---- in-row spacing 7 cm --------------------------------------
+  \draw[<->, line width=0.35pt] ({3.5*0},85.5) -- ({3.5*2},85.5)
+        node[midway, above] {7 cm};
+  \draw[<->, line width=0.35pt] ({3.5*1},20) -- ({3.5*1},{54.5-0.001})
+        node[pos=0.0, below] {};
+  % ---- column spacing 14 cm -------------------------------------
+  \draw[<->, line width=0.35pt] ({3.5*5+1.7},78.5) -- ({3.5*5+1.7},64.5)
+        node[midway, right] {14 cm};
+  % ---- column labels --------------------------------------------
+  \foreach \k in {1,4,8,12,16}{%
+    \node[anchor=north] at ({3.5*(\k-1)},25) {\k};}
+  \node[anchor=north] at ({3.5*7.5},20.5) {column};
+\end{tikzpicture}
+\caption{Geometry of the single-transmitter/multi-receiver array used in the paper. The
+64 Vivaldi antennas are staggered: odd rows carry odd columns and even rows carry even
+columns, eight antennas per row. Row and in-row nearest-neighbour spacing is 7\,cm, and
+the vertical spacing between successive antennas of the same column is 14\,cm. Antenna
+(row 4, column 8) transmits; the other 63 are receivers. The array is translated along
+$x$; the $y$ axis points into the scene.}
+\label{fig:array}
+\end{figure}
+
+
+

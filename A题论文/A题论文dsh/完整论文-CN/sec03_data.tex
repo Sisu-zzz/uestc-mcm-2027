@@ -1,0 +1,84 @@
+\section{数据与信号模型}
+\label{sec:data}
+
+\subsection{阵列几何与数据组织}
+
+第 1 行在最上，八行天线中心高度为 $z=75.5,68.5,\dots,26.5$\,cm（间隔 7\,cm）；十六列中心间隔
+3.5\,cm，孔径宽 52.5\,cm（图~\ref{fig:array}）。奇数行布置奇数列，偶数行布置偶数列，因此同行相邻
+天线间距 7\,cm，同列相邻天线间距 14\,cm。发射天线为第 4 行第 4 副（物理第 8 列），处理时剔除，
+其余 63 副为接收。
+
+每组数据为 8 个文本文件，每行一个，每个文件含 $12\,000\times8$ 个数：该行 8 副天线的三个完整
+周期。第 $n+1$ 行矩阵的第 $k$ 列对应物理列号：奇数行为 $2k-1$，偶数行为 $2k$。同组各文件共用
+一条时间轴，但行与行之间不对齐，记录起点也与发射周期不对齐。
+
+数据分三类：十组空场（无反射体，构成无用分量的模板库）；墙体与金属板各 20 组，其中 10 个奇数组
+用于标定与模板构建，10 个偶数组只用于评分；两组成像采集，阵列沿 $x$ 每 5\,cm 平移一次，墙体 33 个
+阵位、金属 27 个阵位。文件夹名中的标称距离只用于标定与评分，从不作为预测输入。
+
+\subsection{发射波形与第二奈奎斯特区}
+
+一个周期内的数字参考为
+\begin{equation}
+s[n]=A\,w[n]\cos\phi_D(nT_s),\qquad
+\phi_D(t)=2\pi\Bigl(f_{\mathrm{start}}t+\tfrac{K}{2}t^{2}\Bigr),\qquad
+w_c(t)=0.54-0.46\cos\frac{2\pi t}{(N_p-1)T_s},
+\label{eq:tx}
+\end{equation}
+其中 $A=30000$、$f_{\mathrm{start}}=0.3$\,GHz、$B=1.4$\,GHz、$K=B/T_p$。实际辐射的是上边带镜像
+\begin{equation}
+s_R(t)=A\,w_c(t)\cos\!\bigl(2\pi f_s t-\phi_D(t)\bigr),
+\qquad f_R(t)=f_s-f_D(t),
+\label{eq:rf}
+\end{equation}
+即物理波从 3.7\,GHz 向下扫到 2.3\,GHz，而数字参考向上扫。以 $t=nT_s$ 采样 \eqref{eq:rf} 恰好
+复现 \eqref{eq:tx}（因为 $2\pi f_s nT_s=2\pi n$）；正是这一恒等式使数据可用，但前提是所有相位
+修正都按反向的频率轴执行。匹配滤波后的名义距离分辨率为
+\begin{equation}
+\Delta R=\frac{c}{2B}=10.71\ \mathrm{cm},
+\qquad
+\Delta z=\frac{cT_s}{2}=3.75\ \mathrm{cm}
+\label{eq:res}
+\end{equation}
+（后者为一个采样点对应的垂距）。采样间隔、双目标分辨率与单平面参数估计精度是三个不同量，第
+\ref{sec:ranging} 节正是利用了第三项可以远细于前两项。
+
+\subsection{信号与传播模型}
+
+折叠平均后，第 $j$ 个阵位第 $i$ 路的观测建模为
+\begin{equation}
+x_{ji}[n]=u_{ji}[n]+b_{ji}[n]+\epsilon_{ji}[n],\qquad
+u_{ji}(t)\propto\Gamma(P)\,s_R\!\Bigl(t-\frac{L_{ji}(P)}{c}\Bigr),
+\label{eq:model}
+\end{equation}
+其中 $u$ 为场景响应，$b$ 为与目标无关的分量（直射波与背景），$\epsilon$ 为噪声。对位于 $P$ 的
+散射体，
+\begin{equation}
+L_{ji}(P)=\lVert T_j-P\rVert+\lVert P-R_{ji}\rVert .
+\label{eq:path}
+\end{equation}
+对平行于阵面、垂距为 $d$ 的平面，镜像法把两段折线换成一条直线，路径只依赖平面内收发间距 $s_i$：
+\begin{equation}
+L_i(d)=\sqrt{4d^{2}+s_i^{2}},
+\qquad
+L=\sqrt{s_i^{2}+4d_Td_R}\ \ \text{（倾斜平面，垂深 }d_T,d_R\text{）},
+\label{eq:mirror}
+\end{equation}
+这是测距估计所反演的几何关系。成像使用一般形式 \eqref{eq:path}，特例形式则用于参数反演。
+
+\subsection{为什么几何必须在标定之前扣除}
+
+取标称 48\,cm 的金属板组与第 8 行第 1 副天线（$s_i=35$\,cm）。由 \eqref{eq:mirror} 得
+$L=102.18$\,cm；若直接把双程路径除以二，会得到 51.09\,cm 而非 48\,cm。这 3.09\,cm 的偏差将被
+记到通道上——而这正是标定要测量的量。反过来，在通道已知一致之后，同一计算就把测得的时延换成距离。
+
+\subsection{处理链}
+
+每条记录都经过同样六步。(1) \emph{周期折叠}：把 16\,000 点按 $N_p=4000$ 折叠并对四次重复取平均，
+既提高信噪比又消除未知起始相位。(2) \emph{整数配准}：与首个空场包逐行互相关，取最大相关处的整数
+位移。(3) \emph{小数配准}：在直达峰附近以 0.1 采样点步长细化，并以频域相位斜坡实现
+（第~\ref{sec:registration} 节）。(4) \emph{通道均衡}：去嵌入已知距离的几何项，用限幅均衡器反演
+残余复频响（第~\ref{sec:equalisation} 节）。(5) \emph{直射波抑制}：逐通道减去加窗自适应模板
+（第~\ref{sec:suppression} 节）。(6) \emph{任务相关处理}：匹配滤波与几何反演，或反投影。
+
+前五步为三个任务共用，这正是标定只做一次的原因，也是第 3、4 步的误差会传播到所有后续结果的原因。

@@ -1,0 +1,70 @@
+\section{Validation and Sensitivity Analysis}
+\label{sec:validation}
+
+\subsection{Validation Protocol}
+\label{sec:protocol}
+
+Every number reported above comes from data that played no part in fitting. Three splits are
+used. \emph{Odd/even groups} (Task 1) calibrate on ten acquisitions of each material and score
+on the other ten, testing the stability of the channel parameters on which the whole pipeline
+rests. \emph{Staggered positions} (Tasks 2 and 3) hold out every third array position, leaving
+22/11 and 18/9 splits that both span the scan, so a model is tested at both ends of the
+trajectory where a linear model is most likely to fail. \emph{Perturbation experiments} add
+weak known echoes to held-out empty fields, sweep the imaging weights, test a wall tilt and omit
+blocks of positions.
+
+The ordering is fixed in advance: the modelling split selects, the held-out split reports.
+Two numbers were nonetheless obtained after the held-out set had been inspected, and are
+flagged where they appear -- the 9.973\,dB of Table~\ref{tab:q2}, computed after the
+full-strength dual-aperture variant had been seen, and the 0.920 overlap of
+Section~\ref{sec:wallline}, computed with a threshold checked on the same set.
+
+\subsection{Error Budget}
+\label{sec:budget}
+
+Four contributions to the ranging error scale differently. \emph{Sampling} sets one sample at
+3.75\,cm of depth, so an envelope-only estimator cannot beat about half of that; the achieved
+0.325\,cm is an order of magnitude below it, which is only possible because the phase carries
+sub-sample information. \emph{Noise} is bounded by the Cram\'er--Rao limit, which scales as
+$1/(\mathrm{SNR}^{1/2}B)$ \cite{yun2012} and at the measured in-band SNR lies well below a
+millimetre, so it is not the limiting factor. \emph{Model error} -- a tilted plate, a curved
+wall, a multipath replica -- violates the plane-parallel inversion and produces a bias that
+averaging cannot remove; the residual-trend stage exists for this reason and its coefficients
+are clipped. \emph{Labels} are integer centimetres, and two acquisitions of the same 48\,cm
+plate differ by 1.05\,cm, so the practical label uncertainty is about 1\,cm, three times the
+mean error of the model. A difference between two pipeline variants is therefore only
+meaningful when it exceeds that scatter.
+
+This is why we do not claim that the frozen model is significantly better than the first
+version: the paired improvement is about 0.042\,cm with a bootstrap interval of $-0.007$ to
+0.095\,cm that includes zero. The justification is a smaller maximum error outside the
+calibration range -- 1.030\,cm without the taper against 0.844\,cm with it.
+
+\subsection{Sensitivity to the Processing Parameters}
+\label{sec:sensitivity}
+
+The equaliser is bounded by $[0.25,4]$ and the direct-wave fit by $[0.65,1.50]$ so that a
+channel with a deep notch cannot drive the inverse; within the bound, doubling the width changes
+the held-out group delay by less than 0.01\,ns, below the level at which the ranging result
+moves in the second decimal.
+
+The Task 2 aperture coefficient was selected from 32 combinations of 8 widths and 4 coherence
+weights, and the ranking is not flat: with a wide aperture the back-wall contrast stays below
+3.6\,dB whatever the coherence weight, while with $\alpha=0.25$ it exceeds 9\,dB. The choice of
+$\alpha$ therefore matters more than the coherence exponent, and the acceptance criterion was
+the retention of wall coverage rather than contrast alone.
+
+The tilt test is a sensitivity analysis of the model rather than of a parameter: one extra
+degree of freedom buys 0.002--0.30\,dB on held-out data, which is the resolution of the
+comparison. Block omission is the harshest test performed. It leaves the wall parameters
+essentially unchanged and keeps the column within 0.61\,cm and the shovel within 1.62\,cm, but
+displaces the shovel height by up to 19.17\,cm when the omitted block removes one end of the
+trajectory. The elevation of a shallow scatterer is thus the least robust quantity in the
+paper, and the number is reported with that caveat rather than quoting the best subset.
+
+\paragraph{Negative controls.} Replacing the $x$--$z$ scanning convention by a $y$--$z$ one
+degrades the coherence of the slanted front wall and of both metal scatterers on held-out
+data, supporting the convention of Figure~\ref{fig:array}; and applying the suppressor to
+held-out empty-field data leaves the target window at the noise level, so the 32.62\,dB is not
+obtained by removing the target as well.
+

@@ -1,0 +1,65 @@
+\contentsline {section}{\numberline {1}Introduction}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Problem Background}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Restatement of the Problem}{3}{subsection.1.2}%
+\contentsline {paragraph}{Task 1.}{3}{section*.1}%
+\contentsline {paragraph}{Task 2.}{3}{section*.2}%
+\contentsline {paragraph}{Task 3.}{3}{section*.3}%
+\contentsline {subsection}{\numberline {1.3}Literature Review}{3}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Our Work}{4}{subsection.1.4}%
+\contentsline {section}{\numberline {2}Assumptions and Notation}{6}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Assumptions}{6}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Notation}{6}{subsection.2.2}%
+\contentsline {section}{\numberline {3}Data and Signal Model}{7}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Acquisition Geometry and Data}{7}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Transmit Waveform and the Second Nyquist Zone}{7}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Signal and Propagation Model}{8}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Why the Geometry Must Precede the Calibration}{8}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Processing Chain}{8}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Task 1: Calibration, Direct-Wave Removal and Ranging}{9}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Overview}{9}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Registration}{9}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Channel Equalisation}{9}{subsection.4.3}%
+\contentsline {paragraph}{De-embedding.}{9}{section*.7}%
+\contentsline {paragraph}{Estimation.}{10}{section*.8}%
+\contentsline {paragraph}{The three reported quantities.}{10}{section*.9}%
+\contentsline {paragraph}{Result.}{10}{section*.10}%
+\contentsline {subsection}{\numberline {4.4}Direct-Wave Suppression}{11}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Ranging}{12}{subsection.4.5}%
+\contentsline {paragraph}{Motivation.}{12}{section*.15}%
+\contentsline {paragraph}{Template matching and sub-sample interpolation.}{12}{section*.16}%
+\contentsline {paragraph}{Inversion, fusion and correction.}{13}{section*.17}%
+\contentsline {paragraph}{Result.}{13}{section*.18}%
+\contentsline {paragraph}{Ablation.}{14}{section*.20}%
+\contentsline {section}{\numberline {5}Task 2: Range-Dependent Enhancement and 2-D Section Imaging}{14}{section.5}%
+\contentsline {subsection}{\numberline {5.1}The Difficulty}{14}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Range Gain from Calibration Data}{14}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Two Metrics of Identifiability}{15}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Coherent Back-Projection}{15}{subsection.5.4}%
+\contentsline {paragraph}{Focusing.}{15}{section*.22}%
+\contentsline {paragraph}{Aperture weight.}{15}{section*.23}%
+\contentsline {paragraph}{Coherence weight.}{15}{section*.24}%
+\contentsline {paragraph}{Dual-aperture correlation.}{16}{section*.25}%
+\contentsline {subsection}{\numberline {5.5}Result}{16}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}Wall Lines and Support}{17}{subsection.5.6}%
+\contentsline {section}{\numberline {6}Task 3: Three-Dimensional Imaging}{18}{section.6}%
+\contentsline {subsection}{\numberline {6.1}From a Section to a Volume}{18}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Wall Scene}{18}{subsection.6.2}%
+\contentsline {paragraph}{Is the wall tilted?}{18}{section*.29}%
+\contentsline {paragraph}{Result.}{18}{section*.30}%
+\contentsline {paragraph}{Visibility mask.}{19}{section*.31}%
+\contentsline {paragraph}{Contrast.}{19}{section*.32}%
+\contentsline {subsection}{\numberline {6.3}Metal Scene}{19}{subsection.6.3}%
+\contentsline {paragraph}{Static background.}{19}{section*.34}%
+\contentsline {paragraph}{Localisation.}{19}{section*.35}%
+\contentsline {paragraph}{Result.}{20}{section*.37}%
+\contentsline {paragraph}{What the height means.}{20}{section*.38}%
+\contentsline {paragraph}{The third response.}{21}{section*.40}%
+\contentsline {section}{\numberline {7}Validation and Sensitivity Analysis}{21}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Validation Protocol}{21}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Error Budget}{21}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Sensitivity to the Processing Parameters}{21}{subsection.7.3}%
+\contentsline {paragraph}{Negative controls.}{22}{section*.41}%
+\contentsline {section}{\numberline {8}Strengths and Weaknesses}{22}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Strengths}{22}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Weaknesses}{22}{subsection.8.2}%
+\contentsline {section}{\numberline {9}Conclusions}{23}{section.9}%

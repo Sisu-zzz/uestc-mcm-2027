@@ -1,0 +1,73 @@
+﻿\section{Assumptions and Notation}
+\label{sec:assumptions}
+
+\subsection{Assumptions}
+
+Six assumptions are used; each is stated with the condition under which it would fail,
+because every quantitative claim below is conditional on them.
+
+\begin{enumerate}[label=\textbf{A\arabic*.},leftmargin=2.6em,itemsep=3pt]
+\item \textbf{The receive chains are stationary within one campaign.} Settings, cabling and
+ambient temperature are unchanged between groups, so the relative response of a channel is
+fixed and parameters estimated on calibration groups apply to held-out groups.
+\emph{Fails if} a channel is re-cabled or the temperature drifts; the empty-field direct wave
+is re-checked for every packet to detect this (Section~\ref{sec:registration}).
+
+\item \textbf{The reflecting surfaces are locally planar.} The plate is flat by construction,
+and over the imaged aperture each wall is represented by a plane whose strike and tilt are
+estimated rather than assumed. \emph{Fails} at a corner or a strongly curved section, where the
+loss of coherence is reported as a missing support rather than smoothed away.
+
+\item \textbf{Depth is expressed as air-equivalent distance.} With no permittivity given,
+travel times are converted with $c=2.998\times10^{8}$\,m/s, so propagation inside the front
+wall appears as extra distance. The back wall is therefore reported near 205\,cm against
+about 200\,cm in the survey drawing; the difference is not read as a geometric error.
+
+\item \textbf{The target echo arrives after the direct wave.} This justifies adapting the
+background only within $\pm3$ samples of the direct arrival and leaving later samples almost
+untouched. The ranging window starts at 25\,cm so that a closer reflector cannot fall inside
+the adapted window.
+
+\item \textbf{The direct wave and the static background repeat across packets and positions.}
+The empty-field campaign is treated as a library of realisations of the same unwanted
+component, with only a complex scale allowed to change. \emph{Fails} when a person or an
+object moves during the campaign, since such a change is not in the library.
+
+\item \textbf{A metal object behaves as a dominant point scatterer.} The column and the
+shovel are small compared with the resolution cell, so their images are dominated by the
+point-spread function; the reported $z$ is the height of the strongest scattering centre, not
+the physical top or bottom (Section~\ref{sec:metal} images an ideal point for comparison).
+\end{enumerate}
+
+\subsection{Notation}
+
+Table~\ref{tab:notation} lists the symbols used throughout; symbols appearing once are
+defined where they are used.
+
+\begin{table}[H]
+\centering
+\caption{Notation. Distances are in centimetres, times in nanoseconds and frequencies in
+gigahertz unless stated otherwise.}
+\label{tab:notation}
+\footnotesize
+\begin{tabularx}{0.95\textwidth}{@{}l X l X@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Symbol} & \textbf{Definition} \\
+\midrule
+$c$ & speed of light in air & $T_{mi}(F)$ & material template \\
+$f_s$, $T_s$ & 4\,GSa/s and 0.25\,ns & $r_i[n]$ & matched-filter output \\
+$N_p$, $T_p$ & 4000 samples, 1\,$\mu$s & $\ell_0$, $\hat\ell$ & integer, refined peak \\
+$f_D$, $f_R$ & digital and radiated frequency & $\phi$ & peak phase \\
+$B$, $K$ & 1.4\,GHz, $B/T_p$ & $G(y)$ & range gain at depth $y$ \\
+$T_j$, $R_{ji}$ & transmitter, receiver positions & $p$ & decay exponent \\
+$s_i$ & in-plane transmitter--receiver spacing & $v_{ji}(P)$ & complex contribution \\
+$L$, $d$ & two-way path, perpendicular distance & $w_{ji}$ & aperture weight \\
+$\tau$ & echo delay & $C$ & coherence factor \\
+$Y_{gi}(F)$ & spectrum of channel $i$, group $g$ & $\rho$ & dual-aperture correlation \\
+$H_i(F)$, $C_i(F)$ & channel response, equaliser & $I(P)$ & image amplitude \\
+$\alpha_{ki}$ & template scale & $b$, $a$, $\gamma$ & wall depth, strike, tilt \\
+$B_i[n]$ & empty-field template & $\Omega$ & direct-arrival window \\
+\bottomrule
+\end{tabularx}
+\end{table}
+

@@ -1,0 +1,72 @@
+\documentclass[border=1pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz,amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{222931}
+\definecolor{muted}{HTML}{53616F}
+\definecolor{blue}{HTML}{27577C}
+\definecolor{rust}{HTML}{985033}
+\definecolor{fine}{HTML}{CDD4DA}
+\definecolor{pale}{HTML}{EAF0F4}
+\begin{document}
+\sffamily
+\begin{tikzpicture}[
+ x=1cm,y=1cm,text=ink,
+ title/.style={font=\small\bfseries,anchor=west,inner sep=0pt},
+ lab/.style={font=\footnotesize,anchor=west,align=left,inner sep=0pt},
+ nextarrow/.style={-{Stealth[length=1.55mm,width=1mm]},line width=.7pt,draw=ink}]
+\path[use as bounding box] (0,0) rectangle (16.70,4.78);
+\node[title] at (.06,4.52) {a\quad 将接收行交错分组};
+\node[title] at (5.09,4.52) {b\quad 比较同一深度窗的复剖面};
+\node[title] at (11.15,4.52) {c\quad 给整阵剖面加权};
+\draw[fine,line width=.45pt] (.06,4.25)--(4.68,4.25) (5.08,4.25)--(10.77,4.25) (11.15,4.25)--(16.62,4.25);
+\node[lab] at (.09,3.82) {第 2 接收行，行内阵元号};
+\draw[fine,line width=.85pt] (.29,3.29)--(4.26,3.29);
+\foreach \i in {1,...,8}{
+ \pgfmathsetmacro\xp{.34+.545*(\i-1)}
+ \ifodd\i\relax
+   \fill[blue] (\xp,3.29) circle (2.55pt);
+ \else
+   \draw[rust,line width=1.15pt] (\xp,3.29) circle (2.55pt);
+ \fi
+ \node[font=\scriptsize,text=muted] at (\xp,2.91) {\i};
+}
+\fill[blue] (.18,2.14) circle (2.20pt);
+\node[lab,text=blue] at (.40,2.14) {奇数子孔径\quad $E_o$};
+\draw[rust,line width=1.05pt] (.18,1.37) circle (2.20pt);
+\node[lab,text=rust] at (.40,1.37) {偶数子孔径\quad $E_e$};
+\draw[nextarrow,blue] (3.77,2.14)--(4.65,2.14)--(4.65,3.28)--(5.24,3.28);
+\draw[nextarrow,rust] (3.77,1.37)--(4.76,1.37)--(4.76,2.24)--(5.24,2.24);
+\node[lab] at (5.18,3.82) {同一横坐标 $x$，窗口中心为 $y$};
+\fill[pale] (7.16,1.73) rectangle (9.27,3.65);
+\foreach \i in {0,...,10}{
+ \pgfmathsetmacro\xp{7.24+.195*\i}
+ \draw[muted,line width=.3pt] (\xp,1.77)--(\xp,1.86);
+}
+\draw[muted,densely dotted,line width=.5pt] (8.215,1.72)--(8.215,3.65);
+\draw[fine,line width=.55pt] (5.58,3.21)--(10.60,3.21) (5.58,2.19)--(10.60,2.19);
+\draw[blue,line width=1.0pt] (5.64,3.23)
+  .. controls (6.41,3.33) and (6.64,3.39) .. (7.14,3.13)
+  .. controls (7.54,2.93) and (7.84,3.46) .. (8.20,3.55)
+  .. controls (8.57,3.64) and (8.72,2.90) .. (9.06,2.97)
+  .. controls (9.53,3.03) and (9.34,3.43) .. (10.54,3.19);
+\draw[rust,line width=1.0pt] (5.64,2.15)
+  .. controls (6.42,2.02) and (6.75,2.60) .. (7.16,2.17)
+  .. controls (7.47,1.92) and (7.83,2.11) .. (8.21,2.47)
+  .. controls (8.52,2.78) and (8.53,1.99) .. (9.00,1.99)
+  .. controls (9.46,1.95) and (9.45,2.56) .. (10.54,2.12);
+\node[lab,text=blue] at (5.3,3.29) {$E_o$};
+\node[lab,text=rust] at (5.3,2.27) {$E_e$};
+\node[font=\footnotesize,text=muted] at (8.21,1.50) {11 个连续深度格};
+\node[font=\scriptsize,text=muted,anchor=west] at (5.19,.53) {曲线示意局部窗口，计算使用复数值。};
+\draw[nextarrow] (10.72,2.77)--(11.34,2.77);
+\node[lab] at (11.46,3.84) {取归一化互相关实部，截到 $[0,1]$};
+\node[title,text=blue] at (11.46,3.33) {$\rho(x,y)$};
+\draw[nextarrow] (11.67,3.08)--(11.67,2.64);
+\node[lab] at (11.46,2.35) {$w_{\mathrm{DAX}}=\tfrac12+\tfrac12\max(\rho,0.001)$};
+\node[lab] at (11.46,1.80) {与温和相干图逐像素相乘};
+\draw[fine,line width=.5pt] (11.45,1.35)--(16.58,1.35);
+\node[lab] at (11.46,.98) {后墙相对竞争峰的实际对比度};
+\node[title,text=blue] at (11.46,.46) {$9.12\ \mathrm{dB}\;\longrightarrow\;9.97\ \mathrm{dB}$};
+\end{tikzpicture}
+\end{document}

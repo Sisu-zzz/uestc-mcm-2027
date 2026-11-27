@@ -1,0 +1,229 @@
+﻿% =====================================================================
+%  2027 UESTC MCM Simulation -- school paper template (LaTeX rebuild)
+%  Rebuilt from "2027年校赛论文模板.docx" (Letter, 0.75in side margins,
+%  1in top/bottom, 承诺书 page + MCM Summary Sheet + Contents + body).
+%  Build: xelatex (twice) or latexmk -xelatex
+% =====================================================================
+\documentclass[12pt,letterpaper]{article}
+
+% ---------- page geometry: matches the DOCX sections -----------------
+\usepackage[letterpaper,left=0.75in,right=0.75in,top=1in,bottom=1in,
+            headheight=14pt,headsep=12pt,footskip=28pt]{geometry}
+
+% ---------- fonts ----------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}          % Times-like text and math (provides AMS symbols)
+\usepackage{xeCJK}                        % Chinese only on the pledge page
+% TeX Live's Fandol CJK fonts: resolved by kpathsea, no system font lookup.
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,
+  ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}
+\setCJKmonofont{FandolFang-Regular.otf}
+\setCJKfamilyfont{zhsong}{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setCJKfamilyfont{zhhei}{FandolHei-Regular.otf}
+\xeCJKsetup{CJKmath=false}
+
+% ---------- maths, tables, figures ----------------------------------
+\usepackage{amsmath,bm}
+\let\openbox\relax
+\usepackage{amsthm}
+\usepackage{booktabs,array,multirow,longtable,tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf,labelsep=colon]{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tocloft}
+\usepackage{etoolbox}
+\AtBeginEnvironment{thebibliography}{\footnotesize}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\cfttoctitlefont}{\fontsize{17}{20}\selectfont\bfseries}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{10pt}
+\renewcommand{\cftsecfont}{\bfseries}
+\renewcommand{\cftsecpagefont}{\bfseries}
+
+\captionsetup[table]{skip=4pt}
+\setlist[itemize]{topsep=1pt,itemsep=0pt,parsep=0pt,leftmargin=1.5em}
+\setlist[enumerate]{topsep=1pt,itemsep=0pt,parsep=0pt,leftmargin=1.7em}
+\linespread{1.0}
+\setlength{\parskip}{0pt}
+\setcounter{tocdepth}{1}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\renewcommand{\proofname}{Proof}
+
+% ---------- running head ---------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Team \# [REDACTED]}
+\fancyhead[R]{\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[L]{\small Team \# [REDACTED]}%
+  \fancyhead[R]{\small Page \thepage\ of \pageref{LastPage}}%
+  \renewcommand{\headrulewidth}{0.4pt}}
+
+% ---------- listings (code appendix) ---------------------------------
+\lstdefinestyle{py}{
+  language=Python, basicstyle=\ttfamily\scriptsize, numbers=left,
+  numberstyle=\tiny\color{gray}, keywordstyle=\color{blue!70!black},
+  commentstyle=\color{green!40!black}, stringstyle=\color{red!60!black},
+  showstringspaces=false, breaklines=true, frame=single, columns=fullflexible,
+  upquote=true, tabsize=4
+}
+
+\renewenvironment{abstract}{}{}
+\newcommand{\keywords}[1]{\par\vspace{2pt}\noindent{\raggedright\textbf{Keywords:} #1\par}}
+\begin{document}
+
+% =====================================================================
+%  PAGE 1 -- 承诺书 (school pledge page, Chinese, unnumbered)
+% =====================================================================
+\pagenumbering{gobble}
+\thispagestyle{empty}
+\begin{center}
+  {\CJKfamily{zhsong}\bfseries\fontsize{18}{22}\selectfont 2027年美国数模赛电子科技大学模拟赛}\\[10pt]
+  {\CJKfamily{zhsong}\fontsize{15.5}{19}\selectfont 承诺书}
+\end{center}
+\vspace{6pt}
+
+{\CJKfamily{zhsong}\fontsize{14}{20}\selectfont
+\noindent 我们仔细阅读了数学建模竞赛的竞赛规则。
+
+\noindent 我们完全明白，在竞赛开始后参赛队员不能以任何方式（包括电话、电子邮件、网上咨询等）与队外的任何人（包括指导教师）研究、讨论与赛题有关的问题。
+
+\noindent 我们知道，抄袭别人的成果是违反竞赛规则的，如果引用别人的成果或其他公开的资料（包括网上查到的资料），必须按照规定的参考文献的表述方式在正文引用处和参考文献中明确列出。我们郑重承诺，严格遵守竞赛规则，以保证竞赛的公正、公平性。如有违反竞赛规则的行为，我们将受到严肃处理。
+
+\vspace{10pt}
+\noindent 我们的题目编号是（填写：A 或者 B）：\textbf{A 题}
+
+\noindent 我们报名队伍号是：\textbf{[REDACTED]}
+
+\noindent 参赛队员姓名学号（中文填写打印并签名）：
+
+\noindent 1. 姓名、学号留空
+
+\noindent 2. 姓名、学号留空
+
+\noindent 3. 姓名、学号留空
+
+\noindent 指导教师或指导教师组负责人（有的话填写）：
+
+\noindent 是否愿意参加 2027 年美国赛（是，否）：\textbf{是}
+
+\vspace{20pt}
+\begin{flushright}
+日期：2026 年 11 月 26 日
+\end{flushright}
+}
+
+\clearpage
+
+% =====================================================================
+%  PAGE 2 -- MCM Summary Sheet (page 1 of the numbered body)
+% =====================================================================
+\pagenumbering{arabic}
+\thispagestyle{empty}
+
+\noindent
+\begin{minipage}[t][0.96\textheight][t]{0.255\textwidth}
+  \vspace{0pt}
+  \fbox{\begin{minipage}[t]{0.90\linewidth}
+    \vspace{2pt}
+    \centering\scriptsize For office use only\par
+    \vspace{4pt}
+    \raggedright\scriptsize
+    T1\ \dotfill\par\vspace{2pt}
+    T2\ \dotfill\par\vspace{2pt}
+    T3\ \dotfill\par\vspace{2pt}
+    T4\ \dotfill
+    \vspace{2pt}
+  \end{minipage}}
+  \vspace{10pt}
+
+  \centering
+  {\scriptsize Team Control Number}\par
+  \vspace{2pt}
+  {\fontsize{24.5}{28}\selectfont\bfseries [REDACTED]}\par
+  \vspace{8pt}
+  {\scriptsize Problem Chosen}\par
+  \vspace{2pt}
+  {\fontsize{24.5}{28}\selectfont\bfseries A}\par
+
+  \vfill
+  \fbox{\begin{minipage}[t]{0.90\linewidth}
+    \vspace{2pt}
+    \raggedright\scriptsize
+    F1\ \dotfill\par\vspace{2pt}
+    F2\ \dotfill\par\vspace{2pt}
+    F3\ \dotfill\par\vspace{2pt}
+    F4\ \dotfill
+    \vspace{2pt}
+  \end{minipage}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.715\textwidth}
+  \vspace{0pt}
+  \raggedleft\scriptsize 2027 Mathematical Contest in Modeling (MCM) Summary Sheet\par
+  \vspace{10pt}
+  {\centering\fontsize{15}{18}\selectfont\bfseries
+   Seeing Through the Wall: Calibrated Single-Transmitter\\[2pt]
+   Multi-Receiver Radar Ranging and Three-Dimensional Imaging\par}
+  \vspace{8pt}
+  {\raggedright\bfseries\large Summary.\par}
+  \vspace{4pt}
+  \begin{abstract}\raggedright\fontsize{10.4}{13.2}\selectfont
+  \input{summary_body}
+  \end{abstract}
+\end{minipage}
+
+\clearpage
+
+% =====================================================================
+%  PAGE 3 -- Contents
+% =====================================================================
+\renewcommand{\contentsname}{Contents}
+\begingroup
+\renewcommand{\baselinestretch}{1.12}\selectfont
+\tableofcontents
+\endgroup
+\clearpage
+
+% =====================================================================
+%  BODY
+% =====================================================================
+\input{sec01_introduction}
+\input{sec02_assumptions}
+\input{sec03_data}
+\input{sec04_q1}
+\input{sec05_q2}
+\input{sec06_q3}
+\input{sec07_validation}
+\input{sec08_evaluation}
+\input{sec09_conclusion}
+
+\input{references}
+
+\end{document}
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,109 @@
+﻿\section{Data and Signal Model}
+\label{sec:data}
+
+\subsection{Acquisition Geometry and Data}
+
+With row 1 at the top, the eight rows lie at $z=75.5,68.5,\dots,26.5$\,cm (7\,cm apart) and
+the sixteen columns at 3.5\,cm spacing over a 52.5\,cm aperture (Figure~\ref{fig:array}). Odd
+rows carry odd columns and even rows carry even columns, so nearest neighbours within a row
+are 7\,cm apart and successive antennas of a column 14\,cm apart. The transmitter is the fourth
+antenna of row 4 and is excluded, leaving 63 receivers.
+
+Each group is delivered as eight text files, one per row, each holding $12\,000\times8$
+numbers: three complete periods for the eight antennas of that row. Column $k$ of row $n+1$
+corresponds to physical column $2k-1$ in odd rows and $2k$ in even rows. All files of a group
+share one time axis, but rows are not aligned with each other and the record start is not
+aligned with the transmit period.
+
+Three data sets are used: ten empty-field groups, which contain no reflector and form the
+library of the unwanted component; twenty wall and twenty metal-plate groups, each split into
+ten odd-numbered groups for calibration and template construction and ten even-numbered groups
+used only for scoring; and two imaging campaigns in which the array is translated along $x$ in
+5\,cm steps, with 33 positions for the wall scene and 27 for the metal scene. The nominal
+distance encoded in a folder name is used for calibration and scoring only, never as a
+prediction input.
+
+\subsection{Transmit Waveform and the Second Nyquist Zone}
+
+Within one period the digital reference is
+\begin{equation}
+s[n]=A\,w[n]\cos\phi_D(nT_s),\qquad
+\phi_D(t)=2\pi\Bigl(f_{\mathrm{start}}t+\tfrac{K}{2}t^{2}\Bigr),\qquad
+w_c(t)=0.54-0.46\cos\frac{2\pi t}{(N_p-1)T_s},
+\label{eq:tx}
+\end{equation}
+with $A=30000$, $f_{\mathrm{start}}=0.3$\,GHz, $B=1.4$\,GHz and $K=B/T_p$. The radiated wave
+is its upper-sideband image,
+\begin{equation}
+s_R(t)=A\,w_c(t)\cos\!\bigl(2\pi f_s t-\phi_D(t)\bigr),
+\qquad f_R(t)=f_s-f_D(t),
+\label{eq:rf}
+\end{equation}
+so the physical wave sweeps downward from 3.7 to 2.3\,GHz while the reference sweeps upward.
+Sampling \eqref{eq:rf} at $t=nT_s$ reproduces \eqref{eq:tx} exactly because
+$2\pi f_s nT_s=2\pi n$; this identity is what makes the data usable, provided every phase
+correction uses the reversed frequency axis. Matched filtering then gives a nominal range
+resolution
+\begin{equation}
+\Delta R=\frac{c}{2B}=10.71\ \mathrm{cm},
+\qquad
+\Delta z=\frac{cT_s}{2}=3.75\ \mathrm{cm}
+\label{eq:res}
+\end{equation}
+for one sample of delay. The sample interval, the two-target resolution and the accuracy of a
+single-plane estimate are three different quantities, and Section~\ref{sec:ranging} exploits
+the fact that the third can be far finer than either of the first two.
+
+\subsection{Signal and Propagation Model}
+
+After folding and averaging, the observation of receiver $i$ in scan $j$ is modelled as
+\begin{equation}
+x_{ji}[n]=u_{ji}[n]+b_{ji}[n]+\epsilon_{ji}[n],\qquad
+u_{ji}(t)\propto\Gamma(P)\,s_R\!\Bigl(t-\frac{L_{ji}(P)}{c}\Bigr),
+\label{eq:model}
+\end{equation}
+with $u$ the scene response, $b$ the target-independent component (direct wave plus
+background) and $\epsilon$ the receiver noise. For a scatterer at $P$,
+\begin{equation}
+L_{ji}(P)=\lVert T_j-P\rVert+\lVert P-R_{ji}\rVert .
+\label{eq:path}
+\end{equation}
+For a plane parallel to the array at perpendicular distance $d$, the mirror-image construction
+replaces the two segments by one straight line and the path depends only on the in-plane
+transmitter--receiver separation $s_i$,
+\begin{equation}
+L_i(d)=\sqrt{4d^{2}+s_i^{2}},
+\qquad
+L=\sqrt{s_i^{2}+4d_Td_R}\ \ \text{(plane tilted, depths $d_T,d_R$)},
+\label{eq:mirror}
+\end{equation}
+which is the geometric link inverted by the ranging estimator. The imager uses the general
+form \eqref{eq:path}; the special forms are what the parameter estimators invert.
+
+\subsection{Why the Geometry Must Precede the Calibration}
+
+Take the 48\,cm metal-plate group and the antenna at row 8, column 1, for which
+$s_i=35$\,cm. Equation~\eqref{eq:mirror} gives $L=102.18$\,cm, and a naive conversion that
+divides the two-way path by two returns 51.09\,cm instead of 48\,cm. A 3.09\,cm bias would then
+be attributed to the channel -- precisely the quantity the calibration measures. The same
+computation run backwards converts a measured delay into a distance once the channels are
+known to agree.
+
+\subsection{Processing Chain}
+
+Every record passes through the same six steps. (1) \emph{Period folding}: the 16\,000-sample
+packet is folded modulo $N_p=4000$ and the four repeats averaged, which improves the
+signal-to-noise ratio and removes the unknown starting phase. (2) \emph{Integer registration}:
+each row is cross-correlated with the first empty-field packet and the row is shifted to the
+maximising lag. (3) \emph{Fractional registration}: around the direct peak the shift is refined
+on a 0.1-sample grid and applied as a frequency-domain phase ramp
+(Section~\ref{sec:registration}). (4) \emph{Channel equalisation}: the known-distance geometry
+is de-embedded and the residual complex response inverted with a bounded equaliser
+(Section~\ref{sec:equalisation}). (5) \emph{Direct-wave suppression}: a windowed adaptive
+template is subtracted from every channel (Section~\ref{sec:suppression}). (6)
+\emph{Task-specific processing}: matched filtering and geometric inversion, or back-projection.
+
+Steps 1--5 are common to all three tasks, which is why the calibration is estimated once and
+why an error in step 3 or 4 propagates into every later result.
+
+

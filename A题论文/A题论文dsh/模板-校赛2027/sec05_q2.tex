@@ -1,0 +1,178 @@
+\section{Task 2: Range-Dependent Enhancement and 2-D Section Imaging}
+\label{sec:q2}
+
+\subsection{The Difficulty}
+\label{sec:q2problem}
+
+Two extended reflections dominate the wall profile, near 165\,cm and near 205\,cm of
+air-equivalent depth. The second is the back wall, weaker because the wave has spread further
+and crossed the front wall twice. Brightening the far range uniformly cannot solve the
+problem: whatever gain is applied to the back wall is applied equally to its competitor, and
+their ratio does not improve. Task 2 therefore has two separate deliverables -- a gain that
+makes the far range visible, and an imaging operation that makes the back wall
+\emph{distinguishable} -- which are measured and reported separately.
+
+\subsection{Range Gain from Calibration Data}
+\label{sec:gain}
+
+The ten known wall distances span 42--106\,cm. For each group the median over channels of the
+reflection amplitude estimates $A(d)$. Assuming $A(d)\propto d^{-p}$, the exponent is the slope
+of $\log A$ against $\log d$; an ordinary fit would be dominated by the two or three groups
+inflated by multipath, so the slope is the Theil--Sen median of pairwise slopes
+\cite{sen1968}, giving $p=0.595$ and
+\begin{equation}
+G(y)=\min\Bigl\{3.981,\ \max\Bigl[1,\Bigl(\frac{y}{42}\Bigr)^{0.595}\Bigr]\Bigr\},
+\qquad y\ \text{in cm}.
+\label{eq:gain}
+\end{equation}
+The cap $3.981=10^{12/20}$ exists because calibration stops at 106\,cm while the back wall is
+at 205\,cm: beyond the calibrated range the exponent is an extrapolation, and an unbounded one
+would brighten noise more than signal. Below 42\,cm the gain is unity. At the two observed
+depths the compensation is 7.07\,dB (165\,cm) and 8.19\,dB (205\,cm), so the back wall gains
+only 1.12\,dB relative to its competitor. That number is the quantitative reason why the gain
+alone cannot solve Task 2, and why the rest of the section is about coherence.
+
+\subsection{Two Metrics of Identifiability}
+\label{sec:metrics}
+
+Let $M(y)$ be the image amplitude averaged along $x$. We read $M_B$, the maximum within
+$\pm10$\,cm of the back-wall centre, and $M_R$, the strongest peak in $115\le y\le242$\,cm
+after excluding $\pm22$\,cm around $M_B$, and report
+\begin{equation}
+D_{B/R}=20\log_{10}\frac{M_B}{M_R}\ \ \text{(dB)} .
+\label{eq:dbr}
+\end{equation}
+The back-to-front ratio measures brightness; $D_{B/R}$ measures separability. On one held-out
+image the gain moves the first from $-7.92$ to $-0.31$\,dB but the second only from 2.47 to
+3.59\,dB. Separability is what matters for interpreting the image, so it is what we optimise.
+
+\subsection{Coherent Back-Projection}
+\label{sec:bp}
+
+\paragraph{Focusing.} For a candidate pixel $P=(x,y,68.5)$\,cm, array position $j$ and receiver
+$i$ predict the two-way path
+\begin{equation}
+\tau_{ji}(P)=\frac{\lVert T_j-P\rVert+\lVert P-R_{ji}\rVert}{c};\qquad
+S(P)=\sum_{j,i}w_{ji}(P)v_{ji}(P),\quad W(P)=\sum_{j,i}w_{ji}(P),
+\label{eq:sum}
+\end{equation}
+where $v_{ji}$ is the complex echo interpolated at $\tau_{ji}$ with the radio-frequency phase
+compensated. A reflector at the true position makes all contributions add in phase; elsewhere
+they rotate and cancel. This is Kirchhoff migration written for a bistatic near-field array
+\cite{schneider1978,ozdemir2014,savelyev2008}.
+
+\paragraph{Aperture weight.} With a 52.5\,cm aperture at about 47\,cm stand-off, a pixel is
+seen by pairs whose transverse offsets differ substantially. A Gaussian weight on the
+transverse midpoint $x^{\mathrm{mid}}_{ji}$ suppresses grazing pairs,
+\begin{equation}
+w_{ji}(P)=\exp\Bigl[-\frac{1}{2}\Bigl(\frac{x-x^{\mathrm{mid}}_{ji}}{\alpha\max(y,18)}\Bigr)^{2}\Bigr],
+\label{eq:gauss}
+\end{equation}
+with the width scaled by depth so that the effective angular aperture is constant. The
+coefficient $\alpha$ trades resolution against robustness: too wide and off-focus energy
+dominates, too narrow and a slanted wall collapses to a short segment. It was selected from
+8 widths $\times$ 4 coherence weights on 22 modelling positions, subject to retaining at least
+80\,\% of the front-wall columns of the wide-aperture baseline, giving $\alpha=0.25$.
+
+\paragraph{Coherence weight.} The normalised coherence factor \cite{hollman1999,li2002}
+\begin{equation}
+C(P)=\frac{|S(P)|^{2}}{W(P)\sum_{j,i}w_{ji}(P)|v_{ji}(P)|^{2}}\in[0,1]
+\label{eq:cf}
+\end{equation}
+is unity for aligned equal-amplitude contributions and near zero for random phases. The image
+uses a deliberately mild weight,
+\begin{equation}
+I(P)=\frac{|S(P)|}{W(P)}\bigl(0.25+0.75\sqrt{C(P)}\bigr),
+\label{eq:image}
+\end{equation}
+so an incoherent but genuinely weak wall segment keeps a quarter of its amplitude.
+
+\paragraph{Dual-aperture correlation.} Splitting the eight receivers of the row into the four
+odd and four even antennas, focusing each half, and comparing them along depth gives
+\begin{equation}
+\rho(x,y)=\frac{\bigl|\sum_{k}\hat I_1(x,y_k)\overline{\hat I_2(x,y_k)}\bigr|}
+{\bigl(\sum_k|\hat I_1|^{2}\sum_k|\hat I_2|^{2}\bigr)^{1/2}},
+\qquad
+w_{\mathrm{DA}}=\tfrac12\bigl(1+\max(\rho,0.001)\bigr),
+\label{eq:dax}
+\end{equation}
+with $k$ running over the 11 depth samples of the window. A reflection seen by both halves
+survives; a grating lobe seen by one is halved. This follows dual apodization with
+cross-correlation \cite{seo2008}. The \emph{half}-strength form is a deliberate compromise: the
+full-strength version reached 11.02\,dB but kept only 84 of 90 front-wall columns, below the
+95\,\% retention fixed in advance, whereas the half-strength version keeps 87/90 and 74/75.
+
+\subsection{Result}
+\label{sec:q2result}
+
+Table~\ref{tab:q2} accumulates the effect of each stage on the same 11 held-out positions, and
+Figure~\ref{fig:q2-section} shows the images on a common colour scale. The chain raises
+$D_{B/R}$ from 2.47 to 9.97\,dB, of which the range gain contributes 1.12\,dB, the narrower
+aperture 2.95\,dB, the coherence weight 2.57\,dB and the dual-aperture correlation 0.86\,dB.
+The decomposition is not strictly additive -- the stages interact -- but it shows that no
+single stage is responsible. On all 33 positions the same pipeline gives 9.71\,dB.
+
+\begin{table}[H]
+\centering
+\caption{Back-wall contrast on the same 11 held-out positions as each stage is added, starting
+from wide-aperture coherent back-projection.}
+\label{tab:q2}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Processing & $D_{B/R}$ (dB) & Gain (dB) \\
+\midrule
+Wide-aperture coherent back-projection & 2.470 & -- \\
++ fitted range gain & 3.595 & 1.12 \\
++ narrowed aperture ($\alpha=0.25$) & 6.542 & 2.95 \\
++ mild coherence weight & 9.116 & 2.57 \\
++ half-strength dual-aperture correlation & \textbf{9.973} & 0.86 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{figures/fig_q2_section}
+
+\subsection{Wall Lines and Support}
+\label{sec:wallline}
+
+The wall is represented by $y=b+a(x-60)$, with $b$ the depth at the scan centre and
+$a=\tan\theta$ the strike. For each candidate the mirror-image path of every
+transmitter--receiver pair is computed from \eqref{eq:mirror}, the echoes are aligned and
+summed, and the coherent amplitude recorded. The front wall is scored over the whole line; the
+back wall, partly shadowed in the middle, is scored by the geometric mean of the amplitudes
+from the left and right thirds, so that a candidate supported at one end is penalised. This is
+what separates the back wall from the strong local reflection near 165\,cm: in a re-check on
+row 6 the brightest far candidate alone selects about 165\,cm, requiring support at both ends
+selects about 204.5\,cm, and deleting the leftmost seven positions moves it back to
+162.5\,cm. The back wall is identified by coherent support, not by brightness.
+
+The 22 modelling positions give, for the front-wall front surface,
+\begin{equation}
+y_A\approx47.0+0.230(x-60)\ \text{cm},\quad \theta_A=+12.95^{\circ},
+\qquad
+y_B\approx205.0-0.005(x-60)\ \text{cm},\quad \theta_B=-0.29^{\circ},
+\label{eq:walls}
+\end{equation}
+against $+13.20^{\circ}$ obtained by converting the slope of the survey drawing. The 11
+held-out positions independently give 204.5\,cm and a strike of about $0^{\circ}$ for the back
+wall. Over the central 40\,cm of the scan the front wall deepens by 9.2\,cm while the back wall
+changes by 0.2\,cm -- the quantitative content of ``the front wall is slanted and the back wall
+is flat''.
+
+A fitted line is not evidence. For each column we require a peak within $\pm6$\,cm of the line,
+reaching $-14$\,dB of the strongest column of that wall and exceeding nearby clutter by 3\,dB,
+and we mark the column supported only if both hold. The back wall is then supported over
+$x\in[-20,25]$ and $[113,140]$\,cm with the middle below threshold, consistent with shadowing
+by the front wall (Figure~\ref{fig:q2-wall}). The overlap between the supported interval and
+the projection of the front edge in the drawing is 0.920, against 0.644 for an alternative in
+which the wall end points are estimated from the waveform; we draw the two observed segments
+rather than completing the line.
+
+Two quantities are deliberately not extracted. The strip width is governed by bandwidth,
+beamwidth and in-wall propagation rather than by wall thickness, so the given 10.5 and 35\,cm
+describe the scene and are not re-estimated; and the difference between the measured 205\,cm
+and the 200\,cm of the drawing cannot be assigned to a single parameter.
+
+\input{figures/fig_q2_wall}
+

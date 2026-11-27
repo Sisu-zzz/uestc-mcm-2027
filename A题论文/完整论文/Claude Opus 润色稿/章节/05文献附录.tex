@@ -1,0 +1,100 @@
+\phantomsection
+\addcontentsline{toc}{section}{参考文献}
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{2.5pt}
+
+\bibitem{problem}
+电子科技大学．2027 年电子科技大学数模竞赛（英文）A 题：单发多收下的雷达信号处理及成像问题．赛题及随题数据附件．
+
+\bibitem{piotrowsky}
+Piotrowsky L, Kueppers S, Jaeschke T, Pohl N.
+Distance measurement using mmWave radar: Micron accuracy at medium range.
+\textit{IEEE Transactions on Microwave Theory and Techniques}, 2022, 70(11), 5259--5270.
+\href{https://doi.org/10.1109/TMTT.2022.3195235}{doi:10.1109/TMTT.2022.3195235}.
+
+\bibitem{li}
+Li P-C, Li M-L. Adaptive imaging using the generalized coherence factor.
+\textit{IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control},
+2003, 50(2), 128--141.
+\href{https://doi.org/10.1109/TUFFC.2003.1182117}{doi:10.1109/TUFFC.2003.1182117}.
+
+\bibitem{seo}
+Seo C H, Yen J T. Sidelobe suppression in ultrasound imaging using dual apodization with cross-correlation.
+\textit{IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control},
+2008, 55(10), 2198--2210.
+\href{https://doi.org/10.1109/TUFFC.919}{doi:10.1109/TUFFC.919}.
+
+\bibitem{plattner}
+Plattner A M. GPRPy: Open-source ground-penetrating radar processing and visualization software.
+\textit{The Leading Edge}, 2020, 39(5), 332--337.
+\href{https://doi.org/10.1190/tle39050332.1}{doi:10.1190/tle39050332.1}.
+
+\bibitem{geffrin}
+Geffrin J-M, Sabouroux P, Eyraud C.
+Free space experimental scattering database continuation: Experimental set-up and measurement precision.
+\textit{Inverse Problems}, 2005, 21(6), S117--S130.
+\href{https://doi.org/10.1088/0266-5611/21/6/S09}{doi:10.1088/0266-5611/21/6/S09}.
+
+\bibitem{cheng}
+Cheng Y, Tian C, Wang H, Zhu W, Ma X, Wang Y.
+Electromagnetic inverse scattering from a single transmitter.
+\textit{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+2026, 34040--34049.
+\href{https://openaccess.thecvf.com/content/CVPR2026/html/Cheng_Electromagnetic_Inverse_Scattering_from_a_Single_Transmitter_CVPR_2026_paper.html}{CVF Open Access}.
+
+\end{thebibliography}
+\label{lastcounted}
+
+\clearpage
+\appendix
+\section{留出组测距明细与复现说明}
+表~\ref{tab:appendix} 列出第~\ref{sec:q1} 节问题 1.3 中全部 20 个留出组（墙体、金属板各 10 个偶数组）的垂距估计结果。表中按组号将两种材料并列排布以便查阅，但同一编号下的墙体与金属板属于两次独立摆放、分别采集的数据。“标称值”为赛题附件文件夹名给出的整数厘米垂距，“估计值”为最终方案输出，“误差”定义为估计值减去标称值并保留三位小数；正文报告的平均绝对误差（墙体 0.412 cm、金属板 0.237 cm、合计 0.325 cm）均按舍入前的完整精度计算。
+\begin{table}[H]
+\centering
+\caption{两种材料各十个留出组的阵面法向垂距估计结果（单位：cm）。}\label{tab:appendix}
+\begin{tabular}{crrr@{\hspace{2em}}rrr}
+\toprule
+& \multicolumn{3}{c}{墙体} & \multicolumn{3}{c}{金属板}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+组号 & 标称值 & 估计值 & 误差 & 标称值 & 估计值 & 误差\\
+\midrule
+2 & 71 & 70.346 & $-0.654$ & 48 & 48.713 & $+0.713$\\
+4 & 62 & 61.819 & $-0.181$ & 87 & 87.116 & $+0.116$\\
+6 & 121 & 121.556 & $+0.556$ & 99 & 99.086 & $+0.086$\\
+8 & 78 & 78.582 & $+0.582$ & 83 & 82.764 & $-0.236$\\
+10 & 82 & 82.312 & $+0.312$ & 70 & 69.822 & $-0.178$\\
+12 & 65 & 64.966 & $-0.034$ & 55 & 55.009 & $+0.009$\\
+14 & 48 & 47.437 & $-0.563$ & 48 & 47.663 & $-0.337$\\
+16 & 46 & 45.505 & $-0.495$ & 59 & 58.608 & $-0.392$\\
+18 & 105 & 104.831 & $-0.169$ & 70 & 69.910 & $-0.090$\\
+20 & 73 & 72.423 & $-0.577$ & 68 & 67.783 & $-0.217$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{电子附表使用说明}
+\begin{description}[leftmargin=0pt,style=nextline,itemsep=3pt]
+\item[S1：通道时延（对应问题 1.1）]
+每行对应一副接收天线，同时给出阵列行号、行内阵元号以及式~\eqref{eq:arrayxy} 所用的物理列号，便于与赛题数据矩阵和阵列示意图对照。相对时延以第 4 行第 5 阵元（物理第 10 列）为零点，单位为 ns；“应施时延校正”列与测得的相对时延符号相反，直接用于通道时间对齐。
+
+\item[S2：工作带幅相校正（对应问题 1.1）]
+每路包含 67 个工作频点，并列给出数字频率 $f_d$ 及其对应的射频频率 $f_{\rm RF}$。对已配准的截窗频谱作频域均衡时，直接取末两列组成复系数 $C_i$（式~\eqref{eq:q1equal}）相乘即可，该系数已包含相对时延与工作带内的幅相校正。对于同一份数据，使用复系数时应一次完成均衡。增益（dB）、剩余相位（度）和各自的校正列可用于查看各频点的响应。
+
+\item[S3：留出组垂距（对应问题 1.3 与表~\ref{tab:appendix}）]
+每行对应一次目标摆放，距离均以 cm 计，保留完整精度。除最终估计值外，表内另列上一版预测及同组重复数据包估计的极差，可分别用于复算方法改进量与同一次采集内的重复性。
+\end{description}
+
+\subsection*{复现资料说明}
+各问计算程序、数值结果表与对照实验按以下入口组织：
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{三题主计算包（\mbox{A题冻结版v1-20261126.zip}）：}从包内“先读我.md”进入，按题号解开相应的计算程序与数值表；运行所需的原始 DAT 数据取自赛题附件。
+\item \textbf{问题二、三追加复核包（问题二三追加实测与复现.zip）：}位于上述主包内，用于复核第~\ref{sec:q2} 节的后墙增强比较和第~\ref{sec:q3} 节柱后晚到回波的路径检验。
+\item \textbf{公开试件对标包（\mbox{A题公开实物对标-20261126.zip}）：}用于复现第~\ref{sec:test} 节在 Institut Fresnel 三个圆柱试件上的聚焦与反演对照实验。
+\item \textbf{文件校验：}各子包的 SHA-256 摘要统一记录于“复现包SHA256.txt”。
+\end{itemize}
+
+\clearpage
+\phantomsection
+\section*{AI 工具使用报告}
+\addcontentsline{toc}{section}{AI 工具使用报告}

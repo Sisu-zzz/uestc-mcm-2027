@@ -1,0 +1,52 @@
+% 图：总体工作流程
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize, scale=0.88, transform shape,
+  >={Latex[length=1.5mm]},
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=2.5pt,
+              minimum height=7.5mm, text width=26mm, line width=0.4pt},
+  data/.style={box, fill=black!7},
+  proc/.style={box, fill=blue!7},
+  res/.style={box, fill=orange!14},
+  wide/.style={draw, rounded corners=2pt, align=center, inner sep=3pt,
+              fill=blue!4, line width=0.4pt},
+  arr/.style={->, line width=0.5pt}
+]
+\node[data] (d1) {空场记录（10 组）};
+\node[data, right=4mm of d1] (d2) {墙体记录\\标定 10 + 测试 10};
+\node[data, right=4mm of d2] (d3) {金属板记录\\（10 + 10）};
+\node[data, right=4mm of d3] (d4) {成像扫描\\墙体 33 / 金属 27};
+
+\node[wide, below=6mm of d2, text width=112mm, xshift=18mm] (fe)
+ {\textbf{共用前端}（第~\ref{sec:data} 节）：周期折叠与平均 $\rightarrow$ 相对空场直达波的整数与小数
+  配准 $\rightarrow$ 逐通道复均衡 $\rightarrow$ 自适应空场模板直射波抑制};
+
+\node[proc, below=8mm of fe.south west, anchor=north west, text width=30mm] (q1)
+ {\textbf{问题一}\\材料模板匹配滤波；抛物线峰值与相位细化；几何反演与中位数融合；
+  带渐退的阵面残差修正};
+\node[proc, right=4mm of q1, text width=30mm] (q2)
+ {\textbf{问题二}\\Theil--Sen 距离增益；高斯孔径、相干权重与双孔径互相关的相干反投影；
+  带支持掩膜的墙线搜索};
+\node[proc, right=4mm of q2, text width=30mm] (q3)
+ {\textbf{问题三}\\体素反投影（63 通道 $\times$ 全部阵位）；平面模型的倾斜检验；
+  金属场景静态背景估计；寻峰与局部细化};
+
+\node[res, below=6mm of q1, text width=30mm] (o1) {垂距，MAE $0.325$\,cm};
+\node[res, below=6mm of q2, text width=30mm] (o2) {前后墙线，对比度增益 $9.97$\,dB};
+\node[res, below=6mm of q3, text width=30mm] (o3) {墙面方程；柱与铲坐标};
+
+\node[wide, below=6mm of o2, text width=96mm] (val)
+ {\textbf{验证}（第~\ref{sec:validation} 节）：留出阵位、已知反射注入、逐级消融、参数扫描与删段检验};
+
+\foreach \s in {d1,d2,d3,d4} \draw[arr] (\s) -- (fe.north -| \s);
+\draw[arr] (fe.south -| q1) -- (q1);
+\draw[arr] (fe.south -| q2) -- (q2);
+\draw[arr] (fe.south -| q3) -- (q3);
+\draw[arr] (q1) -- (o1); \draw[arr] (q2) -- (o2); \draw[arr] (q3) -- (o3);
+\draw[arr] (o1) -- (val); \draw[arr] (o2) -- (val); \draw[arr] (o3) -- (val);
+\end{tikzpicture}
+\caption{总体工作流程。三个模型族共用一个已校准的前端，因此同一套配准与均衡参数同时服务测距、剖面
+成像与三维成像；每个模型都在未参与拟合的阵位上评估。}
+\label{fig:workflow}
+\end{figure}

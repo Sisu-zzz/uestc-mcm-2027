@@ -1,0 +1,59 @@
+\documentclass[border=1pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz,graphicx}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{222931}
+\definecolor{muted}{HTML}{53616F}
+\definecolor{blue}{HTML}{27577C}
+\definecolor{red}{HTML}{985033}
+\definecolor{fine}{HTML}{C8D0D7}
+\definecolor{pale}{HTML}{F0F4F7}
+\graphicspath{{框架图素材/}}
+\begin{document}
+\sffamily
+\begin{tikzpicture}[
+  x=1cm,y=1cm,text=ink,
+  textlabel/.style={anchor=west,align=left,inner sep=0pt,font=\small},
+  term/.style={textlabel,font=\footnotesize,text=muted},
+  head/.style={textlabel,font=\small\bfseries},
+  flow/.style={-{Stealth[length=1.5mm,width=1.05mm]},line width=.65pt,draw=ink},
+  reuse/.style={line width=.72pt,draw=blue},
+  test/.style={-{Stealth[length=1.5mm,width=1.05mm]},line width=.6pt,draw=muted,densely dashed}]
+\path[use as bounding box] (0,0) rectangle (16.7,8.28);
+\node[head] at (.05,8.02) {a\quad 用已知场景估计共用校准量};
+\draw[fine,line width=.45pt] (.05,7.75)--(16.63,7.75);
+\node[head] at (.13,7.19) {标定数据};
+\node[term] at (.13,6.65) {空场 10 组，墙面、金属板\\各 10 个奇数组};
+\draw[flow] (3.43,6.93)--(4.24,6.93);
+\node[head] at (4.47,7.19) {镜像路程与通道均衡};
+\node[term] at (4.47,6.65) {$L_i(d)=\sqrt{4d^2+s_i^2}$\\扣除已知传播相位};
+\draw[flow] (8.47,6.93)--(9.16,6.93);
+\fill[pale] (9.38,6.33) rectangle (16.56,7.53);
+\node[head,text=blue] at (9.64,7.19) {传入后三条路线};
+\node[term] at (9.64,6.72) {空场模板、相对时延和复均衡系数 $C_i(f)$\\墙体参考相位与衰减关系另用于墙场};
+\draw[reuse] (11.37,6.33)--(11.37,6.07)--(3.95,6.07)--(3.95,1.02);
+\node[head] at (.05,5.72) {b\quad 分场景求解与检验};
+\node[term] at (4.41,5.72) {计算};
+\node[term] at (9.35,5.72) {结果缩图};
+\node[term] at (12.62,5.72) {检验依据};
+\foreach \y in {5.48,3.70,1.93,.12}{
+  \draw[fine,line width=.42pt] (.05,\y)--(3.73,\y);
+  \draw[fine,line width=.42pt] (4.12,\y)--(16.63,\y);
+}
+\newcommand{\branch}[6]{
+  \node[head] at (.13,#1+.37) {#2};
+  \node[term] at (.13,#1-.21) {#3};
+  \draw[flow] (3.38,#1)--(3.88,#1);
+  \draw[reuse,-{Stealth[length=1.5mm,width=1.05mm]}] (3.95,#1)--(4.31,#1);
+  \fill[blue] (3.95,#1) circle (1.25pt);
+  \node[textlabel] at (4.44,#1) {#4};
+  \draw[flow] (8.63,#1)--(9.17,#1);
+  \node[inner sep=0pt,anchor=west] at (9.36,#1) {\includegraphics[width=2.46cm,height=1.23cm]{#5.pdf}};
+  \draw[test] (11.93,#1)--(12.42,#1);
+  \node[textlabel] at (12.62,#1) {#6};
+}
+\branch{4.58}{问题一\enspace 平面测距}{两种材料各 10 个偶数组}{按材料匹配模板\\包络定周期，相位修正\\63 路融合为法向垂距}{range}{比对 20 组标称垂距\\\textcolor{blue}{MAE\enspace 0.325 cm}}
+\branch{2.79}{问题二\enspace 双墙剖面}{33 阵位的第 2 接收行\\每阵位 8 个通道}{双基地反投影\\距离增益与双孔径互相关\\提取墙线和可见区}{wall}{11 个留出阵位成图\\后墙对竞争峰\\\textcolor{blue}{对比度\enspace 9.97 dB}}
+\branch{1.02}{问题三\enspace 三维定位}{全阵列 63 个接收通道\\墙体 33 站，金属 27 站}{双基地体素聚焦\\墙场拟合反射面\\金属场先扣背景，再聚焦寻峰}{metal}{墙场检验 11 站\\金属场检验 9 站\\换观察范围检查峰高}
+\end{tikzpicture}
+\end{document}

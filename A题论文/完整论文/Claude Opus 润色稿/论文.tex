@@ -1,0 +1,181 @@
+\documentclass[UTF8,fontset=fandol,11pt,a4paper]{ctexart}
+\usepackage[margin=21.5mm,top=22mm,bottom=21mm,headheight=15pt,headsep=7mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,graphicx,booktabs,tabularx,array,threeparttable,multirow,siunitx,bm}
+\usepackage{enumitem,caption,subcaption,xcolor,colortbl,fancyhdr,placeins,needspace,hyperref,bookmark,float}
+\definecolor{petrol}{HTML}{215B68}
+\definecolor{umber}{HTML}{A55233}
+\definecolor{muted}{HTML}{4B5960}
+\definecolor{rulegray}{HTML}{AAB8BC}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\ctexset{section={format=\Large\sffamily\bfseries,beforeskip=2.4ex plus .5ex,afterskip=1.0ex},
+subsection={format=\large\sffamily\bfseries,beforeskip=1.8ex plus .4ex,afterskip=.65ex},subsubsection={format=\normalsize\sffamily\bfseries,beforeskip=1.4ex,afterskip=.5ex},
+contentsname=目\quad 录,figurename=图,tablename=表}
+\hypersetup{colorlinks=true,linkcolor=petrol,citecolor=petrol,urlcolor=petrol,pdftitle={基于镜像路程与双基地反投影的单发多收雷达测距与成像},pdfsubject={电子科技大学数学建模竞赛 A 题 · 中文论文},pdfdisplaydoctitle=true}
+\graphicspath{{图版/}}
+\captionsetup{font=small,labelfont={bf,color=petrol},labelsep=quad,justification=justified,singlelinecheck=false,skip=4pt}
+\setlength{\textfloatsep}{10pt plus 3pt minus 2pt}
+\setlength{\intextsep}{9pt plus 3pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+\renewcommand{\arraystretch}{1.18}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.82}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.80}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+\setcounter{tocdepth}{2}
+\setlist{nosep,topsep=4pt}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2.4pt plus .6pt minus .35pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}单发多收雷达的测距与成像}
+\fancyhead[R]{\small\color{muted}A 题}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\paperfig}[3]{\begin{figure}[!htbp]\centering\includegraphics[width=#3\linewidth]{#1}\caption{#2}\end{figure}}
+\newcommand{\blockhead}[1]{\par\noindent\textbf{#1}\quad}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\small 电子科技大学数学建模竞赛}\hfill{\sffamily\small 2027 年\quad A 题}\par
+\vspace{2pt}\noindent\rule{\linewidth}{.8pt}
+\vspace{6mm}
+\begin{center}
+{\LARGE\bfseries 基于镜像路程与双基地反投影的\\[1mm]单发多收雷达测距与成像\par}
+\vspace{4mm}{\large\bfseries 摘\quad 要}
+\end{center}
+单发多收阵列每发射一次，63 路天线同时接收。回波的到达时间同时受目标位置、收发天线的几何关系和接收通道时延影响。对已知平面，我们以镜像路程扣除可预测的传播差异，估计通道时延与幅相偏差。后两问直接沿用这些校准量，再按各候选位置的双基地传播路程聚焦回波。
+
+\textbf{针对问题一，}我们先用已知垂距平面的镜像路程扣除收发几何带来的时延差，以第 4 行第 5 阵元为参照，由墙体、金属板各 10 个奇数组估计其余 62 路的相对时延和工作带内幅相校正量。在 20 个留出组上，均衡后相位偏差的中位绝对值由 $74.14^\circ$ 降至 $14.40^\circ$。直射波抑制只在直达脉冲附近拟合空场模板的复增益，以免同时削弱目标回波：直达窗能量中位下降 32.62 dB，目标窗能量中位仅变化 $-0.174$ dB。测距时用材料模板的包络峰确定整周期，再用载波相位细化时延，取 63 路垂距的中位数并修正阵面残差。20 个留出组相对整数厘米标称值的平均绝对误差为 0.325 cm，其中金属板 0.237 cm、墙体 0.412 cm，最大误差 0.713 cm。
+
+\textbf{针对问题二，}我们取第 2 行 8 路接收数据建立水平剖面的双基地反投影模型。由墙面标定组拟合出幅度随距离按 0.595 次幂衰减，据此设计上限 12 dB 的随深度增益。增益使后墙相对前墙提高约 7.60 dB，但约 165 cm 处的另一条远距反射也随之变强，后墙相对这一竞争峰只从 2.47 dB 增至 3.59 dB。为此我们收窄孔径，并按孔径内回波的相位一致程度加权，再引入半强度双孔径互相关，在 11 个留出阵位上把这一对比度提高到 9.97 dB。前墙沿扫描方向向右渐远，走向约 $+13^\circ$；后墙近乎水平，位于约 205 cm 的空气等效深度。后墙只在扫描两端有回波支持，中间有约 87 cm 的缺口，与前墙的几何遮挡大致吻合。
+
+\textbf{针对问题三，}我们用 8 行全部接收通道在三维网格上逐体素聚焦。墙体场景中，放开竖向倾角后留出阵位的相干幅度最多提高 0.30 dB，未达到预设的 1 dB 门槛，因此两面墙按竖直平面给出：前墙走向 $+12.3^\circ$，后墙在扫描中部约 205.7 cm 处，后墙两端的回波一直延伸到成像上界 $z=80$ cm。金属场景扣除固定背景后寻峰，金属柱和金属铲的主散射中心分别为 $(29.5,145.6,47.4)$ 和 $(96.1,79.3,45.3)$ cm，9 个留出阵位独立成像的结果与之相差不超过 0.3 cm。两峰水平间距 94.0 cm，与现场照片估得的 92.1 至 92.8 cm 相近。连续三段等站数观测中，铲的峰值高度变化 19.03 cm，柱仅变化 0.95 cm，所以表中坐标应理解为本次全阵列观测下的主散射中心。
+
+灵敏度分析表明，奇数组校准、偶数组测距时，把校准与评分用的距离同步平移 $\pm5$ mm，改进模型的平均绝对误差仍比基线低约 $0.042$ cm；沿扫描方向加用路径滤波，第 2 行有效，其他行效果不稳定。
+
+\medskip\noindent\textbf{关键词}\quad 通道校准；直射波抑制；镜像路程；双基地反投影；相干因子；散射中心
+\clearpage
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{问题重述与分析}
+\subsection{问题背景}
+探地雷达向介质发射高频电磁波，根据界面和埋藏目标的反射推断其内部结构。本题的设备是一面由 64 副 Vivaldi 天线组成的平面阵列：第 4 行第 8 列天线循环发射线性调频信号，射频由 3.7 GHz 扫到 2.3 GHz，其余 63 副天线同时接收\cite{problem}。赛题给出三类实测数据：已知距离的墙体和金属板，阵列沿水平方向平移扫描的双墙场景，以及同样方式扫描的金属柱、金属铲场景。图~\ref{fig:wallsetup} 给出双墙场景中阵列的平移方向与两道墙的相对布置。
+
+从这些回波中读出空间位置有三处困难。第一，任一路回波的到达时间都混有接收天线位置和通道延迟的贡献，不能直接换算成距离。第二，发射天线直达接收天线的信号比目标反射强得多，其脉冲压缩旁瓣会盖住相近时刻的弱回波。第三，后墙中段的部分回波往返穿过前墙。在剖面上，其他远距反射可能更亮。
+
+\paperfig{wall_setup.png}{双墙采集场景示意。蓝箭头标出阵面的横向平移方向，灰色后墙 B 与平移方向平行，较短的砖墙 A 斜置于阵列与后墙之间。布置依据赛题图 5，示意不按比例。阵元排列及坐标见图~\ref{fig:array}。\label{fig:wallsetup}}{1.0}
+
+\subsection{问题重述}
+\begin{description}[leftmargin=0pt,style=nextline,itemsep=3pt]
+\item[问题一：通道校准、直射波抑制与测距]
+附件 1 有 10 组空场、墙体和金属板各 20 组数据，文件夹名给出整数厘米的标称垂距。要求把数据分为校准和检验两部分：(1.1) 选一路为参照，在扣除传播路径差异后，给出各通道的时延校正量和工作频带内的幅度、相位校正参数，并比较代表通道校准前后的波形和频谱；(1.2) 用空场数据估计直射波，减弱其干扰，同时保留目标回波；(1.3) 对检验组估计金属板或墙体前表面到阵列平面的垂直距离。
+\item[问题二：双墙剖面成像]
+附件 2 的墙体场景有前墙 A 和后墙 B，题给厚度分别为 10.5 cm 和 35 cm。阵列每平移 5 cm 采集一次，共 33 个阵位。要求：(2.1) 设计随时延或成像距离变化的增益，提高后墙回波的可辨识度；(2.2) 任选一行天线建立二维成像模型，在 $x\in[-20,140]$、$y\in[0,250]$ cm 内成像，分析两面墙的位置和走向，并比较增益前后后墙的可辨识度。
+\item[问题三：三维成像]
+(3.1) 对墙体场景在 $z\in[20,80]$ cm 内作三维成像，给出墙体的空间位置；(3.2) 金属目标场景共 27 个阵位，成像范围 $x\in[0,130]$、$y\in[0,250]$、$z\in[20,80]$ cm，给出金属柱和金属铲的位置。
+\end{description}
+
+\subsection{问题分析与我们的工作}
+三问要求的输出逐级增加维度：问题一是一个垂距，问题二是剖面上的两条墙线，问题三是空间中的墙面和散射点。可用的检验依据却逐级减少。问题一有标称距离，可以直接算误差；问题二、三没有同等精度的真实几何，只能通过留出阵位单独成像、更换接收行或观察方向，检查结论是否随之改变。因此，我们在每一问都先划出参数估计用的数据，再在其余数据上报告结果。
+
+三问共用同一条传播关系：电磁波从发射天线出发，经反射回到某一路接收天线，所走的路程决定了这一路的到达时间。若目标是与阵面平行的平面，这条路程可以用镜像直接写出；若目标位置未知，则对每个候选点计算路程，看各路回波在该点能否同相叠加。图~\ref{fig:framework} 从数据流说明这三条路线。标定组估计的通道参数在三问中共用。
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=2pt]
+\item 用已知平面的镜像路程分离出通道自身的响应，得到时延和幅相校正量；在直达窗内抑制直射波；按材料模板估计检验组的垂距（第~\ref{sec:q1} 节）。
+\item 对第 2 行接收数据作双基地反投影，由墙面标定数据确定距离增益，再利用孔径内回波的相位一致性区分后墙和其他远距反射（第~\ref{sec:q2} 节）。
+\item 用全部 8 行数据逐体素聚焦，分别拟合墙面并搜索金属物的局部散射峰（第~\ref{sec:q3} 节）。
+\item 检验距离零点、接收行和成像指标的选择对结论的影响（第~\ref{sec:test} 节）。
+\end{enumerate}
+
+\paperfig{study_framework.pdf}{研究框架。(a) 用空场和已知垂距的样本取得通道校准量。(b) 蓝线表示校准量的传递，实线箭头表示各问的计算顺序，虚线连接结果和相应的检验依据。测距缩图的横、纵轴分别为标称值和估计值，两幅成像缩图各按自身最大幅度归一化，右列写明实际评价所用的数据。\label{fig:framework}}{1.0}
+
+\FloatBarrier
+\section{模型假设与符号说明}
+\subsection{模型假设}
+\begin{enumerate}[label=\textbf{假设 \arabic*}\,,leftmargin=0pt,itemindent=*,itemsep=3pt]
+\item \textbf{设备设置不变时，各接收通道的时延、幅度和相位响应保持稳定。}\\
+\textit{说明：}这是赛题注 1 给出的条件。据此，校准组估计的通道参数可以用于检验组，也可以沿用到附件 2 的成像数据。
+\item \textbf{标定用的金属板和墙体与阵面平行。}\\
+\textit{说明：}赛题注 2 说明目标位于阵列正前方且与阵面平行，因此可由标称垂距写出镜像路程。实际摆放的微小偏角和天线的方向响应会留在残差中，我们分材料统计误差，并比较同标称距离的重复摆放。
+\item \textbf{一次扫描内场景静止，各阵位的位置由题给公式确定。}\\
+\textit{说明：}这样各阵位的波形可以按同一目标位置聚焦。两场景都扣除空场背景。金属场景另用跨阵位中位数去除稳定杂波，墙体场景保留在多个阵位重复出现的墙面回波。
+\item \textbf{成像先按空气中的单次反射计算传播时间。}\\
+\textit{说明：}前墙前表面和金属物的传播路径主要在空气中。穿墙减速、折射和多次反射会使后墙及部分晚到回波显得更远，所以后墙只报告空气等效深度，金属场的晚到峰另用折返路径作比较（第~\ref{sec:q3} 节）。
+\end{enumerate}
+
+\subsection{符号说明}
+表~\ref{tab:notation} 列出三问共用的物理量。
+
+\begin{table}[!htbp]\centering\caption{主要符号。仅在局部使用的符号在出现处说明。}\label{tab:notation}\small
+\begin{tabularx}{.92\linewidth}{@{}l X l@{}}\toprule
+符号 & 含义 & 单位\\\midrule
+$T_j,\ R_{ji}$ & 第 $j$ 个阵位的发射天线位置、第 $i$ 副接收天线位置 & cm\\
+$x_j$ & 第 $j$ 个阵位发射天线的横坐标 & cm\\
+$s_i$ & 第 $i$ 副接收天线与发射天线在阵面内的距离 & cm\\
+$d_g$ & 第 $g$ 组标定平面到阵面的标称垂距 & cm\\
+$L,\ \tau$ & 发射—反射—接收的双程路程及对应时延 & cm，ns\\
+$c$ & 空气中的光速 & cm/ns\\
+$f_d,\ f_{\rm RF}$ & 数字频率与射频频率，$f_{\rm RF}=4-f_d$ & GHz\\
+$H_i,\ C_i$ & 第 $i$ 路相对参照路的复频响及其均衡系数 & —\\
+$\hat d_i,\ d_0$ & 第 $i$ 路的垂距估计及 63 路的中位数 & cm\\
+$G(y)$ & 随纵深 $y$ 变化的幅度增益 & —\\
+$v_{ji}(P)$ & 在候选点 $P$ 的预测走时处取得并补相后的复回波 & —\\
+$w_{ji},\ \mathrm{CF}$ & 横向孔径权重、加权相干因子 & —\\
+$a,\ b,\ \gamma$ & 墙面的水平斜率、扫描中部（$x=60$ cm）的纵深、竖向斜率 & —，cm，—\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{数据准备与传播模型}
+\subsection{阵列坐标}
+按题面阵列图和现场照片\cite{problem}，令 $x$ 沿扫描方向，$y$ 沿阵面法向指向目标，$z$ 为离地高度，阵面位于 $y=0$。图~\ref{fig:array} 中每行 8 副天线，相邻两行错开半个间距，整面共 16 个物理列。墙体场景和金属场景的扫描步长都是 5 cm，首个阵位的发射点分别在 $x=-20$ cm 和 $x=0$ cm，两个场景各用自己的原点。
+
+用 $r$ 表示行号、$k$ 表示物理列号（不是行内编号）。第 $j$ 个阵位发射点的横坐标为 $x_j$，发射天线和第 $i$ 副接收天线的位置为
+\begin{equation}
+T_j=(x_j,0,54.5),\qquad R_{ji}=\bigl(x_j+3.5(8-k),\,0,\,75.5-7(r-1)\bigr)\quad (\mathrm{cm}).
+\label{eq:arrayxy}
+\end{equation}
+\paperfig{array_geometry.pdf}{天线实物与计算坐标。(a) 引自赛题图 1。(b) 按实际行高和物理列距绘制，以本阵位发射点为横坐标原点，阵列沿图中向左的方向移动；第 2 行接收天线用于问题二的水平剖面，方框为校准参照路。\label{fig:array}}{.90}
+
+题面文字有一处把阵面记作平行于 $yOz$，与阵列图和成像范围不一致。我们固定主模型找到的散射位置，只改变阵面朝向，重新计算留出阵位波形的相干幅度：采用 $yOz$ 的两种列序时，铲和柱的幅度都下降 35 dB 以上。因此全文采用式~\eqref{eq:arrayxy} 所示的图示几何。
+
+\subsection{数据读取与划分}
+发射信号以 4000 个采样点（$1\,\mu\mathrm{s}$）为周期循环，我们实际读入的每个数据包每通道 16\,000 点。在 4 GHz 采样率下，把记录按 4000 点折叠，平均四次观测，再以加汉明窗的发射参考作循环脉冲压缩，得到各通道的复波形。数字频率 $f_d$ 从 0.3 扫到 1.7 GHz，对应射频 $f_{\rm RF}=4-f_d$ 从 3.7 到 2.3 GHz；后文计算传播相位时一律使用射频，频率换成 Hz。
+
+扫描数据按文件名中的采集时间排序，再用八行共有的包号对齐。墙体场景保留 138 个同步包，金属场景保留 102 个；未能与其他行对齐的行记录和一个零字节文件不分配新的阵位。表~\ref{tab:data} 列出各类数据在参数估计和结果评价中的分工。
+
+\begin{table}[!htbp]\centering\caption{实测数据的划分。每次摆放或每个阵位算作一次观测；成像指标针对多个阵位合成后的一幅图。}\label{tab:data}\small
+\begin{tabularx}{\linewidth}{@{}l l X X@{}}\toprule
+数据 & 数量 & 用于参数估计 & 用于评价\\\midrule
+空场 & 10 组 & 配准参考和直射波模板 & 逐组留出，注入已知弱反射\\
+墙体、金属板 & 各 20 组 & 每种材料的 10 个奇数组 & 同材料的 10 个偶数组，测距时不读标称值\\
+双墙扫描 & 33 个阵位 & 22 个阵位拟合墙线、选择参数 & 每三个阵位留出一个，共 11 个阵位单独成像\\
+金属扫描 & 27 个阵位 & 18 个阵位估计背景、寻峰 & 9 个阵位单独寻峰；坐标用全部 27 个阵位报告\\\bottomrule
+\end{tabularx}\end{table}
+
+\subsection{双程路程模型}
+设主要反射发生在候选点 $P$，电磁波从发射点到 $P$，再从 $P$ 到接收天线。在空气中，预测的路程和时延为
+\begin{equation}\label{eq:traveltime}
+ L_{ji}(P)=\|T_j-P\|+\|P-R_{ji}\|,\qquad \tau_{ji}(P)=L_{ji}(P)/c .
+\end{equation}
+计算时路程与光速的单位统一。式~\eqref{eq:traveltime} 适用于局部散射点：同一阵位的所有收发组合都对准同一个 $P$。光滑平面则不同，镜面反射点随收发位置移动，这时应先把接收天线关于平面作镜像，路程等于发射点到镜像点的直线距离。图~\ref{fig:geometry} 把两种情况画在同一套收发几何下。问题一的标定平面是镜面情形在平面与阵面平行时的特例；问题二、三中的墙面用镜像路程拟合，金属物和成像网格上的点则用式~\eqref{eq:traveltime} 逐点计算。
+\paperfig{reflection_geometry.pdf}{两种反射几何。(a) 把接收点 $R$ 关于反射面镜像到 $R'$，总路程等于 $T$ 到 $R'$ 的直线距离。(b) 单个收发组合给出的走时对应一条等路程椭圆。在图中的场景半平面内，两阵位的等走时曲线共同指向散射点 $P$。\label{fig:geometry}}{.91}
+
+\FloatBarrier
+\input{章节/01测距}
+\FloatBarrier
+\input{章节/02剖面}
+\FloatBarrier
+\input{章节/03空间}
+\FloatBarrier
+\input{章节/04验证}
+\FloatBarrier
+\input{章节/05文献附录}
+\end{document}

@@ -1,0 +1,123 @@
+\documentclass[UTF8,fontset=fandol,11pt,a4paper]{ctexart}
+\usepackage[margin=21.5mm,top=22mm,bottom=21mm,headheight=15pt,headsep=7mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,graphicx,booktabs,tabularx,array,threeparttable,multirow,siunitx,bm}
+\usepackage{enumitem,caption,subcaption,xcolor,colortbl,fancyhdr,placeins,needspace,hyperref,bookmark,float}
+\definecolor{petrol}{HTML}{215B68}
+\definecolor{umber}{HTML}{A55233}
+\definecolor{muted}{HTML}{4B5960}
+\definecolor{rulegray}{HTML}{AAB8BC}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\ctexset{section={format=\Large\sffamily\bfseries,beforeskip=2.4ex plus .5ex,afterskip=1.0ex},
+subsection={format=\large\sffamily\bfseries,beforeskip=1.8ex plus .4ex,afterskip=.65ex},subsubsection={format=\normalsize\sffamily\bfseries,beforeskip=1.4ex,afterskip=.5ex},
+contentsname=目\quad 录,figurename=图,tablename=表}
+\hypersetup{colorlinks=true,linkcolor=petrol,citecolor=petrol,urlcolor=petrol,pdftitle={单发多收雷达的平面测距与相干成像},pdfsubject={电子科技大学数学建模竞赛 A 题 · 中文论文},pdfdisplaydoctitle=true}
+\graphicspath{{图版/}}
+\captionsetup{font=small,labelfont={bf,color=petrol},labelsep=quad,justification=justified,singlelinecheck=false,skip=4pt}
+\setlength{\textfloatsep}{10pt plus 3pt minus 2pt}
+\setlength{\intextsep}{9pt plus 3pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+\renewcommand{\arraystretch}{1.18}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.82}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.80}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+\setcounter{tocdepth}{2}
+\setlist{nosep,topsep=4pt}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2.4pt plus .6pt minus .35pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}单发多收雷达的平面测距与相干成像}
+\fancyhead[R]{\small\color{muted}A 题}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\paperfig}[3]{\begin{figure}[!htbp]\centering\includegraphics[width=#3\linewidth]{#1}\caption{#2}\end{figure}}
+\newcommand{\blockhead}[1]{\par\noindent\textbf{#1}\quad}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\small 电子科技大学数学建模竞赛}\hfill{\sffamily\small 2027 年\quad A 题}\par
+\vspace{2pt}\noindent\rule{\linewidth}{.8pt}
+\vspace{6mm}
+\begin{center}
+{\LARGE\bfseries 单发多收雷达的平面测距与相干成像\par}
+\vspace{4mm}{\large\bfseries 摘\quad 要}
+\end{center}
+单个回波峰可以指示目标距离，同一场景中的多个峰却未必对应多个物体。我们研究一套单发、63 路接收的平面雷达阵列，以已知墙面和金属板标定接收通路，再利用阵列平移中各条传播路径的变化，重建墙面剖面和金属物的三维位置。
+
+\textbf{对于平面测距，}我们用镜像路程消除收发天线位置造成的传播差异，估计各路相对时延及工作带内的复频响。为避免自适应背景拟合误伤目标，只在直达脉冲附近调节空场模板。20 个测距组的直达窗能量中位下降 32.62 dB，目标窗能量中位变化为 $-0.174$ dB。用材料模板的包络峰确定周期，再用载波相位细化时延，融合各路估计并修正阵面残差后，金属板、墙体相对整数厘米标称垂距的平均绝对误差分别为 0.237、0.412 cm，合计 0.325 cm。
+
+\textbf{对于双墙剖面，}我们由墙面标定幅度拟合距离补偿，在双基地反投影中收窄孔径并对相位一致的响应加权。在 11 个留出阵位上，仅加距离增益时，后墙相对最强其他远距反射的对比度从 2.47 增至 3.59 dB；进一步引入孔径约束、相干加权及半强度双孔径互相关后达到 9.97 dB。前墙向右逐渐变远，水平走向约 $+13^\circ$；后墙近乎水平，位于约 205 cm 的空气等效深度。在施加增益前逐列检验，后墙在横向两端仍然可见，中间约 87 cm 的范围缺少回波支持。
+
+\textbf{对于三维成像，}我们在全阵列数据上分别拟合墙面和搜索局部散射峰。按扫描方向、纵深、离地高度的顺序，金属柱和金属铲的主散射中心分别为 $(29.5,145.6,47.4)$ 和 $(96.1,79.3,45.3)$ cm。固定每次使用九个阵位，改变其覆盖范围，铲在连续三段观测中的峰值高度相差 19.03 cm，而柱仅相差 0.95 cm。两处主峰的水平间距为 94.0 cm，与现场照片估得的两地面参照点间距（92.1 至 92.8 cm）相近。柱后的第三处回波可重复聚焦，但预测留出波形时，局部散射与折返路径都能解释其中一部分。
+
+\medskip\noindent\textbf{关键词}\quad 通道校准；直达波抑制；双基地反投影；相干因子；合成孔径
+\clearpage
+\tableofcontents
+\clearpage
+\section{问题的提出与研究方案}
+\subsection{同一批回波的三种空间解释}
+一块金属板面对阵列时，边缘接收天线比靠近发射点的天线多走一段路。两路回波若在不同时刻达到峰值，其中既有这段路程的贡献，也有接收通路本身的延迟。把阵列移到双墙前，同一种差异又有了用途：一个真实墙面可以预测许多阵位的到达时间，偶然混入的杂波则未必满足同一几何关系。我们利用已知目标分离这两类差异，再用保留下来的传播信息重建未知场景。
+
+本文依次求解三个问题。首先给定空场和已知垂距的反射，怎样校准 63 路并测量另一组平面的距离；其次给定一行接收器的水平扫描，怎样让穿过前墙后的弱反射与其他晚到信号区分开来；最后给定全阵数据，哪些位置可解释为墙面，哪些局部散射中心与题图中的柱、铲相符。三问分别输出垂距、界面和点坐标，对结果的检验尺度也随之改变。
+
+\subsection{研究方案}
+图~\ref{fig:road}给出计算顺序。前一问传给后两问的是空场参考、通道均衡系数和材料的相位参考。平面垂距估计器依赖目标正对阵列的几何，面对倾斜墙面或局部金属物时，我们改为对候选位置逐点预测双程走时。这样，在一组数据上估计的仪器差异可以复用，传播几何仍与当前场景一致。
+\paperfig{overview.pdf}{从平面垂距到三维散射中心。左图为镜面反射路径，中图为第 2 接收行在 11 个留出阵位形成的墙面剖面，右图为 9 个留出阵位形成的金属场三维图，仅显示峰值以下 12 dB 内的体素。\label{fig:road}}{1.0}
+\clearpage
+\section{数据、假设与传播模型}
+\subsection{阵列坐标与数据划分}
+按题面阵列图和现场照片\cite{problem}，令 $x$ 沿扫描方向、$y$ 沿阵面法向指向目标、$z$ 表示离地高度，阵面为 $y=0$。图~\ref{fig:array} 中每行有 8 副天线，相邻两行的天线错开半个间距，整面共有 16 个物理列。第 4 行第 8 物理列为发射点，其余 63 副接收。墙场和金属场的扫描步长均为 5 cm，首站发射点分别取 $x=-20$ cm 和 $x=0$ cm。两场各用自己的原点。
+\paperfig{array_geometry.pdf}{天线实物与计算坐标。左图引自赛题图 1。右图按实际行高和物理列距绘制，发射点取作本阵位的横坐标原点，阵列沿图中向左的方向移动；第 2 行接收天线用于水平剖面。\label{fig:array}}{.90}
+
+\begin{table}[!htbp]\centering\caption{实测数据与评价单位。每次摆放或阵位是一次观测，多站成像指标针对合成后的一幅图。}\small
+\begin{tabularx}{\linewidth}{@{}l l X X@{}}\toprule
+数据 & 数量 & 参数估计 & 评价用途\\\midrule
+空场 & 10 组 & 配准参考和直达波模板 & 逐组留空场，加入已知弱反射\\
+墙体、金属板 & 各 20 组 & 每种材料各 10 个奇数组 & 同材料偶数组各 10 组，匿名测距\\
+双墙扫描 & 33 站 & 22 站拟合墙线、选择参数 & 每三站留一站，共 11 站重建\\
+金属扫描 & 27 站 & 18 站估计背景、寻峰 & 9 站另行寻峰，27 站报告坐标\\\bottomrule
+\end{tabularx}\end{table}
+
+扫描数据先按时间排序，再用八行共有包号同步三维输入。墙场保留 138 个同步包，金属场保留 102 个，未对齐的行记录和一个零字节文件不分配新阵位。题给扫频信号按 $1\,\mu\mathrm{s}$ 周期循环，实存行包每通道 16\,000 点。在 4 GHz 采样率下，按 4000 点周期折叠并平均四次观测。以加汉明窗的发射参考作循环脉冲压缩，得到各通道复波形。数字频率 $f_d$ 从 0.3 到 1.7 GHz，对应射频 $f_{\rm RF}=4-f_d$ 从 3.7 到 2.3 GHz；下式计算传播相位时频率统一换成 Hz。
+
+\clearpage
+\subsection{空间模型及其适用条件}
+用 $j$ 表示阵位，$r,k$ 分别表示天线的行号和物理列号。若第 $j$ 站的发射点横坐标为 $x_j$，该站发射点和第 $i$ 副接收天线的位置为
+\begin{equation}
+T_j=(x_j,0,54.5),\qquad R_{ji}=\bigl(x_j+3.5(8-k),\,0,\,75.5-7(r-1)\bigr)\quad (\mathrm{cm}).
+\label{eq:arrayxy}
+\end{equation}
+题面文字中还有一处将阵面记作 $yOz$，与图示不一致。我们固定主模型找到的散射位置，只改变阵面朝向再计算留出波形的相干幅度。采用 $yOz$ 的两种列序时，铲和柱均降低了 35 dB 以上，因此采用式~\eqref{eq:arrayxy} 的图示几何。
+
+对候选点 $P$，若主要反射在该点折回，电磁波从发射点到候选点，再从候选点到接收天线。空气中预测的时间为
+\begin{equation}\label{eq:traveltime}
+ L_{ji}(P)=\|T_j-P\|+\|P-R_{ji}\|,\qquad \tau_{ji}(P)=L_{ji}(P)/c .
+\end{equation}
+路程与光速 $c$ 的单位在计算时统一。对于局部散射点，各收发组合使用同一候选位置 $P$；对于光滑墙面，镜面反射点随收发位置改变，应先求天线关于候选墙面的镜像。图~\ref{fig:geometry} 将这两种路程画在同一套收发几何下。
+
+\paperfig{reflection_geometry.pdf}{两种反射几何。左图将接收点 $R$ 关于反射面镜像到 $R'$，总路程等于从 $T$ 到 $R'$ 的直线距离。右图用两个阵位照射同一个局部散射点 $P$，每次发射和接收的位置均随阵列移动。\label{fig:geometry}}{.91}
+
+采用以下三项近似，分别在后文检验其影响。
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.9em,itemsep=2pt]
+\item \textbf{标定平面与阵面平行。} 已知垂距给定镜像路程，去掉这部分相位后可估计各路的相对响应。目标摆放的微小偏角和天线角度响应仍可进入实测残差，因此保留分材料和重复摆放比较。
+\item \textbf{一次扫描内场景静止。} 各站的同步波形可按相同目标位置聚焦。墙体和金属场分别估计背景，避免把重复出现的墙面当成应被扣除的金属场静态分量。
+\item \textbf{先以空气波速换算距离。} 对墙前表面和主要位于空气中的路径，可使用式~\eqref{eq:traveltime}。穿墙减速、折射或多径会改变晚到回波；后墙报告空气等效深度，金属场的晚到峰另用候选路径比较。
+\end{enumerate}
+\clearpage
+\input{章节/01测距}
+\FloatBarrier\clearpage
+\input{章节/02剖面}
+\FloatBarrier\clearpage
+\input{章节/03空间}
+\FloatBarrier\clearpage
+\input{章节/04验证}
+\FloatBarrier
+\input{章节/05文献附录}
+\end{document}

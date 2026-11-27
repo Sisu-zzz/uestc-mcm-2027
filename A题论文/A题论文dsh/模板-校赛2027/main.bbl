@@ -1,0 +1,99 @@
+\begin{thebibliography}{10}
+
+\bibitem{annan2009}
+A.~P. Annan.
+\newblock Electromagnetic principles of ground penetrating radar.
+\newblock In Harry~M. Jol, editor, {\em Ground Penetrating Radar Theory and
+  Applications}, pages 1--40. Elsevier, Amsterdam, 2009.
+
+\bibitem{schneider1978}
+William~A. Schneider.
+\newblock Integral formulation for migration in two and three dimensions.
+\newblock {\em Geophysics}, 43(1):49--76, 1978.
+
+\bibitem{ozdemir2014}
+Caner {\"O}zdemir, {\c{S}}evket Demirci, Enes Yi{\u{g}}it, and Bet{\"u}l
+  Yilmaz.
+\newblock A review on migration methods in {B}-scan ground penetrating radar
+  imaging.
+\newblock {\em Mathematical Problems in Engineering}, 2014(1):280738, 2014.
+
+\bibitem{savelyev2008}
+Timofey~G. Savelyev, Alexander~G. Yarovoy, and Leo~P. Ligthart.
+\newblock Weighted near-field focusing in an array-based {GPR}.
+\newblock {\em Radio Science}, 43(4):RS4009, 2008.
+
+\bibitem{lu2010}
+Min Lu, Yutao Zhu, Yi~Su, and Chunlin Huang.
+\newblock A kind of {MIMO} ground penetrating radar plane antenna array and
+  corresponding imaging algorithm.
+\newblock In {\em Proceedings of the XIII International Conference on Ground
+  Penetrating Radar}, pages 1--4, 2010.
+
+\bibitem{nicolaescu2013}
+Ioan Nicolaescu.
+\newblock Improvement of stepped-frequency continuous wave ground-penetrating
+  radar cross-range resolution.
+\newblock {\em IEEE Transactions on Geoscience and Remote Sensing},
+  51(1):85--92, 2013.
+
+\bibitem{kong2024}
+Qingyang Kong, Shengbo Ye, Xiao Liang, and Xu~Li.
+\newblock A clutter removal method based on the {F-K} domain for
+  ground-penetrating radar in complex scenarios.
+\newblock {\em Remote Sensing}, 16(6):935, 2024.
+
+\bibitem{riaz2013}
+Muhammad~Mohsin Riaz and Abdul Ghafoor.
+\newblock Ground penetrating radar image enhancement using singular value
+  decomposition.
+\newblock In {\em 2013 IEEE International Symposium on Circuits and Systems
+  (ISCAS)}, pages 2388--2391, 2013.
+
+\bibitem{hollman1999}
+K.~W. Hollman, K.~W. Rigby, and M.~O'Donnell.
+\newblock Coherence factor of speckle from a multi-row probe.
+\newblock In {\em 1999 IEEE Ultrasonics Symposium Proceedings}, volume~2, pages
+  1257--1260, 1999.
+
+\bibitem{li2002}
+Meng-Lin Li and Pai-Chi Li.
+\newblock A new adaptive imaging technique using generalized coherence factor.
+\newblock In {\em 2002 IEEE Ultrasonics Symposium Proceedings}, volume~2, pages
+  1627--1630, 2002.
+
+\bibitem{seo2008}
+Chi~Hyung Seo and Jesse~T. Yen.
+\newblock Sidelobe suppression in ultrasound imaging using dual apodization
+  with cross-correlation.
+\newblock {\em IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency
+  Control}, 55(10):2198--2210, 2008.
+
+\bibitem{mmwranging}
+{l-pio}.
+\newblock {mmwRanging}: Peak and phase interpolation for {FMCW} radar ranging.
+\newblock \url{https://github.com/l-pio/mmwranging}, 2023.
+\newblock Open-source implementation of quadratic peak and phase-based
+  sub-sample interpolation; commit 1c969d4.
+
+\bibitem{yun2012}
+Seonghun Yun, Sujin Kim, Jeongwan Koh, and Joonhyuk Kang.
+\newblock Analysis of {C}ramer-{R}ao lower bound for time delay estimation
+  using {UWB} pulses.
+\newblock In {\em 2012 Ubiquitous Positioning, Indoor Navigation, and Location
+  Based Service (UPINLBS)}, pages 1--5, 2012.
+
+\bibitem{sen1968}
+Pranab~Kumar Sen.
+\newblock Estimates of the regression coefficient based on {K}endall's tau.
+\newblock {\em Journal of the American Statistical Association},
+  63(324):1379--1389, 1968.
+
+\bibitem{chen2021}
+Jiahui Chen, Yang Zhang, Yumiao Wang, and Xiangdong Yuan.
+\newblock A two-stage wall parameter estimation algorithm for {UWB}
+  through-the-wall radar.
+\newblock In {\em 2021 CIE International Conference on Radar (Radar)}, pages
+  3041--3044, 2021.
+
+\end{thebibliography}

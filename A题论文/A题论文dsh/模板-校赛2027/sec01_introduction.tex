@@ -1,0 +1,119 @@
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Problem Background}
+\label{sec:background}
+
+Ground-penetrating radar (GPR) illuminates a medium with a wide-band electromagnetic wave
+and reconstructs its interior from the echoes produced where the electromagnetic properties
+change \cite{annan2009}. An echo carries three observables: its arrival time constrains the
+propagation distance, its amplitude the reflectivity, and its phase -- when measured
+coherently across many antennas -- the direction it came from. Ranging and imaging are
+therefore two readings of one measurement, and a small error in the time base corrupts both.
+
+The instrument studied here is a single-transmitter/multi-receiver array of 64 Vivaldi
+antennas in eight staggered rows and sixteen columns (Figure~\ref{fig:array}). Antenna
+(row 4, column 8) transmits and the other 63 receive. The digital reference is a Hamming
+windowed LFM sweep from 0.3 to 1.7\,GHz with a 1\,$\mu$s period at 4\,GSa/s; the radiated
+wave is its second-Nyquist-zone image, sweeping downward from 3.7 to 2.3\,GHz. Each receiver
+records 16\,000 samples, of which the delivered files keep three complete periods
+(12\,000 samples) whose start is not synchronised with the transmit period.
+
+Three difficulties dominate. The 63 receive chains differ in delay, gain and phase response,
+and the differences vary with frequency, so no single time shift aligns them. The direct wave
+from transmitter to receiver is one to two orders of magnitude stronger than the echoes of
+interest, and its compressed sidelobes mask weak reflections arriving shortly afterwards.
+Finally, the geometry is bistatic and near-field: with a 52.5\,cm aperture at a stand-off of
+about 47\,cm, no plane-wave approximation is admissible.
+
+\subsection{Restatement of the Problem}
+\label{sec:restatement}
+
+\paragraph{Task 1.} From the empty-field and known-distance records: (i) calibrate the 63
+channels against a reference channel, reporting relative delay $\Delta\tau_i$, in-band
+amplitude ratio $G_i(f)$ and residual phase $\psi_i(f)$ while accounting for the difference
+in propagation path, with before/after waveforms and spectra for representative channels;
+(ii) suppress the direct wave using the empty field while preserving target echoes;
+(iii) estimate the perpendicular distance from plate or wall to the array plane for each
+unknown-distance group.
+
+\paragraph{Task 2.} The scene holds a front wall $A$ (10.5\,cm thick) and a back wall $B$
+(35\,cm thick). (i) Design a gain that varies with delay or depth so that the weak back-wall
+echo becomes identifiable; (ii) image one array row on the plane $z=68.5$\,cm over
+$x\in[-20,140]$, $y\in[0,250]$\,cm, report the position and strike of both walls, and compare
+the identifiability of the back wall with and without the gain.
+
+\paragraph{Task 3.} (i) Image the wall scene over $x\in[-20,140]$, $y\in[0,250]$,
+$z\in[20,80]$\,cm from 33 array positions and report the wall positions; (ii) image the metal
+scene over $x\in[0,130]$, $y\in[0,250]$, $z\in[20,80]$\,cm from 27 positions and locate a
+metal column and a metal shovel. The report must not exceed 25 pages including summary,
+contents, solution and references; the AI-usage report and the code appendix are excluded
+from that limit.
+
+\subsection{Literature Review}
+\label{sec:literature}
+
+GPR processing is conventionally split into preprocessing that removes instrument and
+background effects and imaging that maps delay to position \cite{annan2009}. For the imaging
+stage, Kirchhoff migration and its time-domain back-projection form are standard: each
+candidate scatterer is assigned its geometric travel time, the trace is sampled there, and
+the samples are summed coherently \cite{schneider1978,ozdemir2014}. For a bistatic near-field
+array the distance must be computed per transmitter--receiver pair and apodisation is
+required, because the aperture is comparable to the stand-off \cite{savelyev2008}; planar
+arrays built on this principle have been demonstrated for MIMO GPR \cite{lu2010}, and
+cross-range resolution of stepped-frequency systems is analysed in \cite{nicolaescu2013}.
+
+Background removal is the classical weak point. Trace mean or median subtraction, subspace
+decomposition of the B-scan matrix and $f$--$k$ filtering \cite{kong2024,riaz2013} all assume
+that the unwanted component is either stationary across the aperture or separable in the
+frequency--wavenumber plane. A direct wave whose amplitude changes from packet to packet
+violates the first assumption; an extended target violates the second. The approach taken here
+keeps a library of empty-field templates and adapts only in a short window around the direct
+arrival, which is a compromise between the two extremes.
+
+Coherence weighting comes from medical ultrasound: the coherence factor
+\cite{hollman1999}, its generalised form \cite{li2002} and dual apodization with
+cross-correlation \cite{seo2008} down-weight pixels whose contributions disagree in phase.
+These weights were designed for a fixed, densely sampled aperture; we adapt them to a sparse
+63-channel aperture that translates between positions, and keep them deliberately mild so
+that weakly illuminated wall segments survive. Sub-sample delay estimation follows
+\cite{mmwranging}, its accuracy being bounded by the Cram\'er--Rao limit \cite{yun2012}, and
+the distance-dependent gain uses the Theil--Sen slope estimator \cite{sen1968}, whose
+median-of-slopes construction resists the few groups corrupted by multipath. Wall-parameter
+estimation has been studied for through-wall radar \cite{chen2021}; here the walls are imaged
+and the parameters fitted a posteriori.
+
+The gap is the combination: a single-transmitter, 63-receiver, near-field array with strongly
+non-uniform channels, applied to a scene in which the second wall is both weaker and partly
+shadowed. Published pipelines usually assume calibrated channels or a far-field geometry and
+rarely report how much of the accuracy comes from calibration, from background removal and
+from the imaging weight. We therefore keep every stage separable and ablate it.
+
+\subsection{Our Work}
+\label{sec:ourwork}
+
+Figure~\ref{fig:workflow} summarises the paper, which reports four contributions.
+
+\begin{enumerate}
+\item \textbf{A calibration-first front end} (Sections~\ref{sec:data}--\ref{sec:q1}): the time
+base is fixed by integer and fractional registration against the empty-field direct wave, the
+propagation geometry is de-embedded, and the residual channel response is identified over ten
+known distances and inverted with a bounded equaliser. One set of parameters serves all tasks.
+\item \textbf{A windowed adaptive direct-wave suppressor} (Section~\ref{sec:suppression}) that
+selects the empty-field template best explaining each packet's direct arrival, fits a complex
+scale by least squares, and blends back to the fixed average with a raised cosine so that the
+target window is untouched.
+\item \textbf{A ranging estimator that resolves fractions of a sample}
+(Section~\ref{sec:ranging}): template matching, quadratic peak interpolation and phase
+refinement give per-channel travel times, which the geometry converts to distances and fuses
+by a median before a tapered array-plane correction.
+\item \textbf{A two- and three-dimensional imager with geometry-aware weighting}
+(Sections~\ref{sec:q2}--\ref{sec:q3}): back-projection on the exact bistatic distance with a
+Gaussian aperture weight, a mild coherence weight and, for the section image, a dual-aperture
+correlation weight; a range gain fitted on the wall calibration groups; and a support mask
+that separates observed wall segments from merely predicted ones.
+\end{enumerate}
+
+\input{figures/fig_workflow}
+\input{figures/fig_array}
+

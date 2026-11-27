@@ -1,0 +1,145 @@
+\section{Task 3: Three-Dimensional Imaging}
+\label{sec:q3}
+
+\subsection{From a Section to a Volume}
+\label{sec:q3volume}
+
+The section of Task 2 places every candidate on $z=68.5$\,cm and can report a strike but not a
+top edge. The other seven rows supply the missing coordinate: two candidates with the same
+$(x,y)$ but different $z$ predict different travel times for the same pair, so a wrong height
+destroys the coherence a correct one preserves. Height resolution is therefore governed by the
+49\,cm vertical aperture rather than by the bandwidth.
+
+The focused volume combines the same three ingredients as the section image -- eight-times
+upsampled interpolation of the complex echo at $\tau_{ji}(P)$, the coherence factor
+\eqref{eq:cf} and the Gaussian weight \eqref{eq:gauss}:
+\begin{equation}
+I(P)=\frac{|S(P)|}{W(P)}\bigl(0.25+0.75\sqrt{C(P)}\bigr).
+\label{eq:vol}
+\end{equation}
+Two parameter sets are used: $\alpha=0.25$ for the wall volume, as in Task 2, because otherwise
+distant unrelated reflections leak into a continuous wall; and $\alpha=0.8$ for the metal
+volume, because a local scatterer is better localised by a wide angular range, with the
+coordinates read from the ungained volume. The range gain is applied for display only, since it
+scales amplitude and cannot move a peak, and a plain coherent image $|S|/W$ is retained as the
+control.
+
+The wall campaign provides 33 positions and the metal campaign 27. In both, positions whose
+index is a multiple of three are held out (22/11 and 18/9), and both splits span the full scan,
+so a model is tested where it has not seen data and at both ends of the trajectory.
+
+\subsection{Wall Scene}
+\label{sec:walls}
+
+The wall lines are extended to a plane
+\begin{equation}
+y=b+a(x-60)+\gamma(z-54.5),
+\label{eq:plane}
+\end{equation}
+with $b$ the depth at $(x,z)=(60,54.5)$\,cm, $a$ the strike and $\gamma$ a possible tilt with
+height; the aligned path of each pair is \eqref{eq:mirror} with the mirrored receiver.
+
+\paragraph{Is the wall tilted?} A free $\gamma$ always improves the fit on the data it is
+fitted to, so the test is whether it improves held-out data. It does not: $\gamma\ne0$ raises
+the held-out coherence of the front and back walls by 0.002\,dB and 0.30\,dB, far below the
+1\,dB margin fixed in advance, and the upper and lower halves of the aperture give tilts of
+opposite sign. The vertical model $\gamma=0$ is adopted -- a case where a more flexible model is
+rejected on evidence.
+
+\paragraph{Result.} The 22 modelling positions give
+\begin{equation}
+y_A\approx47.0+0.218(x-60),\ \theta_A=+12.3^{\circ};
+\qquad
+y_B\approx205.7-0.0095(x-60),\ \theta_B=-0.54^{\circ},
+\label{eq:wall3d}
+\end{equation}
+and the held-out positions independently give 47.0\,cm with slope $+0.219$ and 205.2\,cm with
+slope $-0.0079$. The agreement between the two halves of the data is the strongest evidence
+that the wall positions are not an artefact of the fitting sample; the small differences from
+\eqref{eq:walls} come from the additional rows, which change the effective aperture.
+
+\paragraph{Visibility mask.} For every column and height we require a peak within $\pm7.5$\,cm
+of the plane, at least $-14$\,dB below the strongest response of that wall and at least 3\,dB
+above the 90th percentile of the amplitude 15--37.5\,cm off the plane, and we intersect the
+masks from the two data halves. At $z=55$\,cm the back wall is jointly supported over
+$x\in[-20,22.5]$ and $[112.5,140]$\,cm -- the same two end regions as in Task 2 -- while the
+middle and the top and bottom edges remain unsupported (Figure~\ref{fig:q3-wall3d}).
+
+\paragraph{Contrast.} Averaging the volume over $x$ and $z$ and comparing the back wall with the
+strongest other deep reflection gives 2.91\,dB for wide-aperture coherent focusing, 4.04\,dB
+with the range gain, 6.51\,dB with the narrowed aperture and 8.65\,dB with the coherence
+weight. The value differs from the 9.97\,dB of Task 2 because the quantities are measured in
+different dimensions -- one horizontal section against a volume averaged over height -- and
+both are reported rather than the larger one.
+
+\input{figures/fig_q3_wall3d}
+
+\subsection{Metal Scene}
+\label{sec:metal}
+
+\paragraph{Static background.} The walls return a nearly stationary echo at every position,
+which competes with the local response of the targets. Using the 18 modelling positions only, a
+complex static background is estimated by taking the median of the real and of the imaginary
+part across positions for every channel and time sample, and the same background is subtracted
+from the held-out positions; a version without it is kept as a control for the deep
+reflections.
+
+\paragraph{Localisation.} For each volume the horizontal projection is formed by taking the
+maximum over $z$, local maxima are detected with a minimum separation of 25\,cm so that one
+bright region cannot occupy several peaks, and the strongest height of each candidate is
+refined by a local search on the plain coherent amplitude. The two halves are processed
+independently and compared before any physical label is attached.
+
+\begin{table}[H]
+\centering
+\caption{Principal scattering centres of the metal scene (cm). The held-out estimate uses the
+nine positions that were not used to build the background or to search the volume; the last
+column is the largest coordinate change over five block-omission tests.}
+\label{tab:metal}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Object & All 27 positions & 9 held-out positions & Block omission \\
+\midrule
+Metal shovel (front right) & $(96.1,\ 79.3,\ 45.3)$ & $(96.4,\ 79.2,\ 45.3)$ & 1.62 \\
+Metal column (back left)   & $(29.5,\ 145.6,\ 47.4)$ & $(29.6,\ 145.6,\ 47.4)$ & 0.61 \\
+Late response behind column & $(29.2,\ 204.7,\ 50.7)$ & $(29.5,\ 204.9,\ 51.1)$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Result.} Table~\ref{tab:metal} lists the three strongest centres. The shovel at
+$(96.1,79.3,45.3)$\,cm and the column at $(29.5,145.6,47.4)$\,cm are assigned to the physical
+objects by their relative position in the survey photograph, and the assignment is supported by
+the measured spacing: two camera models applied to the photograph give a ground-reference
+spacing of 92.8 and 92.1\,cm against 94.0\,cm between the radar peaks. The reference points are
+not the same physical points, so this is an order-of-magnitude consistency check, not a
+calibration.
+
+On the nine held-out positions, with the 99th percentile of the volume outside three 25\,cm
+horizontal neighbourhoods as reference, the two peaks exceed the background by 2.06 and
+2.35\,dB if only amplitudes are summed, by 15.57 and 16.82\,dB with plain coherent summation,
+and by 21.32 and 23.82\,dB with the mild coherence weight. Refinement moves the coordinates by
+0.56 and 0.21\,cm between halves (Figure~\ref{fig:q3-metal}).
+
+\paragraph{What the height means.} The reported $z$ is the height of the strongest scattering
+centre, not the extent of the object. Holding the horizontal position fixed, the $-3$\,dB
+vertical width is 16\,cm for the shovel and 22\,cm for the column, whereas an ideal point imaged
+at the same place with the same bandwidth and array would give 13.5 and 24\,cm. The imaging
+system therefore manufactures a vertical extent of the same order as the objects, and a
+statement such as ``the shovel tip is at 45.3\,cm'' is not supported. Three staggered subsets
+of nine positions keep the shovel within 0.56\,cm and the column within 0.95\,cm, but three
+contiguous subsets displace the shovel by up to 19.17\,cm in height while leaving the column
+within 0.95\,cm: a contiguous sub-aperture loses the elevation diversity that localises a
+shallow scatterer, exactly as the point-spread calculation predicts.
+
+\input{figures/fig_q3_metal}
+
+\paragraph{The third response.} A third peak sits about 59\,cm behind the column. Fitting
+competing path models on the 18 modelling positions and predicting the held-out waveforms gives
+a residual-to-observation energy ratio of 0.613 for the wall plane alone, 0.498 if the echo
+bounces off the wall via the column, 0.472 for a local deep scatterer and 0.465 for both. The
+local scatterer explains the data better than an equal-cost bounce, but the difference is not
+decisive, so the coordinates are reported and the physical attribution is left open; the two
+requested objects are unaffected.
+

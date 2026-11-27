@@ -1,0 +1,74 @@
+﻿% Figure: overall workflow of the paper (Our Work)
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=0.88,transform shape,
+  font=\scriptsize,
+  >={Latex[length=1.5mm]},
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=2.5pt,
+              minimum height=7.5mm, text width=26mm, line width=0.4pt},
+  data/.style={box, fill=black!7},
+  proc/.style={box, fill=blue!7},
+  res/.style={box, fill=orange!14},
+  wide/.style={draw, rounded corners=2pt, align=center, inner sep=3pt,
+              fill=blue!4, line width=0.4pt},
+  arr/.style={->, line width=0.5pt}
+]
+% ---- data layer -------------------------------------------------
+\node[data] (d1) {Empty-field\\records (10)};
+\node[data, right=4mm of d1] (d2) {Wall records\\calibration (10) + test (10)};
+\node[data, right=4mm of d2] (d3) {Metal-plate\\records (10 + 10)};
+\node[data, right=4mm of d3] (d4) {Imaging scans\\wall 33 / metal 27};
+
+% ---- common front end -------------------------------------------
+\node[wide, below=6mm of d2, text width=118mm, xshift=19mm] (fe)
+ {\textbf{Common front end} (Section~\ref{sec:data}): period folding and averaging
+  $\rightarrow$ integer and fractional registration against the empty-field direct wave
+  $\rightarrow$ per-channel complex equalisation $\rightarrow$ direct-wave suppression
+  with an adaptive empty-field template};
+
+% ---- three model families ---------------------------------------
+\node[proc, below=8mm of fe.south west, anchor=north west, text width=30mm] (q1)
+ {\textbf{Task 1}\\matched filtering with material templates;
+  quadratic peak + phase refinement; geometry inversion and median fusion;
+  tapered array-plane residual correction};
+\node[proc, right=4mm of q1, text width=30mm] (q2)
+ {\textbf{Task 2}\\Theil--Sen range gain; coherent back-projection with
+  Gaussian aperture, coherence weight and dual-aperture correlation;
+  wall-line search with support mask};
+\node[proc, right=4mm of q2, text width=30mm] (q3)
+ {\textbf{Task 3}\\voxel back-projection (63 channels $\times$ all positions);
+  tilt test for a plane model; static background estimation for the metal scene;
+  peak search and local refinement};
+
+% ---- outputs -----------------------------------------------------
+\node[res, below=6mm of q1, text width=30mm] (o1)
+ {Perpendicular distance,\\ MAE $0.325$\,cm};
+\node[res, below=6mm of q2, text width=30mm] (o2)
+ {Front/back wall lines,\\ contrast gain $9.97$\,dB};
+\node[res, below=6mm of q3, text width=30mm] (o3)
+ {Wall planes; coordinates\\ of column and shovel};
+
+% ---- validation band ---------------------------------------------
+\node[wide, below=6mm of o2, text width=100mm] (val)
+ {\textbf{Validation} (Section~\ref{sec:validation}): held-out array positions,
+  known-reflector injection, ablation of every processing stage, parameter sweeps,
+  and block-omission tests};
+
+% ---- arrows -------------------------------------------------------
+\foreach \s in {d1,d2,d3,d4} \draw[arr] (\s) -- (fe.north -| \s);
+\draw[arr] (fe.south -| q1) -- (q1);
+\draw[arr] (fe.south -| q2) -- (q2);
+\draw[arr] (fe.south -| q3) -- (q3);
+\draw[arr] (q1) -- (o1); \draw[arr] (q2) -- (o2); \draw[arr] (q3) -- (o3);
+\draw[arr] (o1) -- (val); \draw[arr] (o2) -- (val); \draw[arr] (o3) -- (val);
+\end{tikzpicture}
+\caption{Overall workflow. The three model families share one calibrated front end, so a
+single set of registration and equalisation parameters serves ranging, section imaging and
+volumetric imaging. Every model is evaluated on array positions that were not used to fit it.}
+\label{fig:workflow}
+\end{figure}
+
+
+
+
+

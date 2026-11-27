@@ -1,0 +1,106 @@
+{
+  "frozen_v1_sha256": "710b6af41c82a2d061d4e02b8daa0be1c888f3bf32ab6a96e67cbeda38b86b74",
+  "selected_example": {
+    "target": "metal plate",
+    "group": 2,
+    "nominal_distance_cm": 48,
+    "common_packet_ids": [
+      616,
+      617,
+      618
+    ],
+    "unmatched_rows": 0,
+    "raw_dat_sha256": {
+      "竞赛题目/A 题：单发多收下的雷达信号处理及成像问题/附件/附件2-测距数据/金属板数据/data2-48cm/2026-11-12-16-56-32_16000_0.dat": "566ed8315bff047385aafbbdb48d1dd965bf67df7df19db5773021a160942c35",
+      "竞赛题目/A 题：单发多收下的雷达信号处理及成像问题/附件/附件2-测距数据/金属板数据/data2-48cm/2026-11-12-16-56-32_16000_1.dat": "58528581291f5e36c59c6e04afe18b3f6db6cdfedace050569f523b5d4b0c632",
+      "竞赛题目/A 题：单发多收下的雷达信号处理及成像问题/附件/附件2-测距数据/金属板数据/data2-48cm/2026-11-12-16-56-32_16000_2.dat": "b457ebbf59d14cab833f06683af6a92533d573031980ba20155a861c3814c941",
+      "竞赛题目/A 题：单发多收下的雷达信号处理及成像问题/附件/附件2-测距数据/金属板数据/data2-48cm/2026-11-12-16-56-32_16000_3.dat": "b70197951690f9fec00e4f886e90157315ca24d04f04632d8ef656c5a89bda90",
+      "竞赛题目/A 题：单发多收下的雷达信号处理及成像问题/附件/附件2-测距数据/金属板数据/data2-48cm/2026-11-12-16-56-32_16000_4.dat": "1b28cf0ffbeefb59f97853b9c0b23fa8fdfea86e6ec21cfd365ca9eae7ca5b76",
+      "竞赛题目/A 题：单发多收下的雷达信号处理及成像问题/附件/附件2-测距数据/金属板数据/data2-48cm/2026-11-12-16-56-32_16000_5.dat": "d5ef9abdb6cf9fbc99bc74570dcfe01bd6c6db30b5845657dec20d1b88af115a",
+      "竞赛题目/A 题：单发多收下的雷达信号处理及成像问题/附件/附件2-测距数据/金属板数据/data2-48cm/2026-11-12-16-56-32_16000_6.dat": "944ce7abbd5727f7f04c305142b2942c3df66cc2596af6d31fd34d77724c8820",
+      "竞赛题目/A 题：单发多收下的雷达信号处理及成像问题/附件/附件2-测距数据/金属板数据/data2-48cm/2026-11-12-16-56-32_16000_7.dat": "c1b8ba447f121784fd13b7905763b93a433ffd6595cab1ac532b78ffa32feac0"
+    },
+    "representative_array": "A题实跑/问题一/结果/改进验证/representative.npz",
+    "channel_labels": [
+      "第4行第5阵元（参照）",
+      "第3行第2阵元",
+      "第8行第1阵元"
+    ],
+    "flat_zero_based_channel_ids": [
+      28,
+      17,
+      56
+    ],
+    "direct_gate_ns": [
+      -0.75,
+      0.75
+    ],
+    "target_gate_center_ns": 3.1391329353284267,
+    "target_gate_half_width_ns": 0.75,
+    "target_gate_sample_times_ns": [
+      2.5,
+      2.75,
+      3.0,
+      3.25,
+      3.5,
+      3.75
+    ]
+  },
+  "sample_rate_GHz": 4.0,
+  "digital_bin_range_GHz": [
+    0.3125,
+    1.6875
+  ],
+  "per_group_scores": "A题实跑/问题一/结果/改进验证/suppression_validation.csv",
+  "groups": 20,
+  "group_medians": {
+    "direct_db": -32.62076383754652,
+    "echo_gate_db": -0.17364722613994577,
+    "echo_gate_shape_cosine": 0.993295556954223
+  },
+  "example_channel_scores": [
+    {
+      "channel": "第4行第5阵元（参照）",
+      "before_spectra": {
+        "median_abs_gain_difference_dB": 0.0,
+        "median_abs_wrapped_phase_deg": 5.282410473854865e-16
+      },
+      "after_spectra": {
+        "median_abs_gain_difference_dB": 0.0,
+        "median_abs_wrapped_phase_deg": 5.282410473854865e-16
+      }
+    },
+    {
+      "channel": "第3行第2阵元",
+      "before_spectra": {
+        "median_abs_gain_difference_dB": 1.406134836891171,
+        "median_abs_wrapped_phase_deg": 67.12158455772068
+      },
+      "after_spectra": {
+        "median_abs_gain_difference_dB": 0.8898185974858057,
+        "median_abs_wrapped_phase_deg": 6.161613536023581
+      }
+    },
+    {
+      "channel": "第8行第1阵元",
+      "before_spectra": {
+        "median_abs_gain_difference_dB": 12.449878085251436,
+        "median_abs_wrapped_phase_deg": 88.53788248050608
+      },
+      "after_spectra": {
+        "median_abs_gain_difference_dB": 6.748695784366764,
+        "median_abs_wrapped_phase_deg": 103.2595684579315
+      }
+    }
+  ],
+  "example_group_medians": [
+    -26.104349265683776,
+    -0.049001987758652936,
+    0.9952904727170429
+  ],
+  "maximum_absolute_replay_error": {
+    "direct_db": 0.0,
+    "echo_gate_db": 0.0,
+    "echo_gate_shape_cosine": 0.0
+  }
+}

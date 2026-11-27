@@ -1,0 +1,110 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.75in,right=0.75in,top=1in,bottom=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{xeCJK}
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,
+  ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont[AutoFakeBold=2.5]{FandolHei-Regular.otf}
+\setCJKfamilyfont{zhhei}[AutoFakeBold=2.5]{FandolHei-Regular.otf}
+\xeCJKsetup{CJKmath=false}
+\usepackage{amsmath,bm}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\linespread{1.02}
+\setlength{\parskip}{2pt}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Report on the Use of AI Tools}\\[2pt]
+{\small 2027 UESTC MCM Simulation, Problem A -- supplementary document}\\[2pt]
+{\small Team [REDACTED]}
+\end{center}
+
+\vspace{4pt}
+\noindent\rule{\textwidth}{0.4pt}
+
+\section*{1. English version (for submission)}
+
+This supplement is excluded from the 25-page limit, as stated in the problem. It records which
+parts of the submission were produced or assisted by artificial-intelligence tools.
+
+\paragraph{Purpose of use.}
+\begin{itemize}[itemsep=1pt]
+\item \textbf{Literature retrieval and metadata verification.} Candidate references were
+retrieved through the Crossref API; every DOI, author list, journal, volume and page range was
+read back from the registered metadata before the entry was written. No reference was typed
+from memory without this check.
+\item \textbf{Language and typesetting.} The \LaTeX{} source, the English wording and the
+Chinese rendering were prepared with an AI assistant from the team's own modelling notes and
+frozen result files. The assistant did not generate, interpolate or edit any numerical result:
+every number in the paper is copied from the team's result tables.
+\item \textbf{Figure preparation.} The two schematic figures (workflow and array geometry)
+were written in Ti\emph{k}Z for this paper. The seven data figures are the team's original
+Python outputs; re-labelling them in English is an outstanding task, listed in Section 3.
+\end{itemize}
+
+\paragraph{What was not assisted.}
+The acquisition, the signal model, the calibration design, the choice of estimators, the
+validation protocol and the physical interpretation are the team's work and were fixed before
+the text was written.
+
+\paragraph{Human review.}
+Every section was read against the result file it cites; every table was regenerated from that
+file; the compiled PDF was inspected page by page.
+
+\vspace{6pt}
+\noindent\rule{\textwidth}{0.4pt}
+
+\section*{2. 中文说明}
+
+本文档按赛题要求单独呈交，不计入正文 25 页限制。
+
+\paragraph{使用范围。}
+\begin{itemize}[itemsep=1pt]
+\item \textbf{文献检索与元数据核验}：候选文献经 Crossref 接口检索，DOI、作者、期刊、卷期页码逐项
+回读注册元数据后才写入参考文献表；没有仅凭记忆录入的条目。
+\item \textbf{语言与排版}：\LaTeX{} 源码、英文措辞与中文译本，均在小组自己的建模说明与冻结结果
+文件基础上由 AI 辅助完成；AI 未生成、外推或修改任何数值，正文数字均取自小组的结果表。
+\item \textbf{图的准备}：两张示意图（工作流程、阵列几何）为本文用 Ti\emph{k}Z 绘制；七张数据图
+为小组原始 Python 输出，英文重绘仍待完成，清单见第 3 节。
+\end{itemize}
+
+\paragraph{未使用 AI 的部分。}
+数据采集、信号模型、校准方案、估计器选择、验证协议与物理解释均为小组工作，且在成文之前已经定稿。
+
+\paragraph{人工复核。}每一节都对照其引用的结果文件逐项核对；每张表由其来源文件重新生成；编译后的
+PDF 逐页检查。
+
+\vspace{6pt}
+\noindent\rule{\textwidth}{0.4pt}
+
+\section*{3. Figure annotation status / 图表状态}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+\toprule
+Figure & Content / 内容 & Status / 状态 \\
+\midrule
+Fig.~1 & Overall workflow / 总体流程 & English, Ti\emph{k}Z, done \\
+Fig.~2 & Array geometry / 阵列几何 & English, Ti\emph{k}Z, done \\
+Fig.~3 & Channel equalisation / 通道均衡 & Chinese labels, English re-render pending \\
+Fig.~4 & Direct-wave suppression / 直射波抑制 & Chinese labels, English re-render pending \\
+Fig.~5 & 2-D section images / 二维剖面 & Chinese labels, English re-render pending \\
+Fig.~6 & Wall support / 墙线与支持区 & Chinese labels, English re-render pending \\
+Fig.~7 & 3-D walls / 墙体三维 & Chinese labels, English re-render pending \\
+Fig.~8 & 3-D metal scene / 金属场景 & Chinese labels, English re-render pending \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\small The complete source code, the frozen result tables and the reproduction manifest
+are delivered in the companion archive; the code appendix is a separate file and is likewise
+excluded from the 25-page limit.
+
+\end{document}

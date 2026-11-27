@@ -1,0 +1,48 @@
+﻿\section{Strengths and Weaknesses}
+\label{sec:evaluation}
+
+\subsection{Strengths}
+
+\begin{enumerate}[itemsep=2pt]
+\item \textbf{One front end, three tasks.} Registration, equalisation and suppression are
+estimated once and reused unchanged. The same 63-channel equaliser that lowers the ranging
+error also makes the imaged volume coherent, so a single calibration serves the whole paper.
+\item \textbf{The geometry is never linearised away.} Ranging uses \eqref{eq:mirror} and imaging
+uses \eqref{eq:path} with the actual antenna positions; with a 52.5\,cm aperture at 47\,cm
+stand-off a plane-wave assumption would be wrong by tens of centimetres.
+\item \textbf{Every stage is separable and ablated.} Table~\ref{tab:ablation} removes one
+ranging stage at a time, Table~\ref{tab:q2} accumulates the imaging stages, and the tilt test
+removes a degree of freedom. A reader can see which part produced which improvement.
+\item \textbf{Adaptation is local, not global.} The suppressor fits a complex scale on a
+$\pm3$-sample window and returns to a fixed average within seven samples, keeping the degrees of
+freedom where the physics needs them instead of letting a global fit absorb the target.
+\item \textbf{Support is reported, extent is not inferred.} The wall results separate observed
+segments from predicted ones, and the metal heights are reported with an explicit point-spread
+comparison, so no wall top or shovel tip is claimed that the data cannot support.
+\end{enumerate}
+
+\subsection{Weaknesses}
+
+\begin{enumerate}[itemsep=2pt]
+\item \textbf{No independent geometric ground truth.} Ranging labels are integer centimetres
+from folder names and wall positions are compared with a survey drawing. The 0.325\,cm mean
+error is agreement with a coarse label, and the 1\,cm group-to-group scatter is the more honest
+statement of accuracy.
+\item \textbf{The material split is confounded with acquisition time.} Wall and plate were
+measured in different sessions, so the difference between 0.412 and 0.237\,cm cannot be
+attributed to the material alone.
+\item \textbf{The air-wave assumption hides the permittivity.} Depth is converted with $c$, so
+the back-wall position includes the delay accumulated inside the front wall; a tape measure
+would disagree by a few centimetres, and no permittivity can be reported.
+\item \textbf{The height of a shallow scatterer is fragile.} Block omission moves the shovel
+height by up to 19.17\,cm when one end of the trajectory is removed, so the elevation of a
+target close to the array needs either a longer trajectory or an independent constraint.
+\item \textbf{Several thresholds are set by judgement.} The 12\,dB gain cap, the $-14$\,dB
+support threshold, the 3\,dB clutter margin and the 0.65--1.50 amplitude clamp are engineering
+choices informed by the data, not values from a statistical model; another team could choose
+differently. One physical attribution also remains open: the late response at
+$(29.2,204.7,50.7)$\,cm is better explained by a local scatterer than by a single bounce, but
+the evidence is a ratio of residual energies, not a decisive test.
+\end{enumerate}
+
+
