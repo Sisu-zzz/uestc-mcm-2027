@@ -1,0 +1,39 @@
+{
+  "before": {
+    "median_abs_gain_db": 1.8434016891558185,
+    "median_abs_phase_deg": 85.1497521436639
+  },
+  "after": {
+    "median_abs_gain_db": 1.486679922521145,
+    "median_abs_phase_deg": 14.279318746029375
+  },
+  "representative_group": "金属板数据/data2-48cm",
+  "range": {
+    "time_only_墙体数据": [
+      0.55,
+      1.25
+    ],
+    "time_only_金属板数据": [
+      1.05,
+      2.75
+    ],
+    "time_only_all": [
+      0.8,
+      2.75
+    ],
+    "equalized_墙体数据": [
+      0.6,
+      1.0
+    ],
+    "equalized_金属板数据": [
+      0.9,
+      3.25
+    ],
+    "equalized_all": [
+      0.75,
+      3.25
+    ]
+  },
+  "direct_window_change_db": -20.10900115966797,
+  "target_window_change_db": -0.17599999904632568
+}

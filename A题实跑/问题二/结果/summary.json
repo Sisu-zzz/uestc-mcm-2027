@@ -1,0 +1,26 @@
+{
+  "gain_fit": {
+    "exponent": 0.595050873528954,
+    "exponent_lo": 0.5300085310130698,
+    "exponent_hi": 0.784608003924946,
+    "min_calibration_cm": 42.0,
+    "max_calibration_cm": 106.0
+  },
+  "beam_choice": "soft_cf",
+  "angular_width": 0.25,
+  "same_depth_gain_check_db": [
+    20.574350357055664,
+    20.57434941889295
+  ],
+  "front": {
+    "y_at_60_cm": 47.0,
+    "slope": 0.23000000000000065,
+    "angle_deg": 12.952764513375554
+  },
+  "rear": {
+    "y_at_60_cm": 205.0,
+    "slope": -0.00499999999999956,
+    "angle_deg": -0.2864765102770493
+  },
+  "q1_model_sha256": "ddde0df6907b74af297cf7e4fd23dd7896762d7c5b27c98cdd11274eacaa1c51"
+}

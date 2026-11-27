@@ -1,0 +1,3 @@
+﻿case,split,truth_x,truth_y,truth_z,grid_x,grid_y,grid_z,error_cm
+single_offgrid_with_noise,train,67.8,120.8,61.3,67.5,120.0,62.5,1.4730919862656238
+single_offgrid_with_noise,holdout,67.8,120.8,61.3,67.5,120.0,62.5,1.4730919862656238

@@ -1,0 +1,40 @@
+{
+  "versions": {
+    "torch": "2.8.0",
+    "numpy": "2.3.2",
+    "scipy": "1.16.1",
+    "matplotlib": "3.10.6",
+    "pyyaml": "6.0.3",
+    "tqdm": "4.67.1"
+  },
+  "files": {
+    "upstream.zip": "557363a83344ec107aee003b287a6cf860f61f1f215dbdcf1ce7eebe71ec10a4",
+    "legacy-code.zip": "dc32ae7e0625d47865a355950a09b6755fa6a1ffe01948005c2619ce41fd6d94",
+    "test.zip": "ce739afed0068e6c8d3a6a893c13f71d85fefbce18c33dcffe08a109c7867f1e",
+    "data/test/IF/FDE/E_s_imag.npy": "e50e6684198ac64c8352e8e5dd2817351312f70f8956a7fd2265a128b6ee604e",
+    "data/test/IF/FDE/E_s_real.npy": "cbc8c60c0e296d5abd420363a8db40e67d81c8cea41c247fcdfcb7b8bfe64738",
+    "data/test/IF/FDE/epsilon_gt.npy": "d1ff9cd9d225744ede091282e400541d37322d9f93c9c442dbfd3c413b3801e8",
+    "data/test/IF/FDE/x_dom.npy": "857a268aaad38603cf71b0e9b31dcc0a715bdd6b1c81d8860e96ebe63edfdf77",
+    "data/test/IF/FDE/y_dom.npy": "9275cf41a4ae128a3f9e686760f7cbf2306320cc2a1de580d0d241846c5d496e",
+    "data/test/IF/FDI/E_s_imag.npy": "7ec562e252eec20bb970ac2adc713f7ce24fa78a4c3a46f1f5b7e1d11281bd75",
+    "data/test/IF/FDI/E_s_real.npy": "98fe2ec46f5cf6b9d2cfa07da76fd7b5ee3b893d6a16ed9c8ce338d0b9dd0ab8",
+    "data/test/IF/FDI/epsilon_gt.npy": "7c25f6985a1a821f55937185da99ca07af1aa38896d04c090d447f19b3c35bf6",
+    "data/test/IF/FDI/x_dom.npy": "857a268aaad38603cf71b0e9b31dcc0a715bdd6b1c81d8860e96ebe63edfdf77",
+    "data/test/IF/FDI/y_dom.npy": "9275cf41a4ae128a3f9e686760f7cbf2306320cc2a1de580d0d241846c5d496e",
+    "data/test/IF/FTD/E_s_imag.npy": "747a4aa1e54f83159ef6ad342d825dcfa6f0bcb4ba9094d0c59bdcd2f0fd81ae",
+    "data/test/IF/FTD/E_s_real.npy": "68ff0e66db8988d0315917dfb89987f322bb02ea87935f610a756b06f47521f7",
+    "data/test/IF/FTD/epsilon_gt.npy": "8c7e026f9eb431a2621b3ddfa3d86b06e72f63738ee3d5984f992a1a6a84b8d4",
+    "data/test/IF/FTD/x_dom.npy": "857a268aaad38603cf71b0e9b31dcc0a715bdd6b1c81d8860e96ebe63edfdf77",
+    "data/test/IF/FTD/y_dom.npy": "9275cf41a4ae128a3f9e686760f7cbf2306320cc2a1de580d0d241846c5d496e",
+    "runs/if18_noise00_N18/last.pt": "95e4814d36250a89141c85f24f963c55d8da89c977a93e80ecfab19e85d444a8",
+    "runs/if8_noise00_N1/last.pt": "bec239d4275eb646f363365cae371220b1a5b413731d48e6e578e0b4a78b6756",
+    "runs/if8_noise00_N8/last.pt": "dcc86c3597b9a4ddd2299fb4f8ffc9fef71c1a694725e12c2a1ad1f8a31d6f40",
+    "calibration/train18_first16.npz": "27b22d116424d3239fad23bbd1ddaa8c1ca9224c7b489658788a63842a916db1",
+    "calibration/train8_first16.npz": "6924038dd71083b6cbe1ddec79a64515df8906586e2f2bbe83b5b2349b20af9b",
+    "legacy/model/FDI/FDI_0.pth": "dfe2b087fb48fc595cd4ba909ec2ea2296762ae4c29b33ea3b6615df54cff16b",
+    "legacy/model/FTD/FTD_0.pth": "a1045e9c9890cd5ce762c4e22c8422bc2f20e63fe3e3c33d45a3077b90ee47aa",
+    "legacy/data/test/IF/FDE_test.pkl": "e743cf318b3f5a4d70c7531967e0e184a09c2630c62454b5738d42df7a0094b6",
+    "legacy/data/test/IF/FDI_test.pkl": "376a2fced265ef15fe85f76577d1037095615688af11c80f6da831987e79504f",
+    "legacy/data/test/IF/FTD_test.pkl": "c97403a2a6bcef0c7c29de5d826ca045befb950cc4ff303fbf88c2b22c7bee41"
+  }
+}

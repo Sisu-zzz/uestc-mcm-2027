@@ -1,0 +1,2 @@
+{'mse': 0.016465399413437103, 'rrmse': 0.07977153071384198, 'psnr': 27.376702392594332, 'iou': 0.9457013607025146, 'ssim': 0.9239476919174194, 'loss': 1.6465399265289307, 'samples': 1}
+Saved metrics and predictions to /Users/sisu/Workspace/数学建模/A题实跑/独立实测对标/结果/官方推理/FDI_N1

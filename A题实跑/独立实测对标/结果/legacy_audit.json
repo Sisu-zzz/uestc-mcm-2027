@@ -1,0 +1,41 @@
+[
+  {
+    "case": "FDE",
+    "arrays_identical": [
+      "E_s_imag",
+      "y_dom",
+      "epsilon_gt",
+      "E_s_real",
+      "x_dom"
+    ],
+    "sha256_weights": "dfe2b087fb48fc595cd4ba909ec2ea2296762ae4c29b33ea3b6615df54cff16b",
+    "weight": "FDI_0.pth",
+    "total_seconds": 0.16365620819851756
+  },
+  {
+    "case": "FDI",
+    "arrays_identical": [
+      "E_s_imag",
+      "y_dom",
+      "epsilon_gt",
+      "E_s_real",
+      "x_dom"
+    ],
+    "sha256_weights": "dfe2b087fb48fc595cd4ba909ec2ea2296762ae4c29b33ea3b6615df54cff16b",
+    "weight": "FDI_0.pth",
+    "total_seconds": 0.1895788749679923
+  },
+  {
+    "case": "FTD",
+    "arrays_identical": [
+      "E_s_imag",
+      "y_dom",
+      "epsilon_gt",
+      "E_s_real",
+      "x_dom"
+    ],
+    "sha256_weights": "a1045e9c9890cd5ce762c4e22c8422bc2f20e63fe3e3c33d45a3077b90ee47aa",
+    "weight": "FTD_0.pth",
+    "total_seconds": 0.26146741723641753
+  }
+]

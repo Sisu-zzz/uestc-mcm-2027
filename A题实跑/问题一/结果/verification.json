@@ -1,0 +1,14 @@
+{
+  "replayed_anonymous_groups": 20,
+  "max_replay_difference_cm": 0.0,
+  "group_mae_cm": 0.36641006552494526,
+  "group_mae_bootstrap_95_cm": [
+    0.2728746332707191,
+    0.4609476154975296
+  ],
+  "legacy_minus_current_mae_cm": 0.38358993447505474,
+  "legacy_minus_current_paired_95_cm": [
+    0.10656362151579542,
+    0.7134032422254614
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "byte_identical": {
+    "paired.csv": "c5018f6dc8be22475f99aae8b1be86831fb0faa13b080b41703ba2bcc350670e",
+    "summary.csv": "24866be07dbba83957c0195b9be0a70c2918d633e7e031dc42acfef18f381e87",
+    "network_metrics.csv": "7e833b63cebe6f3d4e56c95765fc2c423b5f69e3025e9038a26863e373da8759",
+    "calibration.csv": "dc8e89d1dfc59c9b5d11a146411963e27dfea927e12df4b943202b26b9529733",
+    "convention.json": "92eee6e562c9beb2347c948f083053ed9176eda207dc50b79b26399705fd32ae",
+    "实物对照.png": "898dd7d167e8f0b3b3526750f5aaa8669134bebc66a69b2cbe810f3673c17897",
+    "legacy_single.csv": "f67b0d3f02ae5fa5c9c78a379f37bd7b8fd52ad9e472d6bac0a1b9cde6825fa3",
+    "legacy_summary.csv": "9e8fb3ecbb4510db9f8e20b17ad4ae3ef913e10c8825dc4406f1064841aec024",
+    "legacy_network_metrics.csv": "88a20e6411f5fb787eda31f19c868873d8efb34275393b8045642dd2f3fc865d",
+    "单发实物对照.png": "a8c6642799ce1ce8ade05f08267a6333b8e3735104b342803b39b179352a699d"
+  },
+  "map_archives": 8,
+  "prediction_batches": 5,
+  "identical_arrays": 94
+}

@@ -1,0 +1,2 @@
+{'mse': 0.04170138325744009, 'rrmse': 0.13306305749421762, 'psnr': 23.340920484437518, 'iou': 0.937265932559967, 'ssim': 0.9017407894134521, 'loss': 4.170138835906982, 'samples': 1}
+Saved metrics and predictions to /Users/sisu/Workspace/数学建模/A题实跑/独立实测对标/结果/官方推理/FTD_N18

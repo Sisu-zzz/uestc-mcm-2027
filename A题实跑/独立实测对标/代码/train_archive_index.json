@@ -1,0 +1,122 @@
+{
+ "parts": [
+  "1_seIhyz7HdB0HZk12N4alIrk_K20zTPM",
+  "1VsN83F1SGnLYE1LBCsR4e2XXKvjRLnEe",
+  "1DgdjWyp2i0jVmLdllCpdV2S3p87GBwBq",
+  "1fyBc9vok2Yu2AkLX-UPBWptKqXEsvhsw",
+  "1gi4AOtcWcuDxxg1i2kbMwftT7c3wwEBb",
+  "1qvW__g5yoRGUK_5pGu7yVFwBMjy0VA-E",
+  "1jhME74Nx7QcGJRuMY-Nh1NiEjV8GhsHq",
+  "1yoUpqp6NrrawnDNQgKexwn2Seu3cTDCx",
+  "1ZPRzk5QGv95PkD5jv_UQFszG7GddKMH4",
+  "1IARgCStVxhVSQXHDzdcY26YxP3d8xhVT"
+ ],
+ "partsize": 94371840,
+ "entries": {
+  "train/cylinder_mnist_inc16/E_s_imag.npy": {
+   "offset": 0,
+   "disk": 0,
+   "size": 143360128,
+   "compressed": 128814000,
+   "method": 8
+  },
+  "train/cylinder_mnist_inc16/E_s_real.npy": {
+   "offset": 128814069,
+   "disk": 0,
+   "size": 143360128,
+   "compressed": 128563751,
+   "method": 8
+  },
+  "train/cylinder_mnist_inc16/epsilon_gt.npy": {
+   "offset": 257377889,
+   "disk": 0,
+   "size": 1146880128,
+   "compressed": 143799189,
+   "method": 8
+  },
+  "train/cylinder_mnist_inc16/x_dom.npy": {
+   "offset": 401177149,
+   "disk": 0,
+   "size": 16512,
+   "compressed": 473,
+   "method": 8
+  },
+  "train/cylinder_mnist_inc16/y_dom.npy": {
+   "offset": 401177688,
+   "disk": 0,
+   "size": 16512,
+   "compressed": 426,
+   "method": 8
+  },
+  "train/if_inc18/E_s_imag.npy": {
+   "offset": 401178180,
+   "disk": 0,
+   "size": 173520128,
+   "compressed": 162239704,
+   "method": 8
+  },
+  "train/if_inc18/E_s_real.npy": {
+   "offset": 563417941,
+   "disk": 0,
+   "size": 173520128,
+   "compressed": 161890151,
+   "method": 8
+  },
+  "train/if_inc18/epsilon_gt.npy": {
+   "offset": 725308149,
+   "disk": 0,
+   "size": 163840128,
+   "compressed": 3864211,
+   "method": 8
+  },
+  "train/if_inc18/x_dom.npy": {
+   "offset": 729172419,
+   "disk": 0,
+   "size": 16512,
+   "compressed": 470,
+   "method": 8
+  },
+  "train/if_inc18/y_dom.npy": {
+   "offset": 729172943,
+   "disk": 0,
+   "size": 16512,
+   "compressed": 420,
+   "method": 8
+  },
+  "train/if_inc8/E_s_imag.npy": {
+   "offset": 729173417,
+   "disk": 0,
+   "size": 77120128,
+   "compressed": 72124868,
+   "method": 8
+  },
+  "train/if_inc8/E_s_real.npy": {
+   "offset": 801298341,
+   "disk": 0,
+   "size": 77120128,
+   "compressed": 72010330,
+   "method": 8
+  },
+  "train/if_inc8/epsilon_gt.npy": {
+   "offset": 873308727,
+   "disk": 0,
+   "size": 163840128,
+   "compressed": 3876512,
+   "method": 8
+  },
+  "train/if_inc8/x_dom.npy": {
+   "offset": 877185297,
+   "disk": 0,
+   "size": 16512,
+   "compressed": 470,
+   "method": 8
+  },
+  "train/if_inc8/y_dom.npy": {
+   "offset": 877185820,
+   "disk": 0,
+   "size": 16512,
+   "compressed": 420,
+   "method": 8
+  }
+ }
+}

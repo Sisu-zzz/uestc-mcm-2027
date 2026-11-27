@@ -1,0 +1,48 @@
+[
+  {
+    "case": "FDE",
+    "count": 1,
+    "weights": "if8_noise00_N1",
+    "sha256": "bec239d4275eb646f363365cae371220b1a5b413731d48e6e578e0b4a78b6756",
+    "status": "ok",
+    "elapsed_seconds": 4.647338499780744
+  },
+  {
+    "case": "FDE",
+    "count": 8,
+    "weights": "if8_noise00_N8",
+    "sha256": "dcc86c3597b9a4ddd2299fb4f8ffc9fef71c1a694725e12c2a1ad1f8a31d6f40",
+    "status": "ok",
+    "elapsed_seconds": 0.5194364576600492
+  },
+  {
+    "case": "FDI",
+    "count": 1,
+    "weights": "if8_noise00_N1",
+    "sha256": "bec239d4275eb646f363365cae371220b1a5b413731d48e6e578e0b4a78b6756",
+    "status": "ok",
+    "elapsed_seconds": 0.4346759165637195
+  },
+  {
+    "case": "FDI",
+    "count": 8,
+    "weights": "if8_noise00_N8",
+    "sha256": "dcc86c3597b9a4ddd2299fb4f8ffc9fef71c1a694725e12c2a1ad1f8a31d6f40",
+    "status": "ok",
+    "elapsed_seconds": 0.4647545418702066
+  },
+  {
+    "case": "FTD",
+    "count": 1,
+    "weights": "if18_noise00_N1",
+    "status": "missing published checkpoint"
+  },
+  {
+    "case": "FTD",
+    "count": 18,
+    "weights": "if18_noise00_N18",
+    "sha256": "95e4814d36250a89141c85f24f963c55d8da89c977a93e80ecfab19e85d444a8",
+    "status": "ok",
+    "elapsed_seconds": 0.5903162499889731
+  }
+]
